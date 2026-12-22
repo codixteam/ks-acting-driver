@@ -229,7 +229,7 @@ export function TariffBottomSheet({ tariff, isOpen, onClose, onBookService }) {
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ type: 'spring', bounce: 0.08, duration: 0.34 }}
             onClick={(e) => e.stopPropagation()}
-            className="hidden md:flex flex-col w-full max-w-2xl max-h-[86vh] rounded-[30px] liquid-glass-strong bg-[#F8FAFC]/94 border border-[#F8FAFC]/90 shadow-[0_32px_80px_-16px_rgba(11,22,40,0.45)] overflow-hidden"
+            className="hidden md:flex flex-col w-full max-w-2xl max-h-[86vh] rounded-[30px] liquid-glass-strong bg-[#F8FAFC]/95 border border-[#F8FAFC]/90 shadow-[0_32px_80px_-16px_rgba(11,22,40,0.45)] overflow-hidden"
           >
             <div className="p-6 lg:p-7 overflow-y-auto overscroll-contain">
               <TariffDetailContent

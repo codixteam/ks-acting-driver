@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   MapPin,
   Calendar,
@@ -9,17 +9,38 @@ import {
   CheckCircle2,
   ExternalLink,
   ArrowUpDown,
+  Crosshair,
+  Loader2,
 } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 import LocationPickerModal from './LocationPickerModal';
 import { COMPANY_INFO } from '../data/pricing';
-import { openWhatsApp, WHATSAPP_TEMPLATES } from '../utils/whatsapp';
+import { QUICK_LOCATIONS } from '../data/routes';
+import {
+  openWhatsApp,
+  WHATSAPP_TEMPLATES,
+  buildGoogleMapsLink,
+} from '../utils/whatsapp';
 
 /**
- * KAYESH Redesigned Booking Card
- * - Crisp Apple-inspired Liquid Glass Pearl surface (high contrast, zero clutter)
- * - Sliding segmented trip selector (layoutId)
- * - Connected From/To route block with swap action & single Map trigger per field
+ * Haversine distance (km) so we can sort recommendations closest to the user first.
+ */
+function distanceKm(lat1, lng1, lat2, lng2) {
+  const toRad = (v) => (v * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+/**
+ * KAYESH Booking Card
+ * - Crisp Apple-inspired Liquid Glass Pearl surface
+ * - Live location-biased autocomplete as you type in From / To
+ * - Connected From/To route block with swap action & Map pin picker
  * - Clean Date & Time row with zero duplicate or overflowing native icons
  */
 export default function BookingCard({
@@ -34,6 +55,16 @@ export default function BookingCard({
   const [destination, setDestination] = useState('');
   const [destinationMeta, setDestinationMeta] = useState(null);
   const [pickerTarget, setPickerTarget] = useState(null);
+
+  // Live typing autocomplete state (location-biased)
+  const [activeField, setActiveField] = useState(null); // 'pickup' | 'destination' | null
+  const [suggestions, setSuggestions] = useState([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const [userCoords, setUserCoords] = useState(null); // { lat, lng }
+  const [isLocating, setIsLocating] = useState(false);
+  const routeWrapperRef = useRef(null);
+  const searchTimerRef = useRef(null);
+  const abortRef = useRef(null);
 
   const [stops, setStops] = useState([]);
   const [showAddStop, setShowAddStop] = useState(false);
@@ -51,6 +82,48 @@ export default function BookingCard({
   const todayStr = formatISO(new Date());
   const [date, setDate] = useState(todayStr);
   const [time, setTime] = useState('10:30');
+
+  // Close autocomplete when clicking outside or pressing Escape
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (routeWrapperRef.current && !routeWrapperRef.current.contains(e.target)) {
+        setActiveField(null);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveField(null);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  // Silently check if browser already granted geolocation permission (no prompt popup on load)
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !navigator.permissions || !navigator.geolocation) {
+      return;
+    }
+    navigator.permissions
+      .query({ name: 'geolocation' })
+      .then((status) => {
+        if (status.state === 'granted') {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              setUserCoords({
+                lat: pos.coords.latitude,
+                lng: pos.coords.longitude,
+              });
+            },
+            () => {},
+            { enableHighAccuracy: false, timeout: 6000, maximumAge: 300000 }
+          );
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (bookingIntent && bookingIntent.timestamp) {
@@ -72,6 +145,175 @@ export default function BookingCard({
       return () => clearTimeout(timer);
     }
   }, [bookingIntent]);
+
+  // Fetch location-biased recommendations as the user types
+  const runLocationSearch = useCallback(
+    (query) => {
+      if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
+      if (abortRef.current) abortRef.current.abort();
+
+      const bias = userCoords || COMPANY_INFO.defaultCoords;
+      const trimmed = query.trim();
+      const qLower = trimmed.toLowerCase();
+
+      // Instant local quick-picks sorted by distance from user (or Tenkasi)
+      const localMatches = QUICK_LOCATIONS.filter((loc) =>
+        !trimmed
+          ? true
+          : loc.name.toLowerCase().includes(qLower) ||
+            loc.address.toLowerCase().includes(qLower)
+      )
+        .map((loc) => ({
+          id: `local-${loc.name}`,
+          label: loc.name,
+          address: loc.address,
+          lat: loc.lat,
+          lng: loc.lng,
+          dist: distanceKm(bias.lat, bias.lng, loc.lat, loc.lng),
+          isLocal: true,
+        }))
+        .sort((a, b) => a.dist - b.dist);
+
+      if (trimmed.length < 2) {
+        setSuggestions(localMatches.slice(0, 5));
+        setIsSearching(false);
+        return;
+      }
+
+      // Show local matches immediately while live API loads
+      setSuggestions(localMatches.slice(0, 3));
+      setIsSearching(true);
+
+      searchTimerRef.current = setTimeout(async () => {
+        const controller = new AbortController();
+        abortRef.current = controller;
+
+        // Build geographic viewbox around user's current location (or Tenkasi default)
+        const delta = 0.7;
+        const left = (bias.lng - delta).toFixed(4);
+        const right = (bias.lng + delta).toFixed(4);
+        const top = (bias.lat + delta).toFixed(4);
+        const bottom = (bias.lat - delta).toFixed(4);
+
+        try {
+          const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=in&accept-language=en&viewbox=${left},${top},${right},${bottom}&q=${encodeURIComponent(
+            trimmed
+          )}`;
+          const res = await fetch(url, { signal: controller.signal });
+          if (!res.ok) throw new Error('Search unavailable');
+          const data = await res.json();
+
+          const remoteMatches = (data || [])
+            .map((item) => {
+              const lat = parseFloat(item.lat);
+              const lng = parseFloat(item.lon);
+              return {
+                id: `osm-${item.place_id}`,
+                label: item.name || item.display_name.split(',')[0],
+                address: item.display_name,
+                lat,
+                lng,
+                dist: distanceKm(bias.lat, bias.lng, lat, lng),
+                isLocal: false,
+              };
+            })
+            .sort((a, b) => a.dist - b.dist);
+
+          // Deduplicate by label
+          const seen = new Set();
+          const merged = [...localMatches, ...remoteMatches].filter((item) => {
+            const key = item.label.toLowerCase();
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          });
+
+          setSuggestions(merged.slice(0, 6));
+        } catch (err) {
+          if (err.name !== 'AbortError') {
+            setSuggestions(localMatches.slice(0, 5));
+          }
+        } finally {
+          setIsSearching(false);
+        }
+      }, 300);
+    },
+    [userCoords]
+  );
+
+  // Trigger search whenever active field or its input value changes
+  useEffect(() => {
+    if (!activeField) return;
+    const value = activeField === 'pickup' ? pickup : destination;
+    runLocationSearch(value);
+  }, [activeField, pickup, destination, runLocationSearch]);
+
+  // Explicit "Use my location" trigger inside the suggestion dropdown
+  const handleUseMyLocation = async () => {
+    if (!navigator.geolocation || !activeField) return;
+    setIsLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        setUserCoords({ lat, lng });
+
+        let formatted = `Current Location (${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+        try {
+          const res = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=en`
+          );
+          if (res.ok) {
+            const data = await res.json();
+            if (data?.display_name) formatted = data.display_name;
+          }
+        } catch {
+          // keep fallback coordinates string
+        }
+
+        const meta = {
+          address: formatted,
+          lat,
+          lng,
+          googleMapsLink: buildGoogleMapsLink(lat, lng),
+        };
+
+        if (activeField === 'pickup') {
+          setPickup(formatted);
+          setPickupMeta(meta);
+        } else {
+          setDestination(formatted);
+          setDestinationMeta(meta);
+        }
+
+        setIsLocating(false);
+        setActiveField(null);
+      },
+      () => {
+        setIsLocating(false);
+      },
+      { enableHighAccuracy: true, timeout: 9000, maximumAge: 60000 }
+    );
+  };
+
+  const handleSelectSuggestion = (item) => {
+    const meta = {
+      address: item.address,
+      lat: item.lat,
+      lng: item.lng,
+      googleMapsLink: buildGoogleMapsLink(item.lat, item.lng),
+    };
+
+    if (activeField === 'pickup') {
+      setPickup(item.label);
+      setPickupMeta(meta);
+    } else if (activeField === 'destination') {
+      setDestination(item.label);
+      setDestinationMeta(meta);
+    }
+
+    setActiveField(null);
+  };
 
   const parsedDate = new Date(date + 'T00:00:00');
   const dateDisplay = isNaN(parsedDate.getTime())
@@ -153,7 +395,7 @@ export default function BookingCard({
   return (
     <>
       <div
-        className={`relative rounded-[28px] p-4 sm:p-6 bg-[#F8FAFC]/88 backdrop-blur-2xl backdrop-saturate-[190%] border max-w-md sm:max-w-lg mx-auto w-full transition-all duration-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_20px_50px_-16px_rgba(11,22,40,0.16)] ${
+        className={`relative rounded-[28px] p-4 sm:p-6 bg-[#F8FAFC]/90 backdrop-blur-2xl backdrop-saturate-[190%] border max-w-md sm:max-w-lg mx-auto w-full transition-all duration-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_20px_50px_-16px_rgba(11,22,40,0.16)] ${
           isHighlighted
             ? 'border-[#10B981] ring-2 ring-[#10B981]/30'
             : 'border-[#0B1628]/10'
@@ -210,89 +452,277 @@ export default function BookingCard({
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
-          {/* Unified Connected Route Block (From → To) */}
-          <div className="relative rounded-2xl bg-white/90 border border-[#0B1628]/10 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.06)] overflow-hidden">
-            {/* Vertical subtle route line */}
-            <span
-              aria-hidden="true"
-              className="absolute left-[22px] top-[32px] bottom-[32px] w-px bg-[#0B1628]/15"
-            />
+          {/* Unified Connected Route Block + Inline Location Recommendations */}
+          <div ref={routeWrapperRef} className="relative">
+            <div className="relative rounded-2xl bg-white/90 border border-[#0B1628]/10 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.06)]">
+              {/* Vertical subtle route line */}
+              <span
+                aria-hidden="true"
+                className="absolute left-[22px] top-[32px] bottom-[32px] w-px bg-[#0B1628]/15"
+              />
 
-            {/* FROM */}
-            <div className="flex items-center gap-3 px-3.5 py-2.5 border-b border-[#0B1628]/[0.07]">
-              <span className="relative z-10 w-3 h-3 rounded-full bg-[#10B981] ring-4 ring-[#10B981]/15 shrink-0" />
-              <div className="flex-1 min-w-0">
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
-                  From
-                </label>
-                <input
-                  type="text"
-                  value={pickup}
-                  onChange={(e) => {
-                    setPickup(e.target.value);
-                    setPickupMeta(null);
+              {/* FROM */}
+              <div className="relative flex items-center gap-3 px-3.5 py-2.5 border-b border-[#0B1628]/[0.07]">
+                <span className="relative z-10 w-3 h-3 rounded-full bg-[#10B981] ring-4 ring-[#10B981]/15 shrink-0" />
+                <div className="flex-1 min-w-0">
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
+                    From
+                  </label>
+                  <input
+                    type="text"
+                    value={pickup}
+                    onFocus={() => setActiveField('pickup')}
+                    onChange={(e) => {
+                      setPickup(e.target.value);
+                      setPickupMeta(null);
+                      setActiveField('pickup');
+                    }}
+                    placeholder="Pickup location"
+                    autoComplete="off"
+                    required
+                    className="w-full bg-transparent text-sm font-semibold text-[#0B1628] placeholder-[#0B1628]/35 focus:outline-none truncate"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveField(null);
+                    setPickerTarget('pickup');
                   }}
-                  placeholder="Pickup location"
-                  required
-                  className="w-full bg-transparent text-sm font-semibold text-[#0B1628] placeholder-[#0B1628]/35 focus:outline-none truncate"
-                />
+                  className="btn-press w-9 h-9 rounded-xl bg-[#0B1628]/[0.05] hover:bg-[#10B981]/15 text-[#0B1628]/70 hover:text-[#10B981] flex items-center justify-center shrink-0 transition-colors"
+                  title="Pick pickup on map"
+                  aria-label="Pick pickup on map"
+                >
+                  <MapPin className="w-4 h-4" />
+                </button>
+
+                {/* Suggestions directly below FROM typing box */}
+                <AnimatePresence>
+                  {activeField === 'pickup' && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-2xl bg-white border border-[#0B1628]/15 shadow-[0_24px_56px_-12px_rgba(11,22,40,0.28)] overflow-hidden"
+                    >
+                      <div className="px-3.5 py-2 border-b border-[#0B1628]/8 flex items-center justify-between gap-2 bg-[#F8FAFC]">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 flex items-center gap-1.5">
+                          {isSearching && <Loader2 className="w-3 h-3 animate-spin text-[#10B981]" />}
+                          <span>{userCoords ? 'Near you · From' : 'Near Tenkasi · From'}</span>
+                        </span>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onMouseDown={(e) => {
+                              e.preventDefault();
+                              handleUseMyLocation();
+                            }}
+                            disabled={isLocating}
+                            className="text-[11px] font-bold text-[#10B981] hover:underline inline-flex items-center gap-1 disabled:opacity-60"
+                          >
+                            {isLocating ? (
+                              <Loader2 className="w-3 h-3 animate-spin" />
+                            ) : (
+                              <Crosshair className="w-3 h-3" />
+                            )}
+                            <span>{isLocating ? 'Locating…' : 'Use my location'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onMouseDown={(e) => {
+                              e.preventDefault();
+                              setActiveField(null);
+                            }}
+                            className="w-6 h-6 rounded-full bg-[#0B1628]/[0.06] hover:bg-[#0B1628]/15 text-[#0B1628]/60 hover:text-[#0B1628] flex items-center justify-center transition-colors"
+                            aria-label="Close suggestions"
+                            title="Close suggestions"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                      {suggestions.length > 0 ? (
+                        <ul className="max-h-56 overflow-y-auto divide-y divide-[#0B1628]/[0.06]">
+                          {suggestions.map((item) => (
+                            <li key={item.id}>
+                              <button
+                                type="button"
+                                onMouseDown={(e) => {
+                                  e.preventDefault();
+                                  handleSelectSuggestion(item);
+                                }}
+                                className="w-full text-left px-3.5 py-2.5 hover:bg-[#10B981]/10 transition-colors flex items-start justify-between gap-2.5"
+                              >
+                                <div className="flex items-start gap-2.5 min-w-0">
+                                  <MapPin className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                                  <div className="min-w-0">
+                                    <div className="text-xs sm:text-sm font-bold text-[#0B1628] truncate">
+                                      {item.label}
+                                    </div>
+                                    <div className="text-[11px] text-[#0B1628]/55 line-clamp-1">
+                                      {item.address}
+                                    </div>
+                                  </div>
+                                </div>
+                                {typeof item.dist === 'number' && isFinite(item.dist) && (
+                                  <span className="text-[10px] font-mono font-semibold text-[#0B1628]/40 shrink-0 pt-0.5">
+                                    {item.dist < 1 ? '<1 km' : `${Math.round(item.dist)} km`}
+                                  </span>
+                                )}
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <div className="px-4 py-3 text-xs text-[#0B1628]/50">
+                          {isSearching ? 'Searching nearby locations…' : 'No matches found. Tap the map pin to pick directly.'}
+                        </div>
+                      )}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
+
+              {/* Swap button */}
               <button
                 type="button"
-                onClick={() => setPickerTarget('pickup')}
-                className="btn-press w-9 h-9 rounded-xl bg-[#0B1628]/[0.05] hover:bg-[#10B981]/15 text-[#0B1628]/70 hover:text-[#10B981] flex items-center justify-center shrink-0 transition-colors"
-                title="Pick pickup on map"
-                aria-label="Pick pickup on map"
+                onClick={handleSwapLocations}
+                className="btn-press absolute right-14 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-[#F8FAFC] border border-[#0B1628]/12 text-[#0B1628]/60 hover:text-[#0B1628] flex items-center justify-center shadow-sm"
+                title="Swap locations"
+                aria-label="Swap pickup and destination"
               >
-                <MapPin className="w-4 h-4" />
+                <ArrowUpDown className="w-3.5 h-3.5" />
               </button>
-            </div>
 
-            {/* Subtle Swap Button on right edge between rows */}
-            <button
-              type="button"
-              onClick={handleSwapLocations}
-              className="btn-press absolute right-14 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-[#F8FAFC] border border-[#0B1628]/12 text-[#0B1628]/60 hover:text-[#0B1628] flex items-center justify-center shadow-sm"
-              title="Swap locations"
-              aria-label="Swap pickup and destination"
-            >
-              <ArrowUpDown className="w-3.5 h-3.5" />
-            </button>
-
-            {/* TO */}
-            <div className="flex items-center gap-3 px-3.5 py-2.5">
-              <span className="relative z-10 w-3 h-3 rounded-[3px] bg-[#0B1628] shrink-0" />
-              <div className="flex-1 min-w-0">
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
-                  To
-                </label>
-                <input
-                  type="text"
-                  value={destination}
-                  onChange={(e) => {
-                    setDestination(e.target.value);
-                    setDestinationMeta(null);
+              {/* TO */}
+              <div className="relative flex items-center gap-3 px-3.5 py-2.5">
+                <span className="relative z-10 w-3 h-3 rounded-[3px] bg-[#0B1628] shrink-0" />
+                <div className="flex-1 min-w-0">
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
+                    To
+                  </label>
+                  <input
+                    type="text"
+                    value={destination}
+                    onFocus={() => setActiveField('destination')}
+                    onChange={(e) => {
+                      setDestination(e.target.value);
+                      setDestinationMeta(null);
+                      setActiveField('destination');
+                    }}
+                    placeholder={
+                      tripType === 'city-use' ? 'City limits (optional)' : 'Destination'
+                    }
+                    autoComplete="off"
+                    required={tripType !== 'city-use'}
+                    className="w-full bg-transparent text-sm font-semibold text-[#0B1628] placeholder-[#0B1628]/35 focus:outline-none truncate"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveField(null);
+                    setPickerTarget('destination');
                   }}
-                  placeholder={
-                    tripType === 'city-use' ? 'City limits (optional)' : 'Destination'
-                  }
-                  required={tripType !== 'city-use'}
-                  className="w-full bg-transparent text-sm font-semibold text-[#0B1628] placeholder-[#0B1628]/35 focus:outline-none truncate"
-                />
+                  className="btn-press w-9 h-9 rounded-xl bg-[#0B1628]/[0.05] hover:bg-[#10B981]/15 text-[#0B1628]/70 hover:text-[#10B981] flex items-center justify-center shrink-0 transition-colors"
+                  title="Pick destination on map"
+                  aria-label="Pick destination on map"
+                >
+                  <MapPin className="w-4 h-4" />
+                </button>
+
+                {/* Suggestions directly below TO typing box */}
+                <AnimatePresence>
+                  {activeField === 'destination' && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-2xl bg-white border border-[#0B1628]/15 shadow-[0_24px_56px_-12px_rgba(11,22,40,0.28)] overflow-hidden"
+                    >
+                      <div className="px-3.5 py-2 border-b border-[#0B1628]/8 flex items-center justify-between gap-2 bg-[#F8FAFC]">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 flex items-center gap-1.5">
+                          {isSearching && <Loader2 className="w-3 h-3 animate-spin text-[#10B981]" />}
+                          <span>{userCoords ? 'Near you · To' : 'Near Tenkasi · To'}</span>
+                        </span>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onMouseDown={(e) => {
+                              e.preventDefault();
+                              handleUseMyLocation();
+                            }}
+                            disabled={isLocating}
+                            className="text-[11px] font-bold text-[#10B981] hover:underline inline-flex items-center gap-1 disabled:opacity-60"
+                          >
+                            {isLocating ? (
+                              <Loader2 className="w-3 h-3 animate-spin" />
+                            ) : (
+                              <Crosshair className="w-3 h-3" />
+                            )}
+                            <span>{isLocating ? 'Locating…' : 'Use my location'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onMouseDown={(e) => {
+                              e.preventDefault();
+                              setActiveField(null);
+                            }}
+                            className="w-6 h-6 rounded-full bg-[#0B1628]/[0.06] hover:bg-[#0B1628]/15 text-[#0B1628]/60 hover:text-[#0B1628] flex items-center justify-center transition-colors"
+                            aria-label="Close suggestions"
+                            title="Close suggestions"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                      {suggestions.length > 0 ? (
+                        <ul className="max-h-56 overflow-y-auto divide-y divide-[#0B1628]/[0.06]">
+                          {suggestions.map((item) => (
+                            <li key={item.id}>
+                              <button
+                                type="button"
+                                onMouseDown={(e) => {
+                                  e.preventDefault();
+                                  handleSelectSuggestion(item);
+                                }}
+                                className="w-full text-left px-3.5 py-2.5 hover:bg-[#10B981]/10 transition-colors flex items-start justify-between gap-2.5"
+                              >
+                                <div className="flex items-start gap-2.5 min-w-0">
+                                  <MapPin className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                                  <div className="min-w-0">
+                                    <div className="text-xs sm:text-sm font-bold text-[#0B1628] truncate">
+                                      {item.label}
+                                    </div>
+                                    <div className="text-[11px] text-[#0B1628]/55 line-clamp-1">
+                                      {item.address}
+                                    </div>
+                                  </div>
+                                </div>
+                                {typeof item.dist === 'number' && isFinite(item.dist) && (
+                                  <span className="text-[10px] font-mono font-semibold text-[#0B1628]/40 shrink-0 pt-0.5">
+                                    {item.dist < 1 ? '<1 km' : `${Math.round(item.dist)} km`}
+                                  </span>
+                                )}
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <div className="px-4 py-3 text-xs text-[#0B1628]/50">
+                          {isSearching ? 'Searching nearby locations…' : 'No matches found. Tap the map pin to pick directly.'}
+                        </div>
+                      )}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
-              <button
-                type="button"
-                onClick={() => setPickerTarget('destination')}
-                className="btn-press w-9 h-9 rounded-xl bg-[#0B1628]/[0.05] hover:bg-[#10B981]/15 text-[#0B1628]/70 hover:text-[#10B981] flex items-center justify-center shrink-0 transition-colors"
-                title="Pick destination on map"
-                aria-label="Pick destination on map"
-              >
-                <MapPin className="w-4 h-4" />
-              </button>
             </div>
           </div>
 
-          {/* Pinned Coordinates Feedback (only appears when confirmed on map) */}
+          {/* Pinned Coordinates Feedback (only appears when confirmed on map or suggestion selected) */}
           {(pickupMeta || destinationMeta) && (
             <div className="flex flex-wrap gap-2 px-1">
               {pickupMeta && (
@@ -380,7 +810,7 @@ export default function BookingCard({
             </div>
           )}
 
-          {/* Clean Dual Date & Time Row (NO duplicate or overflowing icons) */}
+          {/* Clean Dual Date & Time Row */}
           <div className="grid grid-cols-2 gap-2.5">
             <label className="relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/90 border border-[#0B1628]/10 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.06)] cursor-pointer focus-within:border-[#10B981] transition-colors overflow-hidden">
               <Calendar className="w-4 h-4 text-[#0B1628]/55 shrink-0" />

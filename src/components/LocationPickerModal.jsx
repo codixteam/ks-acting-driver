@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -90,15 +91,22 @@ export default function LocationPickerModal({
     }
   }, [isOpen, initialLocation, fieldLabel]);
 
-  // Lock body scroll while open
+  // Lock body scroll & handle Escape key while open
   useEffect(() => {
     if (!isOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
     return () => {
       document.body.style.overflow = prev;
+      window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   // Reverse geocode lat/lng using Nominatim (free, zero API key)
   const reverseGeocode = useCallback(async (lat, lng) => {
@@ -172,8 +180,11 @@ export default function LocationPickerModal({
       markerRef.current = marker;
 
       setTimeout(() => {
-        map.invalidateSize();
-      }, 150);
+        if (mapInstanceRef.current) mapInstanceRef.current.invalidateSize();
+      }, 120);
+      setTimeout(() => {
+        if (mapInstanceRef.current) mapInstanceRef.current.invalidateSize();
+      }, 420);
     }, 60);
 
     return () => {
@@ -312,7 +323,9 @@ export default function LocationPickerModal({
 
   const mapsLink = buildGoogleMapsLink(selectedCoords.lat, selectedCoords.lng);
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -320,20 +333,27 @@ export default function LocationPickerModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1628]/60 backdrop-blur-md md:p-6"
+          onClick={onClose}
+          className="fixed inset-0 z-[100] flex items-end md:items-center justify-center bg-[#0B1628]/60 backdrop-blur-sm md:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={`Select ${fieldLabel}`}
         >
           <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            initial={{ opacity: 0, y: 40, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.98 }}
-            transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
-            className="w-screen h-[100dvh] md:w-full md:max-w-3xl md:h-[85vh] md:max-h-[760px] md:rounded-3xl liquid-glass-strong flex flex-col overflow-hidden bg-[#F8FAFC]"
+            exit={{ opacity: 0, y: 40, scale: 0.98 }}
+            transition={{ type: 'spring', bounce: 0, duration: 0.32 }}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full h-[88dvh] max-h-[88dvh] rounded-t-[28px] md:rounded-3xl md:max-w-3xl md:h-[85vh] md:max-h-[760px] flex flex-col overflow-hidden bg-[#F8FAFC] shadow-[0_24px_70px_-16px_rgba(11,22,40,0.45)] border-t border-white md:border"
           >
+            {/* Mobile drag handle indicator */}
+            <div className="flex md:hidden justify-center pt-2.5 pb-1 shrink-0">
+              <span className="w-10 h-1 rounded-full bg-[#0B1628]/20" />
+            </div>
+
             {/* Header */}
-            <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-[#0B1628]/10 bg-[#F8FAFC]/90 backdrop-blur-xl pt-safe md:pt-3.5 shrink-0">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-[#0B1628]/10 bg-[#F8FAFC] shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-9 h-9 rounded-xl bg-[#0B1628] text-[#F8FAFC] flex items-center justify-center shrink-0">
                   <Navigation className="w-4 h-4" />
@@ -533,6 +553,7 @@ export default function LocationPickerModal({
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

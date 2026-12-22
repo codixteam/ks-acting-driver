@@ -59,7 +59,7 @@ export default function Navbar({ onOpenBooking }) {
         className={`max-w-6xl mx-auto rounded-full px-3 sm:px-4 lg:px-5 transition-all duration-300 flex items-center justify-between gap-2 sm:gap-3 ${
           scrolled
             ? 'py-1.5 sm:py-2 bg-[#F8FAFC]/75 backdrop-blur-2xl backdrop-saturate-[190%] border border-[#0B1628]/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_14px_36px_-10px_rgba(11,22,40,0.16)]'
-            : 'py-2 sm:py-2.5 bg-[#F8FAFC]/58 backdrop-blur-2xl backdrop-saturate-[180%] border border-[#0B1628]/8 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_-12px_rgba(11,22,40,0.12)]'
+            : 'py-2 sm:py-2.5 bg-[#F8FAFC]/60 backdrop-blur-2xl backdrop-saturate-[180%] border border-[#0B1628]/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_-12px_rgba(11,22,40,0.12)]'
         }`}
       >
         {/* KAYESH Brand Logo */}
@@ -158,7 +158,7 @@ export default function Navbar({ onOpenBooking }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
-            className="md:hidden max-w-6xl mx-auto mt-2 rounded-[26px] p-3 bg-[#F8FAFC]/88 backdrop-blur-2xl backdrop-saturate-[190%] border border-[#0B1628]/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_20px_48px_-14px_rgba(11,22,40,0.22)]"
+            className="md:hidden max-w-6xl mx-auto mt-2 rounded-[26px] p-3 bg-[#F8FAFC]/90 backdrop-blur-2xl backdrop-saturate-[190%] border border-[#0B1628]/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_20px_48px_-14px_rgba(11,22,40,0.22)]"
           >
             <div className="flex flex-col space-y-1">
               {navLinks.map((link) => {

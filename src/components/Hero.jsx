@@ -23,12 +23,24 @@ const TYPED_PHRASES = [
 ];
 
 export default function Hero({ onOpenBooking }) {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [typedText, setTypedText] = useState(TYPED_PHRASES[0]);
   const [isDeleting, setIsDeleting] = useState(false);
   const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        setIsPlaying(false);
+      });
+    }
+  }, []);
 
   useEffect(() => {
     const reduceMotion =
@@ -208,6 +220,7 @@ export default function Hero({ onOpenBooking }) {
               <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-[#0B1628] rounded-[22px] overflow-hidden">
                 <video
                   ref={videoRef}
+                  autoPlay
                   loop
                   muted={isMuted}
                   playsInline
