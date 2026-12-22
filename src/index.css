@@ -57,12 +57,26 @@ input, select, textarea {
   font-size: 16px;
 }
 
-/* Instant pointer-down response */
+/* Instant pointer-down & hover feedback for all buttons and CTA links */
+button:not(:disabled),
 .btn-press {
-  transition: transform 110ms var(--ease-out), box-shadow 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+  transition: transform 160ms var(--ease-out), box-shadow 180ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease, opacity 160ms ease;
 }
+
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):hover,
+  .btn-press:hover {
+    transform: translateY(-1px);
+  }
+  .btn-emerald:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 12px 26px -8px rgba(16, 185, 129, 0.65);
+  }
+}
+
+button:not(:disabled):active,
 .btn-press:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 /* Apple-inspired Liquid Glass Materials */
