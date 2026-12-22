@@ -17,7 +17,7 @@ export default function Contact() {
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1628] tracking-display">
             Get In Touch
           </h2>
-          <p className="text-xs sm:text-sm font-medium text-[#0B1628]/80 mt-1.5">
+          <p className="text-xs sm:text-sm font-semibold text-[#0B1628]/80 mt-1.5">
             Direct dispatch from Tenkasi — call, message, or visit us anytime.
           </p>
         </div>
@@ -29,7 +29,7 @@ export default function Contact() {
             <div>
               <div className="flex items-center justify-between gap-3 pb-5 border-b border-[#0B1628]/8">
                 <Logo variant="default" className="h-10 sm:h-11 w-auto" />
-                <span className="px-2.5 py-1 rounded-full bg-[#0B1628]/[0.06] text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/90">
+                <span className="px-2.5 py-1 rounded-full bg-[#0B1628]/[0.06] text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/90">
                   Tenkasi
                 </span>
               </div>
@@ -45,7 +45,7 @@ export default function Contact() {
                       <Phone className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/80">
+                      <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/80">
                         Phone
                       </div>
                       <div className="text-sm sm:text-base font-extrabold text-[#10B981] group-hover:underline truncate">
@@ -66,7 +66,7 @@ export default function Contact() {
                       <WhatsAppIcon className="w-4 h-4 text-[#10B981]" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/80">
+                      <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/80">
                         WhatsApp
                       </div>
                       <div className="text-sm sm:text-base font-extrabold text-[#10B981] group-hover:underline truncate">
@@ -88,10 +88,10 @@ export default function Contact() {
                       <MapPin className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/80">
+                      <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/80">
                         Office
                       </div>
-                      <div className="text-xs sm:text-sm font-bold text-[#0B1628] leading-snug">
+                      <div className="text-xs sm:text-sm font-extrabold text-[#0B1628] leading-snug">
                         #6, Near Omni Bus Stand, Tenkasi – {COMPANY_INFO.pincode}
                       </div>
                     </div>
@@ -114,7 +114,7 @@ export default function Contact() {
               <button
                 type="button"
                 onClick={() => openWhatsApp(WHATSAPP_TEMPLATES.GENERAL_INQUIRY())}
-                className="btn-press h-12 px-4 rounded-2xl bg-[#0B1628] hover:bg-[#0B1628]/90 text-[#F8FAFC] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5"
+                className="btn-press h-12 px-4 rounded-2xl bg-[#0B1628] hover:bg-[#0B1628]/90 text-[#F8FAFC] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5"
               >
                 <WhatsAppIcon className="w-4 h-4 text-[#10B981]" />
                 <span>WhatsApp</span>
@@ -136,7 +136,7 @@ export default function Contact() {
             <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl liquid-glass-dark text-[#F8FAFC]">
               <div className="flex items-center gap-2 min-w-0">
                 <MapPin className="w-4 h-4 text-[#10B981] shrink-0" />
-                <span className="text-xs font-semibold truncate">
+                <span className="text-xs font-bold truncate">
                   Omni Bus Stand, Tenkasi
                 </span>
               </div>

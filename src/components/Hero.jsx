@@ -123,7 +123,7 @@ export default function Hero({ onOpenBooking }) {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#0B1628]/80 mb-4 sm:mb-5"
+              className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#0B1628]/80 mb-4 sm:mb-5"
             >
               Professional Acting Driver Service
             </motion.p>
@@ -147,7 +147,7 @@ export default function Hero({ onOpenBooking }) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className="text-sm sm:text-base font-medium text-[#0B1628]/80 font-tamil mt-4 sm:mt-5"
+              className="text-sm sm:text-base font-semibold text-[#0B1628]/80 font-tamil mt-4 sm:mt-5"
             >
               {COMPANY_INFO.taglineTamil}
             </motion.p>
@@ -181,7 +181,7 @@ export default function Hero({ onOpenBooking }) {
               <button
                 type="button"
                 onClick={() => openWhatsApp(WHATSAPP_TEMPLATES.GENERAL_INQUIRY())}
-                className="btn-press h-12 px-5 rounded-full bg-white/85 hover:bg-white border border-[#0B1628]/12 text-[#0B1628] text-sm font-bold inline-flex items-center gap-2 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.08)]"
+                className="btn-press h-12 px-5 rounded-full bg-white/85 hover:bg-white border border-[#0B1628]/12 text-[#0B1628] text-sm font-extrabold inline-flex items-center gap-2 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.08)]"
               >
                 <WhatsAppIcon className="w-4 h-4 text-[#10B981]" />
                 <span>WhatsApp</span>
@@ -276,7 +276,7 @@ export default function Hero({ onOpenBooking }) {
               >
                 <Icon className="w-5 h-5 text-[#0B1628]/90 shrink-0" />
                 <div className="min-w-0">
-                  <div className="text-xs sm:text-sm font-bold text-[#0B1628] truncate">
+                  <div className="text-xs sm:text-sm font-extrabold text-[#0B1628] truncate">
                     {item.label}
                   </div>
                   <div className="text-[11px] text-[#0B1628]/80 truncate">

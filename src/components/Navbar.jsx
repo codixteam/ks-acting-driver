@@ -81,7 +81,7 @@ export default function Navbar({ onOpenBooking }) {
                 key={link.id}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className={`relative text-xs font-semibold px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap ${
+                className={`relative text-xs font-bold px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap ${
                   isActive
                     ? 'text-[#F8FAFC]'
                     : 'text-[#0B1628]/90 hover:text-[#0B1628]'
@@ -104,7 +104,7 @@ export default function Navbar({ onOpenBooking }) {
         <div className="hidden md:flex items-center gap-2 shrink-0">
           <a
             href={`tel:${COMPANY_INFO.phone}`}
-            className="btn-press inline-flex items-center gap-1.5 text-xs font-bold text-[#10B981] hover:bg-[#10B981]/10 px-3 py-1.5 rounded-full transition-colors whitespace-nowrap"
+            className="btn-press inline-flex items-center gap-1.5 text-xs font-extrabold text-[#10B981] hover:bg-[#10B981]/10 px-3 py-1.5 rounded-full transition-colors whitespace-nowrap"
             title="Call KAYESH"
           >
             <Phone className="w-3.5 h-3.5" />
@@ -168,7 +168,7 @@ export default function Navbar({ onOpenBooking }) {
                     key={link.id}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className={`px-4 py-3 rounded-2xl text-sm font-semibold flex items-center justify-between transition-colors ${
+                    className={`px-4 py-3 rounded-2xl text-sm font-bold flex items-center justify-between transition-colors ${
                       isActive
                         ? 'bg-[#0B1628] text-[#F8FAFC]'
                         : 'text-[#0B1628]/80 hover:bg-[#0B1628]/5'
@@ -183,7 +183,7 @@ export default function Navbar({ onOpenBooking }) {
             <div className="mt-3 pt-3 border-t border-[#0B1628]/10 grid grid-cols-2 gap-2">
               <a
                 href={`tel:${COMPANY_INFO.phone}`}
-                className="btn-press flex items-center justify-center gap-2 py-3 px-4 rounded-2xl border border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981] text-xs font-bold"
+                className="btn-press flex items-center justify-center gap-2 py-3 px-4 rounded-2xl border border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981] text-xs font-extrabold"
               >
                 <Phone className="w-4 h-4" />
                 <span>Call Now</span>

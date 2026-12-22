@@ -50,7 +50,7 @@ export default function HowItWorks({ onOpenBooking }) {
     <section className="py-12 sm:py-16 lg:py-20 bg-[#F8FAFC] relative overflow-hidden border-b border-[#0B1628]/[0.06]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass text-[11px] font-bold uppercase tracking-wider text-[#0B1628]/90 mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass text-[11px] font-extrabold uppercase tracking-wider text-[#0B1628]/90 mb-3">
             <span>Four Simple Steps</span>
           </div>
 
@@ -58,7 +58,7 @@ export default function HowItWorks({ onOpenBooking }) {
             How KAYESH Works
           </h2>
 
-          <p className="text-sm font-semibold text-[#0B1628]/80 font-tamil mt-1.5">
+          <p className="text-sm font-bold text-[#0B1628]/80 font-tamil mt-1.5">
             முன்பதிவு செய்வது எப்படி?
           </p>
         </div>
@@ -88,7 +88,7 @@ export default function HowItWorks({ onOpenBooking }) {
                   <h3 className="text-base font-extrabold text-[#0B1628] tracking-display">
                     {step.title}
                   </h3>
-                  <p className="text-xs font-semibold text-[#0B1628]/80 font-tamil mt-0.5 mb-2">
+                  <p className="text-xs font-bold text-[#0B1628]/80 font-tamil mt-0.5 mb-2">
                     {step.tamilTitle}
                   </p>
                   <p className="text-xs sm:text-sm text-[#0B1628]/80 leading-relaxed">
@@ -113,7 +113,7 @@ export default function HowItWorks({ onOpenBooking }) {
           <button
             type="button"
             onClick={() => openWhatsApp(WHATSAPP_TEMPLATES.GENERAL_INQUIRY())}
-            className="btn-press h-12 px-6 rounded-full border border-[#10B981]/35 bg-[#10B981]/10 hover:bg-[#10B981]/18 text-[#0B1628] text-sm font-bold inline-flex items-center gap-2"
+            className="btn-press h-12 px-6 rounded-full border border-[#10B981]/35 bg-[#10B981]/10 hover:bg-[#10B981]/18 text-[#0B1628] text-sm font-extrabold inline-flex items-center gap-2"
           >
             <WhatsAppIcon className="w-4 h-4 text-[#10B981]" />
             <span>Chat on WhatsApp</span>

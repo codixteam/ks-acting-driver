@@ -21,7 +21,7 @@ export default function LocationSuggestions({ suggestions, query, isSearching, e
                 className="w-full text-left px-3.5 py-2.5 hover:bg-[#10B981]/10 focus-visible:bg-[#10B981]/10 focus-visible:outline-none transition-colors flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs sm:text-sm font-bold text-[#0B1628]">{item.label}</span>
+                  <span className="block text-xs sm:text-sm font-extrabold text-[#0B1628]">{item.label}</span>
                   <span className="block text-[11px] text-[#0B1628]/80 line-clamp-2">{item.address}</span>
                 </span>
                 <span className="text-[10px] text-[#0B1628]/80 shrink-0 pt-0.5" title="Straight-line distance from the search origin, not driving distance">
@@ -39,14 +39,14 @@ export default function LocationSuggestions({ suggestions, query, isSearching, e
         </p>
       )}
       {isSearching && (
-        <p role="status" className="flex items-center gap-2 px-4 py-3 text-xs font-semibold text-[#047857] border-t border-[#0B1628]/[0.06]">
+        <p role="status" className="flex items-center gap-2 px-4 py-3 text-xs font-bold text-[#047857] border-t border-[#0B1628]/[0.06]">
           <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
           Searching online…
         </p>
       )}
       {query.trim().length >= 3 && !isSearching && error && (
         <button type="button" onClick={onSearch} disabled={isSearching}
-          className="w-full flex items-center gap-2 px-4 py-3 text-xs font-bold text-[#047857] bg-[#10B981]/5 hover:bg-[#10B981]/10 border-t border-[#0B1628]/[0.06] disabled:opacity-60">
+          className="w-full flex items-center gap-2 px-4 py-3 text-xs font-extrabold text-[#047857] bg-[#10B981]/5 hover:bg-[#10B981]/10 border-t border-[#0B1628]/[0.06] disabled:opacity-60">
           {isSearching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
           Retry online search
         </button>
