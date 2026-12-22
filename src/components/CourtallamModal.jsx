@@ -43,14 +43,14 @@ Please share driver availability and package fare details.`;
       {/* Header */}
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0B1628] text-[#F8FAFC] text-[10px] font-extrabold uppercase tracking-widest mb-1.5">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0B1628] text-[#F8FAFC] text-[10px] font-bold uppercase tracking-widest mb-1.5">
             <Droplets className="w-3 h-3 text-[#10B981]" />
             <span>{pkg.badge}</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B1628] tracking-display">
             {pkg.title}
           </h3>
-          <p className="text-xs sm:text-sm font-bold text-[#0B1628]/80 font-tamil mt-0.5">
+          <p className="text-xs sm:text-sm font-semibold text-[#0B1628]/80 font-tamil mt-0.5">
             {pkg.tamilTitle}
           </p>
         </div>
@@ -93,10 +93,10 @@ Please share driver availability and package fare details.`;
             >
               <MapPin className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
               <div className="min-w-0">
-                <div className="text-xs sm:text-sm font-extrabold text-[#0B1628] leading-snug">
+                <div className="text-xs sm:text-sm font-bold text-[#0B1628] leading-snug">
                   {place.name}
                 </div>
-                <div className="text-[10px] font-bold text-[#0B1628]/80 font-tamil">
+                <div className="text-[10px] font-semibold text-[#0B1628]/80 font-tamil">
                   {place.tamil}
                 </div>
                 <p className="text-[11px] text-[#0B1628]/80 mt-0.5 leading-snug">
@@ -143,7 +143,7 @@ Please share driver availability and package fare details.`;
         <button
           type="button"
           onClick={handleWhatsApp}
-          className="btn-press h-12 px-5 rounded-2xl border border-[#10B981]/40 bg-[#10B981]/10 hover:bg-[#10B981]/20 text-[#0B1628] text-sm font-extrabold flex items-center justify-center gap-2"
+          className="btn-press h-12 px-5 rounded-2xl border border-[#10B981]/40 bg-[#10B981]/10 hover:bg-[#10B981]/20 text-[#0B1628] text-sm font-bold flex items-center justify-center gap-2"
         >
           <WhatsAppIcon className="w-4 h-4 text-[#10B981]" />
           <span>Ask Fare on WhatsApp</span>

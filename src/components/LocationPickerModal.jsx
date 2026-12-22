@@ -360,7 +360,7 @@ export default function LocationPickerModal({
                   type="button"
                   onClick={handleUseCurrentLocation}
                   disabled={isLocating}
-                  className="btn-press h-11 px-4 rounded-2xl border border-[#10B981]/35 bg-[#10B981]/10 hover:bg-[#10B981]/20 text-[#0B1628] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shrink-0 disabled:opacity-60"
+                  className="btn-press h-11 px-4 rounded-2xl border border-[#10B981]/35 bg-[#10B981]/10 hover:bg-[#10B981]/20 text-[#0B1628] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shrink-0 disabled:opacity-60"
                 >
                   {isLocating ? (
                     <Loader2 className="w-4 h-4 text-[#10B981] animate-spin" />
@@ -372,7 +372,7 @@ export default function LocationPickerModal({
               </div>
 
               {geoError && (
-                <p className="text-[11px] font-semibold text-[#0B1628] bg-[#0B1628]/5 border border-[#0B1628]/10 rounded-xl px-3 py-2 mt-2">
+                <p className="text-[11px] font-medium text-[#0B1628] bg-[#0B1628]/5 border border-[#0B1628]/10 rounded-xl px-3 py-2 mt-2">
                   {geoError}
                 </p>
               )}
@@ -394,7 +394,7 @@ export default function LocationPickerModal({
               <div ref={mapContainerRef} className="w-full h-full" />
 
               {/* Subtle helper pill floating over map */}
-              <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 z-[400] px-3.5 py-1.5 rounded-full liquid-glass-dark text-[#F8FAFC] text-[11px] font-bold whitespace-nowrap">
+              <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 z-[400] px-3.5 py-1.5 rounded-full liquid-glass-dark text-[#F8FAFC] text-[11px] font-semibold whitespace-nowrap">
                 Tap map or drag pin to set exact spot
               </div>
             </div>
@@ -404,18 +404,18 @@ export default function LocationPickerModal({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/80">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/80">
                       <MapPin className="w-3 h-3 text-[#10B981]" />
                       Selected Address
                     </span>
                     {isReverseGeocoding && (
-                      <span className="inline-flex items-center gap-1 text-[10px] text-[#10B981] font-bold">
+                      <span className="inline-flex items-center gap-1 text-[10px] text-[#10B981] font-semibold">
                         <Loader2 className="w-3 h-3 animate-spin" />
                         Updating...
                       </span>
                     )}
                   </div>
-                  <p className="text-xs sm:text-sm font-extrabold text-[#0B1628] line-clamp-2 leading-snug">
+                  <p className="text-xs sm:text-sm font-bold text-[#0B1628] line-clamp-2 leading-snug">
                     {address}
                   </p>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[11px] text-[#0B1628]/80 font-mono">
@@ -426,7 +426,7 @@ export default function LocationPickerModal({
                       href={mapsLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-sans font-bold text-[#10B981] hover:underline inline-flex items-center gap-1"
+                      className="font-sans font-semibold text-[#10B981] hover:underline inline-flex items-center gap-1"
                     >
                       <span>Google Maps</span>
                       <ExternalLink className="w-3 h-3" />
