@@ -189,9 +189,15 @@ export default function Hero({ onOpenBooking }) {
 
               <a
                 href={`tel:${COMPANY_INFO.phone}`}
-                className="btn-press h-12 px-2 inline-flex items-center gap-1.5 text-sm font-bold text-[#10B981] hover:underline"
+                className="btn-press tariff-shine phone-highlight-anim h-12 px-4 rounded-full bg-[#10B981]/12 hover:bg-[#10B981]/20 border border-[#10B981]/45 inline-flex items-center gap-2 text-sm font-extrabold text-[#10B981] transition-colors"
               >
-                <Phone className="w-4 h-4" />
+                <motion.span
+                  animate={{ rotate: [0, -14, 14, -10, 10, 0] }}
+                  transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 1.8, ease: 'easeInOut' }}
+                  className="inline-flex shrink-0"
+                >
+                  <Phone className="w-4 h-4" />
+                </motion.span>
                 <span>{COMPANY_INFO.phoneFormatted}</span>
               </a>
             </motion.div>

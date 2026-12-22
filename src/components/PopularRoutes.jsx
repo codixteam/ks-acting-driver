@@ -67,51 +67,44 @@ export default function PopularRoutes({ onOpenBooking }) {
           </p>
         </div>
 
-        {/* Highlighted Featured Card: Courtallam Falls Guided Package */}
-        <div className="mb-7 sm:mb-9 rounded-[28px] overflow-hidden bg-[#0B1628] text-[#F8FAFC] shadow-[0_24px_60px_-18px_rgba(11,22,40,0.4)] ring-1 ring-[#10B981]/35 grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-5 relative min-h-[190px] sm:min-h-[220px] overflow-hidden bg-[#0B1628]">
+        {/* Compact Highlighted Card: Courtallam Falls Guided Package */}
+        <div className="mb-6 rounded-[24px] overflow-hidden bg-white text-[#0B1628] border-2 border-[#10B981] shadow-[0_0_0_4px_rgba(16,185,129,0.12),0_16px_40px_-14px_rgba(11,22,40,0.14)] grid grid-cols-1 md:grid-cols-12 max-w-5xl mx-auto">
+          <div className="md:col-span-4 relative h-36 md:h-auto overflow-hidden bg-[#0B1628]">
             <img
               src={COURTALLAM_PACKAGE.image}
               alt="Courtallam Waterfalls Package"
-              className="w-full h-full object-cover object-center opacity-85"
+              className="w-full h-full object-cover object-center"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#0B1628]/85 via-[#0B1628]/25 to-transparent" />
-            <div className="absolute top-3.5 left-3.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#10B981] text-[#0B1628] text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1628]/55 via-transparent to-transparent" />
+            <div className="absolute top-3 left-3">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#10B981] text-[#0B1628] text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
                 <Droplets className="w-3 h-3" />
-                <span>{COURTALLAM_PACKAGE.badge}</span>
+                <span>Featured</span>
               </span>
             </div>
           </div>
 
-          <div className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-4">
-            <div>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-[#10B981] mb-1.5">
-                <span className="inline-flex items-center gap-1">
-                  <Compass className="w-3.5 h-3.5" />
-                  Driver-Guided Tour
-                </span>
-                <span className="text-[#F8FAFC]/30">•</span>
-                <span className="text-[#F8FAFC]/65">{COURTALLAM_PACKAGE.approxDuration}</span>
+          <div className="md:col-span-8 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#10B981] mb-1">
+                <Compass className="w-3.5 h-3.5" />
+                <span>Driver-Guided Tour</span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-extrabold tracking-display">
+              <h3 className="text-lg sm:text-xl font-extrabold text-[#0B1628] tracking-display leading-tight">
                 {COURTALLAM_PACKAGE.title}
               </h3>
-              <p className="text-xs font-semibold text-[#F8FAFC]/60 font-tamil mt-0.5">
-                {COURTALLAM_PACKAGE.tamilTitle}
+
+              <p className="text-xs text-[#0B1628]/65 mt-1 leading-snug line-clamp-2">
+                Main Falls, Five Falls, Old Courtallam &amp; nearby falls with local driver guidance.
               </p>
 
-              <p className="text-xs sm:text-sm text-[#F8FAFC]/75 leading-relaxed mt-2.5">
-                Local KAYESH drivers guide you smoothly to <strong className="text-[#F8FAFC]">Main Falls</strong>, <strong className="text-[#F8FAFC]">Five Falls</strong>, <strong className="text-[#F8FAFC]">Old Courtallam</strong>, Tiger Falls, Small Falls &amp; nearby temples — waiting while you enjoy.
-              </p>
-
-              <div className="flex flex-wrap gap-1.5 mt-3.5">
-                {['Main Falls', 'Five Falls', 'Old Courtallam', 'Tiger Falls', 'Small Falls'].map((spot) => (
+              <div className="flex flex-wrap gap-1.5 mt-2.5">
+                {['Main Falls', 'Five Falls', 'Old Courtallam', '+4 more'].map((spot) => (
                   <span
                     key={spot}
-                    className="px-2.5 py-1 rounded-full bg-[#F8FAFC]/10 border border-[#F8FAFC]/15 text-[11px] font-medium text-[#F8FAFC]/90"
+                    className="px-2.5 py-0.5 rounded-full bg-[#0B1628]/[0.06] border border-[#0B1628]/10 text-[10px] font-semibold text-[#0B1628]/75"
                   >
                     {spot}
                   </span>
@@ -119,23 +112,22 @@ export default function PopularRoutes({ onOpenBooking }) {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <div className="flex sm:flex-col gap-2 shrink-0 sm:w-36">
               <button
                 type="button"
-                onClick={() => setCourtallamOpen(true)}
-                className="btn-press tariff-shine h-11 px-5 rounded-full bg-[#F8FAFC] hover:bg-white text-[#0B1628] text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5"
+                onClick={handleBookCourtallam}
+                className="btn-press btn-emerald flex-1 sm:flex-none h-10 px-4 rounded-xl text-xs inline-flex items-center justify-center gap-1"
               >
-                <Compass className="w-4 h-4 text-[#10B981]" />
-                <span>View Details</span>
+                <span>Book</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
 
               <button
                 type="button"
-                onClick={handleBookCourtallam}
-                className="btn-press btn-emerald h-11 px-5 rounded-full text-xs sm:text-sm inline-flex items-center gap-1.5"
+                onClick={() => setCourtallamOpen(true)}
+                className="btn-press tariff-shine flex-1 sm:flex-none h-10 px-4 rounded-xl bg-[#10B981]/10 hover:bg-[#10B981]/20 border border-[#10B981]/35 text-[#10B981] text-xs font-bold inline-flex items-center justify-center gap-1.5"
               >
-                <span>Book Package</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>View Details</span>
               </button>
             </div>
           </div>

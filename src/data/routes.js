@@ -6,24 +6,24 @@
 
 export const POPULAR_ROUTES = [
   {
-    id: "tenkasi-tirunelveli",
-    tariffId: "one-way-drop",
+    id: "tenkasi-trivandrum",
+    tariffId: "outstation-trip",
     from: "Tenkasi",
-    to: "Tirunelveli",
-    tamilTo: "திருநெல்வேலி",
-    distance: "~55 km",
-    approxDuration: "1 hr 15 mins",
-    category: "station",
-    badge: "Railway & District Hub",
+    to: "Trivandrum",
+    tamilTo: "திருவனந்தபுரம்",
+    distance: "~110 km",
+    approxDuration: "3 hrs",
+    category: "airport",
+    badge: "Interstate Ghats",
     highlights: [
-      "Tirunelveli Railway Junction",
-      "Government Medical College",
-      "District Collectorate & Courts",
+      "TRV International Airport",
+      "Regional Cancer Centre (RCC)",
+      "Padmanabhaswamy Temple",
     ],
     description:
-      "Our most frequent corridor for railway transfers, hospital visits, and official district appointments.",
-    image: "/images/tirunelveli.jpg",
-    coords: { lat: 8.7139, lng: 77.7567 },
+      "Scenic Western Ghats route connecting Tenkasi to Kerala's capital for airport drops and hospital visits.",
+    image: "/images/trivandrum.jpg",
+    coords: { lat: 8.5241, lng: 76.9366 },
   },
   {
     id: "tenkasi-madurai",
@@ -46,6 +46,26 @@ export const POPULAR_ROUTES = [
     coords: { lat: 9.9252, lng: 78.1198 },
   },
   {
+    id: "tenkasi-tirunelveli",
+    tariffId: "one-way-drop",
+    from: "Tenkasi",
+    to: "Tirunelveli",
+    tamilTo: "திருநெல்வேலி",
+    distance: "~55 km",
+    approxDuration: "1 hr 15 mins",
+    category: "station",
+    badge: "Railway & District Hub",
+    highlights: [
+      "Tirunelveli Railway Junction",
+      "Government Medical College",
+      "District Collectorate & Courts",
+    ],
+    description:
+      "Our most frequent corridor for railway transfers, hospital visits, and official district appointments.",
+    image: "/images/tirunelveli.jpg",
+    coords: { lat: 8.7139, lng: 77.7567 },
+  },
+  {
     id: "tenkasi-rajapalayam",
     tariffId: "local-trip",
     from: "Tenkasi",
@@ -64,26 +84,6 @@ export const POPULAR_ROUTES = [
       "Frequent regional corridor for business visits, family travel, and scenic foothills transit.",
     image: "/images/rajapalayam.jpg",
     coords: { lat: 9.4533, lng: 77.5536 },
-  },
-  {
-    id: "tenkasi-trivandrum",
-    tariffId: "outstation-trip",
-    from: "Tenkasi",
-    to: "Trivandrum",
-    tamilTo: "திருவனந்தபுரம்",
-    distance: "~110 km",
-    approxDuration: "3 hrs",
-    category: "airport",
-    badge: "Interstate Ghats",
-    highlights: [
-      "TRV International Airport",
-      "Regional Cancer Centre (RCC)",
-      "Padmanabhaswamy Temple",
-    ],
-    description:
-      "Scenic Western Ghats route connecting Tenkasi to Kerala's capital for airport drops and hospital visits.",
-    image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80",
-    coords: { lat: 8.5241, lng: 76.9366 },
   },
 ];
 
