@@ -96,7 +96,7 @@ export const COURTALLAM_PACKAGE = {
   to: "Courtallam Waterfalls",
   distance: "~10–35 km loop",
   approxDuration: "Half / Full Day",
-  image: "/images/tirunelveli.jpg",
+  image: "/images/courtallam.jpg",
   coords: { lat: 8.9327, lng: 77.2699 },
   guideNote:
     "Our experienced local KAYESH drivers will personally guide you across every scenic waterfall, parking area, and temple stop — waiting comfortably while you and your family enjoy the falls.",
