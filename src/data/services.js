@@ -1,128 +1,95 @@
 /**
- * Authoritative Services Configuration for KS ACTING DRIVING SERVICE
- * Based strictly on the official printed tariff poster.
+ * KAYESH Services Configuration
+ * Intentionally contains NO openly displayed tariff prices.
+ * Pricing details are loaded dynamically from src/data/tariffConfig.js
+ * only when a customer clicks "View Tariff".
  */
 
 export const SERVICES = [
   {
     id: "minimum-trip",
+    serialNo: "01",
     title: "Minimum Trip",
     tamilTitle: "குறைந்தபட்ச பயணம்",
     badge: "Quick Booking",
-    shortTagline: "Short-duration chauffeur booking",
-    duration: "2 Hours Base",
-    rate: "₹300",
-    rateUnit: "for 2 Hours",
-    priceText: "₹300 Starting Tariff",
+    duration: "Short Duration",
     iconName: "Clock",
-    categoryKey: "MINIMUM TRIP",
     group: "hourly",
-    description: "Ideal for brief city errands, doctor appointments, vehicle servicing, function visits, or shifting your car safely across town.",
+    description:
+      "Ideal for brief city errands, doctor appointments, vehicle servicing, or shifting your car safely across town.",
     features: [
-      "2 Hours minimum coverage slot",
-      "Prompt driver assignment in Tenkasi",
+      "Prompt driver dispatch in Tenkasi",
+      "Manual & automatic car expertise",
       "Verified, experienced local chauffeur",
-      "Manual and automatic car expertise"
     ],
-    pricingPreview: "2 Hours – ₹300",
-    rateBreakdown: "Flat ₹300 for 2-hour duration",
-    buttonText: "Book Minimum Trip"
   },
   {
     id: "city-local-trip",
+    serialNo: "02",
     title: "City Local Trip",
     tamilTitle: "நகர உள்ளூர் பயணம்",
-    badge: "Within Tenkasi",
-    shortTagline: "Within Tenkasi municipal limits",
-    duration: "2 to 4+ Hours",
-    rate: "₹300 – ₹400",
-    rateUnit: "+₹60/addl hour",
-    priceText: "From ₹300 (2 hrs)",
+    badge: "Within City",
+    duration: "Flexible Hourly",
     iconName: "Compass",
-    categoryKey: "CITY LOCAL TRIP",
     group: "hourly",
-    description: "Full chauffeur support for shopping runs, wedding functions, temple visits, or full-day errands entirely within Tenkasi municipal limits.",
+    description:
+      "Dedicated chauffeur support for shopping runs, wedding functions, temple visits, and daily errands within Tenkasi limits.",
     features: [
-      "2 Hours – ₹300",
-      "3 Hours – ₹350",
-      "4 Hours – ₹400",
-      "Every additional hour – ₹60 only"
+      "Multiple stops inside city limits",
+      "Flexible hourly duration options",
+      "Transparent breakdown on request",
     ],
-    pricingPreview: "₹300 (2 hrs) • +₹60/addl hr",
-    rateBreakdown: "2h: ₹300 | 3h: ₹350 | 4h: ₹400",
-    buttonText: "Book City Local"
   },
   {
     id: "local-trip",
+    serialNo: "03",
     title: "Local Trip",
     tamilTitle: "அருகிலுள்ள நகரப் பயணம்",
     badge: "Regional Hubs",
-    shortTagline: "Connecting nearby towns & districts",
-    duration: "2 to 4+ Hours",
-    rate: "₹300 – ₹500",
-    rateUnit: "+₹60/addl hour",
-    priceText: "From ₹300 (2 hrs)",
+    duration: "Half / Full Session",
     iconName: "MapPin",
-    categoryKey: "LOCAL TRIP",
     group: "hourly",
-    description: "Reliable driver service connecting Tenkasi with nearby destinations like Tirunelveli, Rajapalayam, Sankarankovil, Kadayanallur, and Surandai.",
+    description:
+      "Reliable driver service connecting Tenkasi with nearby towns including Tirunelveli, Rajapalayam, Sankarankovil, and Surandai.",
     features: [
-      "2 Hours – ₹300",
-      "3 Hours – ₹400",
-      "4 Hours – ₹500",
-      "Every additional hour – ₹60 only"
+      "District & neighbouring town routes",
+      "Courteous, punctual chauffeurs",
+      "Round-trip comfort in your own car",
     ],
-    pricingPreview: "₹300 (2 hrs) • +₹60/addl hr",
-    rateBreakdown: "2h: ₹300 | 3h: ₹400 | 4h: ₹500",
-    buttonText: "Book Local Trip"
   },
   {
     id: "outstation-trip",
+    serialNo: "04",
     title: "Outstation Trip",
     tamilTitle: "வெளியூர் பயணம்",
-    badge: "Flagship Highway Service",
-    shortTagline: "One-day & multi-day outstation journeys",
-    duration: "1 Night / 1 Day",
-    rate: "₹1,300",
-    rateUnit: "/ One Day",
-    priceText: "₹1,300 per day",
+    badge: "Flagship Service",
+    duration: "Day & Multi-Day",
     iconName: "Navigation",
-    categoryKey: "OUTSTATION TRIP",
-    featured: true,
     group: "intercity",
-    description: "Relax in your own car during long highway journeys. Our professional drivers manage long-distance family tours, temple circuits, business visits, and hill station holidays.",
+    featured: true,
+    description:
+      "Relax in your own car during long highway journeys. Skilled chauffeurs handle family tours, temple circuits, business visits, and hill station trips.",
     features: [
-      "₹1,300 per Day (1 Night / 1 Day)",
-      "Strict 12 hours driving limit for safety",
-      "Food and accommodation extra",
-      "Expert highway & night driving skills"
+      "Safety-capped daily driving hours",
+      "Experienced in highway & night driving",
+      "Multi-day tour scheduling available",
     ],
-    pricingPreview: "₹1,300 / One Day (12h driving)",
-    rateBreakdown: "₹1,300 / Day • 12h driving only • 1N/1D",
-    buttonText: "Book Outstation Trip"
   },
   {
     id: "one-way-drop",
+    serialNo: "05",
     title: "One-Way Drop",
     tamilTitle: "ஒரு வழி பயணம்",
-    badge: "Fixed Corridors",
-    shortTagline: "Point-to-point intercity drops",
-    duration: "Direct Destination Drop",
-    rate: "From ₹500",
-    rateUnit: "fixed route fare",
-    priceText: "Tirunelveli ₹500 • Madurai ₹1,000",
+    badge: "Station & Airport",
+    duration: "Direct Drop",
     iconName: "Milestone",
-    categoryKey: "ONE-WAY DROP",
     group: "intercity",
-    description: "Heading to a railway junction, airport, or hospital without driving back? Our chauffeur safely drops your vehicle and family at your destination city.",
+    description:
+      "Heading to a railway junction, airport, or hospital without driving back? A KAYESH driver safely delivers you and your vehicle to your destination.",
     features: [
-      "Tenkasi → Tirunelveli: ₹500",
-      "Tenkasi → Madurai: ₹1,000",
-      "Price varies according to destination distance",
-      "Extra return transportation charges apply"
+      "Direct airport & railway transfers",
+      "Safe vehicle handover on arrival",
+      "Custom destination quotes via WhatsApp",
     ],
-    pricingPreview: "Tirunelveli ₹500 • Madurai ₹1,000",
-    rateBreakdown: "Tirunelveli: ₹500 | Madurai: ₹1,000",
-    buttonText: "Book One-Way Drop"
-  }
+  },
 ];

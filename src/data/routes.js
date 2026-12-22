@@ -1,78 +1,127 @@
 /**
- * Popular Travel Destinations from Tenkasi
- * Pricing is strictly listed ONLY for poster-verified routes (Tirunelveli ₹500, Madurai ₹1,000).
- * Other destinations display "Custom Quote via WhatsApp" without invented rates.
+ * KAYESH Popular Travel Corridors from Tenkasi
+ * Tariff amounts are hidden by default and linked to tariffConfig.js
+ * via tariffId so customers can tap "View Tariff" to inspect details.
  */
 
 export const POPULAR_ROUTES = [
   {
     id: "tenkasi-tirunelveli",
+    tariffId: "one-way-drop",
     from: "Tenkasi",
     to: "Tirunelveli",
     tamilTo: "திருநெல்வேலி",
     distance: "~55 km",
     approxDuration: "1 hr 15 mins",
-    price: "₹500",
-    priceType: "Official One-Way Drop",
-    priceVerified: true,
     category: "station",
-    badge: "Official Tariff",
-    tagline: "Frequent Corridor • Railway & District Hub",
-    highlights: ["Tirunelveli Railway Junction", "Government Medical College Hub", "District Collectorate & Courts"],
-    description: "The most frequent daily route from Tenkasi. Ideal for passenger railway transfers, hospital visits, and official district appointments.",
-    image: "/images/tirunelveli.jpg"
+    badge: "Railway & District Hub",
+    highlights: [
+      "Tirunelveli Railway Junction",
+      "Government Medical College",
+      "District Collectorate & Courts",
+    ],
+    description:
+      "Our most frequent corridor for railway transfers, hospital visits, and official district appointments.",
+    image: "/images/tirunelveli.jpg",
+    coords: { lat: 8.7139, lng: 77.7567 },
   },
   {
     id: "tenkasi-madurai",
+    tariffId: "one-way-drop",
     from: "Tenkasi",
     to: "Madurai",
     tamilTo: "மதுரை",
     distance: "~155 km",
     approxDuration: "3 hrs 15 mins",
-    price: "₹1,000",
-    priceType: "Official One-Way Drop",
-    priceVerified: true,
     category: "airport",
-    badge: "Official Tariff",
-    tagline: "Airport & Cultural Hub • NH744 Highway",
-    highlights: ["Madurai Airport (IXM) Flights", "Meenakshi Amman Temple Darshan", "AIIMS & Super Specialty Hospitals"],
-    description: "Crucial highway link for flight departures at Madurai Airport, specialized healthcare at multi-specialty centers, and temple visits.",
-    image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80"
+    badge: "Airport & Cultural Hub",
+    highlights: [
+      "Madurai Airport (IXM)",
+      "Meenakshi Amman Temple",
+      "Super Specialty Hospitals",
+    ],
+    description:
+      "Direct NH744 highway link for flight departures, specialized healthcare visits, and family temple trips.",
+    image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80",
+    coords: { lat: 9.9252, lng: 78.1198 },
   },
   {
     id: "tenkasi-rajapalayam",
+    tariffId: "local-trip",
     from: "Tenkasi",
     to: "Rajapalayam",
     tamilTo: "ராஜபாளையம்",
     distance: "~50 km",
     approxDuration: "1 hr",
-    price: "Custom Fare",
-    priceType: "Local Hourly / Outstation",
-    priceVerified: false,
     category: "regional",
-    badge: "Hourly / Quoted",
-    tagline: "Textile Corridor • Srivilliputhur Route",
-    note: "Priced under Local Trip hourly tariff or custom quote. Contact on WhatsApp for exact route fare.",
-    highlights: ["Srivilliputhur Temple Corridor", "Textile & Cotton Mills Belt", "Western Ghats Foothills"],
-    description: "Frequent local trip corridor for cotton mill trade, family visits, and regional transit along the scenic NH744.",
-    image: "/images/rajapalayam.jpg"
+    badge: "Regional Corridor",
+    highlights: [
+      "Srivilliputhur Temple Route",
+      "Textile & Mills Belt",
+      "Western Ghats Foothills",
+    ],
+    description:
+      "Frequent regional corridor for business visits, family travel, and scenic foothills transit.",
+    image: "/images/rajapalayam.jpg",
+    coords: { lat: 9.4533, lng: 77.5536 },
   },
   {
     id: "tenkasi-trivandrum",
+    tariffId: "outstation-trip",
     from: "Tenkasi",
     to: "Trivandrum",
     tamilTo: "திருவனந்தபுரம்",
     distance: "~110 km",
     approxDuration: "3 hrs",
-    price: "Custom Fare",
-    priceType: "Interstate Outstation",
-    priceVerified: false,
     category: "airport",
     badge: "Interstate Ghats",
-    tagline: "Interstate Scenic Ghats • Kerala Capital",
-    note: "Interstate route through Shenkottai/Aryankavu ghats. Contact directly on WhatsApp for day package availability.",
-    highlights: ["TRV International Airport", "Regional Cancer Centre (RCC)", "Padmanabhaswamy Temple"],
-    description: "Scenic Western Ghats mountain corridor connecting Tenkasi to Kerala's capital. Popular for international airport drops and hospital visits.",
-    image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80"
-  }
+    highlights: [
+      "TRV International Airport",
+      "Regional Cancer Centre (RCC)",
+      "Padmanabhaswamy Temple",
+    ],
+    description:
+      "Scenic Western Ghats route connecting Tenkasi to Kerala's capital for airport drops and hospital visits.",
+    image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80",
+    coords: { lat: 8.5241, lng: 76.9366 },
+  },
+];
+
+export const QUICK_LOCATIONS = [
+  {
+    name: "Omni Bus Stand, Tenkasi",
+    address: "#6, Near Omni Bus Stand, Tenkasi, Tamil Nadu 627811",
+    lat: 8.9594,
+    lng: 77.3152,
+  },
+  {
+    name: "Tenkasi Railway Station",
+    address: "Tenkasi Junction Railway Station, Tenkasi, Tamil Nadu 627811",
+    lat: 8.9609,
+    lng: 77.3094,
+  },
+  {
+    name: "Courtallam Main Falls",
+    address: "Courtallam Main Falls, Tenkasi, Tamil Nadu 627802",
+    lat: 8.9327,
+    lng: 77.2699,
+  },
+  {
+    name: "Tirunelveli Junction",
+    address: "Tirunelveli Junction Railway Station, Tamil Nadu 627001",
+    lat: 8.7139,
+    lng: 77.7567,
+  },
+  {
+    name: "Madurai Airport (IXM)",
+    address: "Madurai International Airport, Madurai, Tamil Nadu 625022",
+    lat: 9.8345,
+    lng: 78.0934,
+  },
+  {
+    name: "Rajapalayam Town",
+    address: "Rajapalayam, Virudhunagar District, Tamil Nadu 626117",
+    lat: 9.4533,
+    lng: 77.5536,
+  },
 ];

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, Menu, X, Car } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Phone, Menu, X } from 'lucide-react';
 import Logo from './Logo';
 import WhatsAppIcon from './WhatsAppIcon';
 import { COMPANY_INFO } from '../data/pricing';
@@ -12,15 +13,10 @@ export default function Navbar({ onOpenBooking }) {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 24);
 
-      // Active section tracking
-      const sections = ['home', 'services', 'routes', 'tariff', 'about', 'contact'];
-      const scrollPosition = window.scrollY + 120;
+      const sections = ['home', 'book-now', 'services', 'routes', 'tariff', 'about', 'contact'];
+      const scrollPosition = window.scrollY + 140;
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
@@ -38,7 +34,7 @@ export default function Navbar({ onOpenBooking }) {
   const navLinks = [
     { name: 'Home', href: '#home', id: 'home' },
     { name: 'Services', href: '#services', id: 'services' },
-    { name: 'Popular Routes', href: '#routes', id: 'routes' },
+    { name: 'Routes', href: '#routes', id: 'routes' },
     { name: 'Tariff', href: '#tariff', id: 'tariff' },
     { name: 'About', href: '#about', id: 'about' },
     { name: 'Contact', href: '#contact', id: 'contact' },
@@ -55,152 +51,158 @@ export default function Navbar({ onOpenBooking }) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'bg-white/98 backdrop-blur-md shadow-subtle border-b border-slate-200/80 py-1.5 sm:py-2'
-          : 'bg-white/92 backdrop-blur-md border-b border-slate-200/60 py-2 sm:py-2.5'
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 pt-safe px-3 sm:px-5 lg:px-8 ${
+        scrolled ? 'pt-2 sm:pt-2.5' : 'pt-2.5 sm:pt-3.5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          
-          {/* Official Brand Logo & Wordmark */}
+      <div
+        className={`max-w-6xl mx-auto rounded-full px-3 sm:px-4 lg:px-5 transition-all duration-300 flex items-center justify-between gap-2 sm:gap-3 ${
+          scrolled
+            ? 'py-1.5 sm:py-2 bg-[#F8FAFC]/75 backdrop-blur-2xl backdrop-saturate-[190%] border border-[#0B1628]/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_14px_36px_-10px_rgba(11,22,40,0.16)]'
+            : 'py-2 sm:py-2.5 bg-[#F8FAFC]/58 backdrop-blur-2xl backdrop-saturate-[180%] border border-[#0B1628]/8 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_-12px_rgba(11,22,40,0.12)]'
+        }`}
+      >
+        {/* KAYESH Brand Logo */}
+        <a
+          href="#home"
+          onClick={(e) => handleNavClick(e, '#home')}
+          className="group flex items-center rounded-full focus:outline-none pl-0.5 shrink-0"
+          aria-label="KAYESH Homepage"
+        >
+          <Logo variant="navbar" />
+        </a>
+
+        {/* Desktop Floating Liquid Glass Navigation */}
+        <nav className="hidden lg:flex items-center gap-0.5 bg-[#0B1628]/[0.045] backdrop-blur-md border border-[#0B1628]/[0.06] rounded-full p-1">
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                className={`relative text-xs font-semibold px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap ${
+                  isActive
+                    ? 'text-[#F8FAFC]'
+                    : 'text-[#0B1628]/70 hover:text-[#0B1628]'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="activeNavPill"
+                    transition={{ type: 'spring', bounce: 0.15, duration: 0.4 }}
+                    className="absolute inset-0 rounded-full bg-[#0B1628] shadow-sm -z-10"
+                  />
+                )}
+                <span>{link.name}</span>
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Desktop Actions */}
+        <div className="hidden md:flex items-center gap-2 shrink-0">
           <a
-            href="#home"
-            onClick={(e) => handleNavClick(e, '#home')}
-            className="group flex items-center text-left focus:outline-none focus:ring-2 focus:ring-[#0B4A3F]/30 rounded-lg p-0.5 transition-opacity hover:opacity-95"
-            aria-label="KS Acting Driving Service Homepage"
+            href={`tel:${COMPANY_INFO.phone}`}
+            className="btn-press inline-flex items-center gap-1.5 text-xs font-bold text-[#10B981] hover:bg-[#10B981]/10 px-3 py-1.5 rounded-full transition-colors whitespace-nowrap"
+            title="Call KAYESH"
           >
-            <Logo variant="navbar" />
+            <Phone className="w-3.5 h-3.5" />
+            <span>{COMPANY_INFO.phoneFormatted}</span>
           </a>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className={`text-xs sm:text-sm transition-all ${
-                    isActive
-                      ? 'bg-[#0B4A3F] text-white font-medium px-3.5 py-1 rounded-full shadow-sm'
-                      : 'text-slate-700 hover:text-[#0B4A3F] font-medium px-2.5 xl:px-3 py-1 rounded-lg'
-                  }`}
-                >
-                  {link.name}
-                </a>
-              );
-            })}
-          </nav>
+          <button
+            type="button"
+            onClick={() => openWhatsApp(WHATSAPP_TEMPLATES.GENERAL_INQUIRY())}
+            className="btn-press w-9 h-9 rounded-full bg-[#10B981]/12 hover:bg-[#10B981]/22 border border-[#10B981]/30 flex items-center justify-center"
+            title="Chat on WhatsApp"
+            aria-label="Chat on WhatsApp"
+          >
+            <WhatsAppIcon className="w-4 h-4 text-[#10B981]" />
+          </button>
 
-          {/* Desktop Right CTAs */}
-          <div className="hidden md:flex items-center gap-2.5">
-            <a
-              href={`tel:${COMPANY_INFO.phone}`}
-              className="btn-press flex items-center gap-1.5 text-xs font-bold text-slate-800 hover:text-[#0B4A3F] px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm transition-colors"
-              title="Call KS Acting Drivers"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#0B4A3F]" />
-              <span>{COMPANY_INFO.phone}</span>
-            </a>
+          <button
+            type="button"
+            onClick={() => onOpenBooking()}
+            className="btn-press btn-emerald px-4 py-2 rounded-full text-xs tracking-wide whitespace-nowrap"
+          >
+            Book Now
+          </button>
+        </div>
 
-            <button
-              onClick={() => openWhatsApp(WHATSAPP_TEMPLATES.GENERAL_INQUIRY())}
-              className="btn-press p-1.5 rounded-lg bg-[#25D366] text-white hover:bg-[#20bd5a] shadow-sm transition-transform hover:scale-105"
-              title="Chat on WhatsApp"
-              aria-label="Chat on WhatsApp"
-            >
-              <WhatsAppIcon className="w-4 h-4 text-white" />
-            </button>
-
-            <button
-              onClick={() => onOpenBooking()}
-              className="btn-press px-4 py-1.5 rounded-full bg-[#0B4A3F] hover:bg-[#083b32] text-white text-xs sm:text-sm font-semibold tracking-wide shadow-sm transition-all"
-            >
-              Book Now
-            </button>
-          </div>
-
-          {/* Mobile Navigation Trigger */}
-          <div className="flex md:hidden items-center gap-2">
-            <button
-              onClick={() => onOpenBooking()}
-              className="btn-press px-3 py-1.5 rounded-full bg-[#0B4A3F] text-white text-xs font-semibold shadow-sm"
-            >
-              Book Now
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="btn-press p-2 rounded-lg bg-white text-slate-800 border border-slate-200 focus:outline-none shadow-sm"
-              aria-label="Toggle Navigation Menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+        {/* Mobile Trigger */}
+        <div className="flex md:hidden items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => onOpenBooking()}
+            className="btn-press btn-emerald px-3.5 py-2 rounded-full text-xs"
+          >
+            Book Now
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="btn-press w-9 h-9 rounded-full bg-[#0B1628]/[0.06] text-[#0B1628] border border-[#0B1628]/10 flex items-center justify-center"
+            aria-label="Toggle Menu"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-white/98 backdrop-blur-xl border-b border-slate-200 px-4 pt-4 pb-6 mt-3 animate-fade-in shadow-xl">
-          <div className="flex flex-col space-y-1">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className={`px-4 py-3 rounded-xl text-base font-semibold flex items-center justify-between transition-colors ${
-                    isActive
-                      ? 'bg-[#E6F4F1] text-[#0C614C] font-bold border-l-4 border-[#0C614C]'
-                      : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
-                  }`}
-                >
-                  <span>{link.name}</span>
-                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#0C614C]"></span>}
-                </a>
-              );
-            })}
-          </div>
+      {/* Mobile Liquid Glass Menu Card */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
+            className="md:hidden max-w-6xl mx-auto mt-2 rounded-[26px] p-3 bg-[#F8FAFC]/88 backdrop-blur-2xl backdrop-saturate-[190%] border border-[#0B1628]/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_20px_48px_-14px_rgba(11,22,40,0.22)]"
+          >
+            <div className="flex flex-col space-y-1">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className={`px-4 py-3 rounded-2xl text-sm font-semibold flex items-center justify-between transition-colors ${
+                      isActive
+                        ? 'bg-[#0B1628] text-[#F8FAFC]'
+                        : 'text-[#0B1628]/80 hover:bg-[#0B1628]/5'
+                    }`}
+                  >
+                    <span>{link.name}</span>
+                  </a>
+                );
+              })}
+            </div>
 
-          <div className="mt-5 pt-5 border-t border-slate-200 grid grid-cols-2 gap-3">
-            <a
-              href={`tel:${COMPANY_INFO.phone}`}
-              className="btn-press flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-50 text-slate-900 text-sm font-bold border border-slate-200"
-            >
-              <Phone className="w-4 h-4 text-[#0C614C]" />
-              <span>Call Us</span>
-            </a>
-
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openWhatsApp(WHATSAPP_TEMPLATES.GENERAL_INQUIRY());
-              }}
-              className="btn-press flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#25D366] text-white text-sm font-bold shadow-sm"
-            >
-              <WhatsAppIcon className="w-4 h-4 text-white" />
-              <span>WhatsApp</span>
-            </button>
-          </div>
-
-          <div className="mt-3">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenBooking();
-              }}
-              className="btn-press w-full py-3.5 px-4 rounded-xl bg-[#0B4A3F] text-white text-sm font-bold uppercase tracking-wider shadow-sm flex items-center justify-center gap-2"
-            >
-              <Car className="w-4 h-4 text-white" />
-              <span>Book A Driver Now</span>
-            </button>
-          </div>
-        </div>
-      )}
+            <div className="mt-3 pt-3 border-t border-[#0B1628]/10 grid grid-cols-2 gap-2">
+              <a
+                href={`tel:${COMPANY_INFO.phone}`}
+                className="btn-press flex items-center justify-center gap-2 py-3 px-4 rounded-2xl border border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981] text-xs font-bold"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Call Now</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openWhatsApp(WHATSAPP_TEMPLATES.GENERAL_INQUIRY());
+                }}
+                className="btn-press btn-emerald flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-xs"
+              >
+                <WhatsAppIcon className="w-4 h-4 text-[#0B1628]" />
+                <span>WhatsApp</span>
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

@@ -1,209 +1,192 @@
-import React from 'react';
-import {
-  MapPin,
-  ArrowRight,
-  Clock,
-  Navigation,
-  Sparkles,
-  Plane,
-  Train,
-  CheckCircle2,
-} from 'lucide-react';
+import React, { useState } from 'react';
+import { MapPin, ArrowRight, Clock, Navigation, ReceiptText } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 import { POPULAR_ROUTES } from '../data/routes';
+import { getTariffById } from '../data/tariffConfig';
+import { TariffBottomSheet } from './TariffSheet';
 import { openWhatsApp, WHATSAPP_TEMPLATES } from '../utils/whatsapp';
+import MobileAutoCarousel from './MobileAutoCarousel';
 
 export default function PopularRoutes({ onOpenBooking }) {
-  const handleRouteBook = (route) => {
-    openWhatsApp(WHATSAPP_TEMPLATES.ROUTE_BOOKING(route.from, route.to, route.price));
+  const [selectedTariffId, setSelectedTariffId] = useState(null);
+  const [selectedRouteLabel, setSelectedRouteLabel] = useState('');
+
+  const selectedTariff = selectedTariffId ? getTariffById(selectedTariffId) : null;
+
+  const handleViewRouteTariff = (route) => {
+    setSelectedTariffId(route.tariffId);
+    setSelectedRouteLabel(`${route.from} → ${route.to}`);
+  };
+
+  const handleCloseTariff = () => {
+    setSelectedTariffId(null);
+    setSelectedRouteLabel('');
   };
 
   return (
-    <section id="routes" className="py-10 sm:py-14 lg:py-18 bg-white relative overflow-hidden border-b border-slate-200/60">
-      
-      {/* Ambient background glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#E6F4F1]/50 blur-[130px] rounded-full pointer-events-none -z-10"></div>
-
+    <section
+      id="routes"
+      className="py-12 sm:py-16 lg:py-20 bg-[#F8FAFC] relative overflow-hidden border-b border-[#0B1628]/[0.06] scroll-mt-20"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F4F1] text-[#0C614C] text-xs font-bold uppercase tracking-wider mb-2.5 border border-[#0C614C]/25 shadow-sm">
-            <Navigation className="w-3.5 h-3.5 text-[#0C614C]" />
-            <span>Connecting South Tamil Nadu & Kerala</span>
+        {/* Header */}
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass text-[11px] font-bold uppercase tracking-wider text-[#0B1628]/75 mb-3">
+            <Navigation className="w-3.5 h-3.5" />
+            <span>Popular Corridors</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight mb-1.5 font-display">
-            Popular Travel Destinations
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1628] tracking-display">
+            Frequent Travel Routes
           </h2>
 
-          <div className="text-sm sm:text-lg font-bold text-[#0C614C] font-tamil mb-2.5">
+          <p className="text-sm font-semibold text-[#0B1628]/55 font-tamil mt-1.5">
             பிரபலமான பயண வழித்தடங்கள்
-          </div>
+          </p>
 
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            Frequent travel corridors from Tenkasi for railway transfers, international airport connectivity, specialized hospital visits, and scenic pilgrimage tours.
+          <p className="text-xs sm:text-sm text-[#0B1628]/65 mt-2.5 leading-relaxed">
+            Direct corridors from Tenkasi for railway stations, airports, hospitals, and scenic tours. Tap <span className="font-bold text-[#0B1628]">View Tariff</span> to reveal demo fare details.
           </p>
         </div>
 
-        {/* 4 Routes Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        {/* Routes: Horizontal Auto-Scroll on Mobile, Grid on Desktop */}
+        <MobileAutoCarousel
+          gridClassName="md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-5"
+          cardWidthClass="w-[80vw] max-w-[300px]"
+          intervalMs={4200}
+          ariaLabel="Popular travel routes"
+        >
           {POPULAR_ROUTES.map((route) => {
-            const hasVerifiedPrice = route.priceVerified;
-
+            const isSelected = selectedRouteLabel === `${route.from} → ${route.to}`;
             return (
               <div
                 key={route.id}
-                className="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-[#0C614C]/50 transition-all duration-300 flex flex-col justify-between group"
+                className={`h-full rounded-[26px] overflow-hidden liquid-glass flex flex-col justify-between transition-all duration-200 group ${
+                  isSelected ? 'ring-2 ring-[#10B981] shadow-glass' : 'hover:shadow-glass'
+                }`}
               >
                 <div>
-                  {/* Route Image Banner */}
-                  <div className="relative h-40 sm:h-44 overflow-hidden bg-slate-950">
+                  {/* Image */}
+                  <div className="relative h-36 sm:h-40 lg:h-44 overflow-hidden bg-[#0B1628]">
                     <img
                       src={route.image}
                       alt={`${route.from} to ${route.to}`}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out opacity-90"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-90"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/35 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B1628]/90 via-[#0B1628]/30 to-transparent" />
 
-                    {/* Top Status Badge */}
                     <div className="absolute top-3 right-3">
-                      <span
-                        className={`px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shadow-sm backdrop-blur-md border ${
-                          hasVerifiedPrice
-                            ? 'bg-[#0C614C] text-white border-[#0C614C]/40'
-                            : 'bg-white/95 text-slate-800 border-slate-200'
-                        }`}
-                      >
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider liquid-glass-dark text-[#F8FAFC]">
                         {route.badge}
                       </span>
                     </div>
 
-                    {/* From - To Overlay */}
-                    <div className="absolute bottom-3 left-3 right-3 text-white">
-                      <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
+                    <div className="absolute bottom-3 left-3.5 right-3.5 text-[#F8FAFC]">
+                      <div className="flex items-center gap-1.5 text-sm font-extrabold">
                         <span>{route.from}</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                        <span className="text-white font-extrabold text-sm">{route.to}</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
+                        <span>{route.to}</span>
                       </div>
-                      <div className="text-[11px] font-tamil text-emerald-300 font-semibold mt-0.5">
+                      <div className="text-[11px] font-tamil text-[#F8FAFC]/75 mt-0.5">
                         {route.tamilTo}
                       </div>
                     </div>
                   </div>
 
-                  {/* Route Details Body */}
-                  <div className="p-5">
-                    
-                    {/* Distance & Duration Strip */}
-                    <div className="flex items-center justify-between text-xs text-slate-500 mb-3.5 pb-3 border-b border-slate-100">
-                      <span className="flex items-center gap-1 font-bold text-slate-700">
-                        <MapPin className="w-3.5 h-3.5 text-[#0C614C]" />
+                  {/* Body */}
+                  <div className="p-4 sm:p-5">
+                    <div className="flex items-center justify-between text-xs text-[#0B1628]/65 mb-3 pb-3 border-b border-[#0B1628]/8">
+                      <span className="inline-flex items-center gap-1 font-bold text-[#0B1628]">
+                        <MapPin className="w-3.5 h-3.5" />
                         {route.distance}
                       </span>
-                      <span className="flex items-center gap-1 font-semibold text-slate-600">
-                        <Clock className="w-3.5 h-3.5 text-[#0C614C]" />
+                      <span className="inline-flex items-center gap-1 font-semibold">
+                        <Clock className="w-3.5 h-3.5" />
                         {route.approxDuration}
                       </span>
                     </div>
 
-                    {/* Price Block */}
-                    <div className="mb-3.5">
-                      <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                        {route.priceType}
-                      </div>
-                      <div className="flex items-baseline gap-2 mt-0.5">
-                        <span className="text-2xl sm:text-3xl font-black text-[#024F45]">
-                          {route.price}
-                        </span>
-                        {hasVerifiedPrice ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] text-[#0C614C] font-bold bg-[#E6F4F1] px-2 py-0.5 rounded-full border border-[#0C614C]/20">
-                            <CheckCircle2 className="w-3 h-3" />
-                            Official
-                          </span>
-                        ) : (
-                          <span className="text-[11px] text-slate-500 font-medium">
-                            On Request
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Description */}
-                    <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                    <p className="text-xs text-[#0B1628]/65 leading-relaxed mb-3">
                       {route.description}
                     </p>
 
-                    {/* Highlights Tags */}
-                    <div className="space-y-1.5 mb-2">
-                      {route.highlights.map((h, hIdx) => (
-                        <div key={hIdx} className="flex items-start gap-1.5 text-[11px] text-slate-700 font-medium">
-                          <span className="w-1 h-1 rounded-full bg-[#0C614C] shrink-0 mt-1.5"></span>
+                    <ul className="space-y-1.5">
+                      {route.highlights.map((h) => (
+                        <li
+                          key={h}
+                          className="flex items-start gap-2 text-[11px] text-[#0B1628]/75 font-medium"
+                        >
+                          <span className="w-1 h-1 rounded-full bg-[#0B1628]/50 shrink-0 mt-1.5" />
                           <span>{h}</span>
-                        </div>
+                        </li>
                       ))}
-                    </div>
-
+                    </ul>
                   </div>
                 </div>
 
-                {/* Bottom Action Buttons */}
-                <div className="p-5 pt-0 grid grid-cols-2 gap-2">
-                  <button
-                    onClick={() => {
-                      if (onOpenBooking) {
+                {/* Actions: Booking first, tariff kept subtle */}
+                <div className="p-4 sm:p-5 pt-0 space-y-2">
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
                         onOpenBooking({
-                          serviceId: route.category === 'station' || route.category === 'airport' ? 'one-way-drop' : route.category === 'regional' ? 'local-trip' : 'outstation-trip',
+                          serviceId: route.tariffId,
                           destination: route.to,
-                          tripType: route.category === 'regional' || route.id === 'tenkasi-trivandrum' ? 'round-trip' : 'one-way',
-                          pickup: route.from || 'Tenkasi',
-                          title: `${route.from} → ${route.to} (${route.price})`,
+                          destinationMeta: route.coords
+                            ? {
+                                address: `${route.to}, Tamil Nadu / Kerala`,
+                                lat: route.coords.lat,
+                                lng: route.coords.lng,
+                                googleMapsLink: `https://www.google.com/maps?q=${route.coords.lat.toFixed(6)},${route.coords.lng.toFixed(6)}`,
+                              }
+                            : null,
+                          tripType:
+                            route.tariffId === 'one-way-drop' ? 'one-way' : 'round-trip',
+                          pickup: route.from,
+                          title: `${route.from} → ${route.to}`,
                         });
-                      } else {
-                        handleRouteBook(route);
+                      }}
+                      className="btn-press btn-emerald h-10 px-2 rounded-xl text-xs flex items-center justify-center"
+                    >
+                      Book Route
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openWhatsApp(WHATSAPP_TEMPLATES.ROUTE_BOOKING(route.from, route.to))
                       }
-                    }}
-                    className="btn-press py-2.5 px-2 rounded-xl bg-[#0B4A3F] hover:bg-[#07362e] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1 shadow-sm transition-colors"
-                  >
-                    <span>Book Route</span>
-                  </button>
+                      className="btn-press h-10 px-2 rounded-xl border border-[#10B981]/30 text-[#0B1628] text-xs font-bold flex items-center justify-center gap-1 hover:bg-[#10B981]/10"
+                    >
+                      <WhatsAppIcon className="w-3.5 h-3.5 text-[#10B981]" />
+                      <span>Chat</span>
+                    </button>
+                  </div>
 
                   <button
-                    onClick={() => handleRouteBook(route)}
-                    className="btn-press py-2.5 px-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-colors"
-                    title="Direct WhatsApp Booking"
+                    type="button"
+                    onClick={() => handleViewRouteTariff(route)}
+                    className="btn-press w-full py-1 text-[11px] font-semibold text-[#0B1628]/55 hover:text-[#10B981] flex items-center justify-center gap-1 transition-colors"
                   >
-                    <WhatsAppIcon className="w-4 h-4 text-white" />
-                    <span>WhatsApp</span>
+                    <ReceiptText className="w-3 h-3" />
+                    <span>{isSelected ? 'Hide tariff' : 'View tariff'}</span>
                   </button>
                 </div>
-
               </div>
             );
           })}
-        </div>
-
-        {/* Custom Outstation Route Inquiry Banner */}
-        <div className="mt-14 max-w-3xl mx-auto p-5 sm:p-6 rounded-2xl bg-[#FAFCFA] border border-slate-200/90 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <h4 className="text-sm sm:text-base font-bold text-slate-900">
-              Need a Driver for Custom Outstation Travel?
-            </h4>
-            <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-              Traveling to Chennai, Coimbatore, Courtallam, Kanyakumari, or Bangalore in your personal car?
-            </p>
-          </div>
-          <button
-            onClick={() => openWhatsApp(WHATSAPP_TEMPLATES.GENERAL_INQUIRY())}
-            className="btn-press whitespace-nowrap px-5 py-2.5 rounded-full bg-[#0C614C] hover:bg-[#094c3b] text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm shrink-0"
-          >
-            <WhatsAppIcon className="w-4 h-4 text-white" />
-            <span>Get Custom Fare Quote</span>
-          </button>
-        </div>
-
+        </MobileAutoCarousel>
       </div>
+
+      {/* Liquid Glass Tariff Popup Container (Modal on Desktop, Bottom Sheet on Mobile) */}
+      <TariffBottomSheet
+        tariff={selectedTariff}
+        isOpen={Boolean(selectedTariff)}
+        onClose={handleCloseTariff}
+        onBookService={onOpenBooking}
+      />
     </section>
   );
 }

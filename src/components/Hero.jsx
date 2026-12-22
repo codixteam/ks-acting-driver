@@ -1,172 +1,211 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import {
-  MapPin,
   Play,
   Volume2,
   VolumeX,
+  ArrowRight,
+  Phone,
   ShieldCheck,
   Car,
+  Navigation,
   Clock,
 } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 import { COMPANY_INFO } from '../data/pricing';
 import { openWhatsApp, WHATSAPP_TEMPLATES } from '../utils/whatsapp';
 
+const TYPED_PHRASES = [
+  'Safely driven.',
+  'Always on time.',
+  'Ready anytime.',
+  'Trusted drivers.',
+];
+
 export default function Hero({ onOpenBooking }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [typedText, setTypedText] = useState(TYPED_PHRASES[0]);
+  const [isDeleting, setIsDeleting] = useState(false);
   const videoRef = useRef(null);
 
+  useEffect(() => {
+    const reduceMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
+    const currentPhrase = TYPED_PHRASES[phraseIndex];
+    let timeout;
+
+    if (!isDeleting && typedText === currentPhrase) {
+      timeout = setTimeout(() => setIsDeleting(true), 1800);
+    } else if (isDeleting && typedText === '') {
+      setIsDeleting(false);
+      setPhraseIndex((prev) => (prev + 1) % TYPED_PHRASES.length);
+    } else {
+      const speed = isDeleting ? 36 : 68;
+      timeout = setTimeout(() => {
+        setTypedText(
+          isDeleting
+            ? currentPhrase.slice(0, typedText.length - 1)
+            : currentPhrase.slice(0, typedText.length + 1)
+        );
+      }, speed);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [typedText, isDeleting, phraseIndex]);
+
   const togglePlay = () => {
-    if (videoRef.current) {
-      if (videoRef.current.paused) {
-        videoRef.current.muted = isMuted;
-        videoRef.current.play().then(() => {
-          setIsPlaying(true);
-        }).catch(() => {
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) {
+      videoRef.current.muted = isMuted;
+      videoRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {
           videoRef.current.muted = true;
           setIsMuted(true);
-          videoRef.current.play().then(() => {
-            setIsPlaying(true);
-          });
+          videoRef.current.play().then(() => setIsPlaying(true));
         });
-      } else {
-        videoRef.current.pause();
-        setIsPlaying(false);
-      }
+    } else {
+      videoRef.current.pause();
+      setIsPlaying(false);
     }
   };
 
   const toggleMute = (e) => {
     e.stopPropagation();
-    if (videoRef.current) {
-      const nextMuted = !isMuted;
-      videoRef.current.muted = nextMuted;
-      setIsMuted(nextMuted);
-    }
+    if (!videoRef.current) return;
+    const nextMuted = !isMuted;
+    videoRef.current.muted = nextMuted;
+    setIsMuted(nextMuted);
   };
 
-  const handleScrollToTariff = (e) => {
-    e.preventDefault();
-    const el = document.getElementById('tariff');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const pillars = [
+    { icon: ShieldCheck, label: 'Verified Chauffeurs', detail: 'Background checked' },
+    { icon: Car, label: 'Your Own Vehicle', detail: 'Manual & automatic' },
+    { icon: Navigation, label: 'Exact Map Pickup', detail: 'Live GPS pin' },
+    { icon: Clock, label: 'Flexible Duty', detail: 'Local & outstation' },
+  ];
 
   return (
     <section
       id="home"
-      className="relative w-full flex flex-col justify-center overflow-hidden bg-[#FAFCFA] pt-14 sm:pt-16 lg:pt-20 pb-6 sm:pb-8 lg:pb-10"
+      className="relative w-full overflow-hidden bg-[#F8FAFC] pt-24 sm:pt-28 lg:pt-32 pb-10 sm:pb-12 lg:pb-14 border-b border-[#0B1628]/[0.07]"
     >
-      {/* Deep Emerald Organic Wave Swoosh at Bottom Right */}
-      <svg
-        viewBox="0 0 1000 280"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="absolute -bottom-6 right-0 w-[55%] sm:w-[48%] lg:w-[42%] max-w-[700px] pointer-events-none z-0"
-        aria-hidden="true"
-      >
-        <path
-          d="M 0 280 C 260 270, 480 130, 720 90 C 850 65, 940 90, 1000 120 L 1000 280 Z"
-          fill="url(#heroEmeraldWaveGrad)"
-        />
-        <defs>
-          <linearGradient id="heroEmeraldWaveGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#0B5C4D" />
-            <stop offset="100%" stopColor="#024F45" />
-          </linearGradient>
-        </defs>
-      </svg>
-
-      {/* Main Content Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-        
-        {/* Top Eyebrow Location Pill Badge */}
-        <div className="flex justify-start mb-3 sm:mb-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 shadow-sm">
-            <MapPin className="w-4 h-4 text-[#0C614C] shrink-0 fill-[#0C614C]" />
-            <span className="font-extrabold text-slate-900">Tenkasi</span>
-            <span className="text-slate-300">|</span>
-            <span className="text-slate-600">Premier Acting Driver Service</span>
-          </div>
-        </div>
-
-        {/* Hero Two-Column Grid */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          
-          {/* Left Column: Typography & Action Buttons */}
-          <div className="lg:col-span-6 text-left">
-            
-            {/* Main Brand Heading */}
-            <h1 className="text-3xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.08] text-slate-900 mb-1.5 sm:mb-2 font-display">
-              KS ACTING <br />
-              <span className="text-[#024F45]">
-                DRIVING SERVICE
+          {/* Left Column: Clean Editorial Typography */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ type: 'spring', bounce: 0, duration: 0.5 }}
+            className="lg:col-span-6 text-left"
+          >
+            {/* Plain Uppercase Eyebrow */}
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#0B1628]/55 mb-4 sm:mb-5"
+            >
+              Professional Acting Driver Service
+            </motion.p>
+
+            {/* Stacked Headline with Single-Line Auto-Typing Emerald Green Highlight */}
+            <h1 className="text-[2.35rem] sm:text-5xl xl:text-[3.85rem] font-extrabold text-[#0B1628] tracking-[-0.035em] leading-[1.08]">
+              <span className="block">Your car.</span>
+              <span className="block min-h-[1.15em] whitespace-nowrap text-[#10B981]">
+                {typedText}
+                <motion.span
+                  aria-hidden="true"
+                  animate={{ opacity: [1, 0, 1] }}
+                  transition={{ duration: 0.85, repeat: Infinity, ease: 'steps(2)' }}
+                  className="inline-block w-[3px] h-[0.86em] bg-[#10B981] ml-1 align-[-0.06em] rounded-full"
+                />
               </span>
             </h1>
 
-            {/* Tamil Brand Title */}
-            <div className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-slate-900 font-tamil mb-3 sm:mb-4 tracking-wide">
-              ஆக்டிங் டிரைவர் சேவை • தென்காசி
-            </div>
+            {/* Subtle Tamil Tagline */}
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              className="text-sm sm:text-base font-medium text-[#0B1628]/55 font-tamil mt-4 sm:mt-5"
+            >
+              {COMPANY_INFO.taglineTamil}
+            </motion.p>
 
-            {/* Tagline Block with Emerald Green Left Accent Bar */}
-            <div className="border-l-4 border-[#0C614C] pl-3.5 mb-3 sm:mb-4">
-              <div className="text-lg sm:text-xl lg:text-2xl font-black text-slate-900 leading-snug">
-                Your Journey. Our<br />Responsibility.
-              </div>
-            </div>
+            {/* Clean Editorial Subtitle */}
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.46, ease: [0.22, 1, 0.36, 1] }}
+              className="text-sm sm:text-[15px] text-[#0B1628]/65 leading-relaxed mt-3.5 max-w-lg"
+            >
+              From everyday errands to outstation journeys, enjoy the comfort of your own car with a professional driver.
+            </motion.p>
 
-            {/* Value Proposition Description */}
-            <p className="text-slate-600 text-xs sm:text-sm lg:text-base leading-relaxed mb-5 sm:mb-6 max-w-lg">
-              Reliable, verified acting drivers for your everyday city errands, outstation family tours, and one-way drops from Tenkasi. Hourly tariffs starting from just{' '}
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#0C614C] text-white font-black text-xs sm:text-sm shadow-sm mx-0.5">
-                ₹300
-              </span>{' '}
-              with complete pricing transparency.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            {/* Minimal Action Row */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-7 flex flex-wrap items-center gap-3"
+            >
               <button
-                onClick={() => openWhatsApp(WHATSAPP_TEMPLATES.GENERAL_INQUIRY())}
-                className="btn-press inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 rounded-full bg-[#0B4A3F] hover:bg-[#07362e] text-white font-bold text-xs sm:text-sm md:text-base shadow-md shadow-[#0B4A3F]/25 transition-all"
+                type="button"
+                onClick={() => onOpenBooking()}
+                className="btn-press btn-emerald h-12 px-6 rounded-full text-sm inline-flex items-center gap-2"
               >
-                <WhatsAppIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-                <span>Book Driver on WhatsApp</span>
+                <span>Book a Driver</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => openWhatsApp(WHATSAPP_TEMPLATES.GENERAL_INQUIRY())}
+                className="btn-press h-12 px-5 rounded-full bg-white/85 hover:bg-white border border-[#0B1628]/12 text-[#0B1628] text-sm font-bold inline-flex items-center gap-2 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.08)]"
+              >
+                <WhatsAppIcon className="w-4 h-4 text-[#10B981]" />
+                <span>WhatsApp</span>
               </button>
 
               <a
-                href="#tariff"
-                onClick={handleScrollToTariff}
-                className="btn-press inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm md:text-base border border-slate-200 hover:border-[#0B4A3F] shadow-sm transition-all"
+                href={`tel:${COMPANY_INFO.phone}`}
+                className="btn-press h-12 px-2 inline-flex items-center gap-1.5 text-sm font-bold text-[#10B981] hover:underline"
               >
-                <span>Explore Tariffs</span>
-                <span className="text-slate-600">→</span>
+                <Phone className="w-4 h-4" />
+                <span>{COMPANY_INFO.phoneFormatted}</span>
               </a>
-            </div>
+            </motion.div>
+          </motion.div>
 
-          </div>
-
-          {/* Right Column: Video Cinema Showcase */}
-          <div className="lg:col-span-6 relative">
-            
-            {/* Luxury Video Cinema Box with Tap to Play / Pause */}
+          {/* Right Column: Precision Showcase Frame (Paused & Muted by Default) */}
+          <motion.div
+            initial={{ opacity: 0, y: 18, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: 'spring', bounce: 0, duration: 0.55, delay: 0.08 }}
+            className="lg:col-span-6"
+          >
             <div
               onClick={togglePlay}
-              className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/95 bg-slate-950 p-0.5 cursor-pointer group select-none"
               role="button"
               tabIndex={0}
-              aria-label={isPlaying ? "Pause video" : "Play video"}
+              aria-label={isPlaying ? 'Pause video' : 'Play video'}
               onKeyDown={(e) => {
                 if (e.key === ' ' || e.key === 'Enter') {
                   e.preventDefault();
                   togglePlay();
                 }
               }}
+              className="relative rounded-[28px] bg-[#0B1628] p-1.5 sm:p-2 shadow-[0_32px_70px_-20px_rgba(11,22,40,0.32)] ring-1 ring-[#0B1628]/10 cursor-pointer group select-none"
             >
-              <div className="relative aspect-[16/9] w-full bg-slate-900 rounded-[22px] overflow-hidden">
+              <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-[#0B1628] rounded-[22px] overflow-hidden">
                 <video
                   ref={videoRef}
                   loop
@@ -175,109 +214,60 @@ export default function Hero({ onOpenBooking }) {
                   poster="/images/ks-hero-poster.jpg"
                   onPlay={() => setIsPlaying(true)}
                   onPause={() => setIsPlaying(false)}
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
                 >
                   <source src="/videos/ks-hero-video.mp4" type="video/mp4" />
                   Your browser does not support HTML5 video.
                 </video>
 
-                {/* Big Center Play Button Overlay when Paused */}
                 {!isPlaying && (
-                  <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/35 backdrop-blur-[2px] transition-all duration-300">
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#0C614C] text-white shadow-2xl flex items-center justify-center border-2 border-white/90 transform group-hover:scale-110 active:scale-95 transition-all">
-                      <Play className="w-7 h-7 sm:w-9 sm:h-9 fill-white text-white ml-1" />
+                  <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#0B1628]/25 backdrop-blur-[1.5px] transition-opacity duration-200">
+                    <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-[#10B981] text-[#0B1628] shadow-[0_16px_40px_-8px_rgba(11,22,40,0.5)] flex items-center justify-center border-2 border-[#F8FAFC]/85 group-hover:scale-105 active:scale-95 transition-transform">
+                      <Play className="w-7 h-7 fill-[#0B1628] ml-1" />
                     </div>
                   </div>
                 )}
 
-                {/* Sleek Floating Sound Toggle (Mute / Unmute) */}
                 <button
                   type="button"
                   onClick={toggleMute}
-                  className="btn-press absolute bottom-3 right-3 z-30 p-2 sm:p-2.5 rounded-full bg-black/60 hover:bg-black/85 text-white backdrop-blur-md border border-white/20 shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-white/40"
-                  aria-label={isMuted ? "Unmute video" : "Mute video"}
-                  title={isMuted ? "Click to unmute" : "Click to mute"}
+                  className="btn-press absolute bottom-3 right-3 z-30 w-10 h-10 rounded-full liquid-glass-dark text-[#F8FAFC] flex items-center justify-center"
+                  aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                  title={isMuted ? 'Unmute' : 'Mute'}
                 >
                   {isMuted ? (
-                    <VolumeX className="w-4 h-4 text-slate-200" />
+                    <VolumeX className="w-4 h-4 text-[#F8FAFC]/85" />
                   ) : (
-                    <Volume2 className="w-4 h-4 text-emerald-400" />
+                    <Volume2 className="w-4 h-4 text-[#10B981]" />
                   )}
                 </button>
               </div>
             </div>
-
-          </div>
-
+          </motion.div>
         </div>
 
-        {/* Bottom Floating 4-Feature Trust Strip (Slim, Elegant & Proportional) */}
-        <div className="relative z-20 mt-6 sm:mt-8 bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-full shadow-lg shadow-slate-900/5 border border-slate-200/80 px-4 py-2.5 sm:px-6 sm:py-3 max-w-5xl mx-auto">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:divide-x divide-slate-200">
-            
-            {/* Card 1: Verified Drivers */}
-            <div className="flex items-center gap-2.5 px-1 sm:px-2">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#0C614C] text-[#0C614C] bg-[#E6F4F1] flex items-center justify-center shrink-0 shadow-sm">
-                <ShieldCheck className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs sm:text-sm font-bold text-slate-900 leading-tight truncate">
-                  Verified Drivers
-                </div>
-                <div className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 truncate">
-                  Trusted & Experienced
-                </div>
-              </div>
-            </div>
-
-            {/* Card 2: Local & Outstation */}
-            <div className="flex items-center gap-2.5 px-1 sm:px-2 lg:pl-5">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#0C614C] text-[#0C614C] bg-[#E6F4F1] flex items-center justify-center shrink-0 shadow-sm">
-                <Car className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs sm:text-sm font-bold text-slate-900 leading-tight truncate">
-                  Local & Outstation
-                </div>
-                <div className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 truncate">
-                  City, Family Tours & More
+        {/* Clean Hairline Trust Strip */}
+        <div className="mt-10 sm:mt-14 pt-6 sm:pt-7 border-t border-[#0B1628]/10 grid grid-cols-2 lg:grid-cols-4 gap-y-5 gap-x-4 lg:divide-x lg:divide-[#0B1628]/10">
+          {pillars.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.label}
+                className={`flex items-center gap-3 ${idx > 0 ? 'lg:pl-6' : ''}`}
+              >
+                <Icon className="w-5 h-5 text-[#0B1628]/70 shrink-0" />
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-bold text-[#0B1628] truncate">
+                    {item.label}
+                  </div>
+                  <div className="text-[11px] text-[#0B1628]/50 truncate">
+                    {item.detail}
+                  </div>
                 </div>
               </div>
-            </div>
-
-            {/* Card 3: Transparent Tariff */}
-            <div className="flex items-center gap-2.5 px-1 sm:px-2 lg:pl-5">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#0C614C] text-[#0C614C] bg-[#E6F4F1] flex items-center justify-center shrink-0 font-bold text-sm sm:text-base shadow-sm">
-                ₹
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs sm:text-sm font-bold text-slate-900 leading-tight truncate">
-                  Transparent Tariff
-                </div>
-                <div className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 truncate">
-                  Starting from ₹300
-                </div>
-              </div>
-            </div>
-
-            {/* Card 4: Flexible Booking */}
-            <div className="flex items-center gap-2.5 px-1 sm:px-2 lg:pl-5">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#0C614C] text-[#0C614C] bg-[#E6F4F1] flex items-center justify-center shrink-0 shadow-sm">
-                <Clock className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs sm:text-sm font-bold text-slate-900 leading-tight truncate">
-                  Flexible Booking
-                </div>
-                <div className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 truncate">
-                  Hourly & Full-Day Options
-                </div>
-              </div>
-            </div>
-
-          </div>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

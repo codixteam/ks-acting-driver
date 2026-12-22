@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, MapPin, Car, ArrowUp, MessageSquare } from 'lucide-react';
+import { Phone, MapPin, ArrowUp } from 'lucide-react';
 import Logo from './Logo';
 import WhatsAppIcon from './WhatsAppIcon';
 import { COMPANY_INFO } from '../data/pricing';
@@ -13,117 +13,126 @@ export default function Footer({ onOpenBooking }) {
   const navLinks = [
     { name: 'Home', href: '#home' },
     { name: 'Services', href: '#services' },
-    { name: 'Popular Routes', href: '#routes' },
+    { name: 'Routes', href: '#routes' },
     { name: 'Tariff', href: '#tariff' },
-    { name: 'About Us', href: '#about' },
+    { name: 'About', href: '#about' },
     { name: 'Contact', href: '#contact' },
   ];
 
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
-          
-          {/* Brand Info Column with Official Logo */}
+    <footer className="bg-[#0B1628] text-[#F8FAFC] border-t border-[#F8FAFC]/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+          {/* Brand */}
           <div className="lg:col-span-5">
             <Logo variant="footer" />
 
-            <p className="text-slate-400 text-sm leading-relaxed mb-6 max-w-sm">
-              Reliable, background-verified acting driver services to drive your own car for local errands, outstation journeys, and one-way drops in Tenkasi and surrounding destinations.
+            <p className="text-[#F8FAFC]/65 text-sm leading-relaxed mt-5 max-w-sm">
+              {COMPANY_INFO.description}
             </p>
 
-            <div className="text-xs text-slate-400 space-y-1">
-              <div><strong className="text-white">Tagline:</strong> {COMPANY_INFO.tagline}</div>
-              <div className="font-tamil text-slate-400">{COMPANY_INFO.taglineTamil}</div>
-            </div>
+            <p className="text-xs text-[#F8FAFC]/50 font-tamil mt-3">
+              {COMPANY_INFO.taglineTamil}
+            </p>
           </div>
 
-          {/* Quick Links Column */}
+          {/* Links */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white mb-4 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#0C614C]"></span>
-              <span>Quick Navigation</span>
+            <h4 className="text-[11px] font-bold uppercase tracking-widest text-[#F8FAFC]/50 mb-4">
+              Navigation
             </h4>
             <ul className="space-y-2.5 text-sm">
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"
+                    className="text-[#F8FAFC]/75 hover:text-[#F8FAFC] transition-colors"
                   >
-                    <span className="text-[#0C614C] font-bold">›</span>
-                    <span>{link.name}</span>
+                    {link.name}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Direct Contact Column */}
+          {/* Contact */}
           <div className="lg:col-span-4">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white mb-4 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#25D366]"></span>
-              <span>Contact Dispatch</span>
+            <h4 className="text-[11px] font-bold uppercase tracking-widest text-[#F8FAFC]/50 mb-4">
+              Contact Dispatch
             </h4>
 
-            <div className="space-y-3 text-sm text-slate-300 mb-6">
+            <div className="space-y-3 text-sm mb-6">
               <div className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-[#0C614C] shrink-0 mt-1" />
+                <Phone className="w-4 h-4 text-[#10B981] shrink-0 mt-1" />
                 <div>
                   <a
                     href={`tel:${COMPANY_INFO.phone}`}
-                    className="font-bold text-white hover:text-[#25D366] transition-colors"
+                    className="font-bold text-[#10B981] hover:underline"
                   >
                     {COMPANY_INFO.phoneFormatted}
                   </a>
-                  <span className="block text-xs text-slate-400">Direct booking & inquiries</span>
+                  <span className="block text-xs text-[#F8FAFC]/50">
+                    Direct booking & dispatch
+                  </span>
                 </div>
               </div>
 
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#0C614C] shrink-0 mt-1" />
+                <MapPin className="w-4 h-4 text-[#F8FAFC]/55 shrink-0 mt-1" />
                 <div>
-                  <span className="text-slate-200 font-medium">{COMPANY_INFO.address}</span>
-                  <span className="block text-xs text-slate-400">
+                  <span className="text-[#F8FAFC]/80 font-medium">
+                    {COMPANY_INFO.address}
+                  </span>
+                  <span className="block text-xs text-[#F8FAFC]/50">
                     Pincode: {COMPANY_INFO.pincode}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 gap-2.5">
               <button
+                type="button"
                 onClick={() => onOpenBooking()}
-                className="btn-press py-3 px-4 rounded-xl bg-[#0B4A3F] hover:bg-[#07362e] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all text-center"
+                className="btn-press btn-emerald h-11 px-4 rounded-xl text-xs"
               >
-                Book Driver
+                Book Now
               </button>
-
               <button
+                type="button"
                 onClick={() => openWhatsApp(WHATSAPP_TEMPLATES.GENERAL_INQUIRY())}
-                className="btn-press py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all"
+                className="btn-press h-11 px-4 rounded-xl border border-[#10B981]/40 bg-[#10B981]/15 hover:bg-[#10B981]/25 text-[#F8FAFC] text-xs font-bold inline-flex items-center justify-center gap-1.5"
               >
-                <WhatsAppIcon className="w-3.5 h-3.5 text-white" />
+                <WhatsAppIcon className="w-3.5 h-3.5 text-[#10B981]" />
                 <span>WhatsApp</span>
               </button>
             </div>
           </div>
-
         </div>
 
-        {/* Bottom Bar: Copyright & Back to Top */}
-        <div className="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div>
-            © 2026 {COMPANY_INFO.name}. All Rights Reserved.
+        <div className="mt-10 pt-6 border-t border-[#F8FAFC]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F8FAFC]/50">
+          <div className="text-center sm:text-left">
+            © {new Date().getFullYear()} {COMPANY_INFO.name}. {COMPANY_INFO.tagline}
+          </div>
+
+          <div className="text-center">
+            Developed by{' '}
+            <a
+              href="https://team-codix.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#10B981] hover:underline"
+            >
+              Team Codix
+            </a>
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="text-slate-400">
-              Tenkasi, Tamil Nadu, India
-            </span>
+            <span>Tenkasi, Tamil Nadu, India</span>
             <button
+              type="button"
               onClick={scrollToTop}
-              className="btn-press p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors"
+              className="btn-press w-9 h-9 rounded-full bg-[#F8FAFC]/10 hover:bg-[#F8FAFC]/18 text-[#F8FAFC] flex items-center justify-center"
               title="Scroll to top"
               aria-label="Scroll to top"
             >

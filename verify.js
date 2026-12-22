@@ -1,79 +1,78 @@
-import { COMPANY_INFO, TARIFF_CATEGORIES } from './src/data/pricing.js';
+import { COMPANY_INFO, TARIFF_CATEGORIES, TARIFF_META, getTariffById } from './src/data/pricing.js';
 import { SERVICES } from './src/data/services.js';
-import { POPULAR_ROUTES } from './src/data/routes.js';
-import { 
-  WHATSAPP_NUMBER, 
-  WHATSAPP_BASE_URL, 
-  buildWhatsAppUrl, 
-  getTemplateForCategory, 
-  WHATSAPP_TEMPLATES 
+import { POPULAR_ROUTES, QUICK_LOCATIONS } from './src/data/routes.js';
+import {
+  WHATSAPP_NUMBER,
+  buildWhatsAppUrl,
+  buildGoogleMapsLink,
+  getTemplateForCategory,
+  WHATSAPP_TEMPLATES,
 } from './src/utils/whatsapp.js';
 
-console.log('=== KS ACTING DRIVING SERVICE VERIFICATION ===\n');
+console.log('=== KAYESH VERIFICATION SUITE ===\n');
 
-// 1. Verify Company Information
-console.log('1. Checking Company Information:');
-console.assert(COMPANY_INFO.name === 'KS ACTING DRIVING SERVICE', 'Name mismatch');
+// 1. Verify KAYESH Brand Metadata
+console.log('1. Checking KAYESH Brand Info:');
+console.assert(COMPANY_INFO.name === 'KAYESH', 'Brand name must be KAYESH');
+console.assert(COMPANY_INFO.tagline === 'Your Driver, Anytime.', 'Tagline mismatch');
 console.assert(COMPANY_INFO.phone === '9344300320', 'Phone mismatch');
 console.assert(COMPANY_INFO.whatsappNumber === '919344300320', 'WhatsApp number mismatch');
-console.assert(COMPANY_INFO.pincode === '627811', 'Pincode mismatch');
-console.assert(COMPANY_INFO.posterPincode === '622811', 'Poster pincode mismatch');
-console.log('✓ Company Info OK:', COMPANY_INFO.name, '| Phone:', COMPANY_INFO.phone);
+console.log('✓ KAYESH Brand OK:', COMPANY_INFO.name, '|', COMPANY_INFO.tagline);
 
-// 2. Verify Tariff Categories
-console.log('\n2. Checking 5 Tariff Categories:');
+// 2. Verify Central Demo Tariff Config
+console.log('\n2. Checking Central Demo Tariff Configuration:');
+console.assert(TARIFF_META.isDemo === true, 'Tariff must be labelled as demo data');
 console.assert(TARIFF_CATEGORIES.length === 5, 'Must have 5 tariff categories');
-const minTrip = TARIFF_CATEGORIES.find(c => c.id === 'minimum-trip');
-console.assert(minTrip && minTrip.rates[0].price === '₹300', 'Minimum trip price mismatch');
-
-const cityTrip = TARIFF_CATEGORIES.find(c => c.id === 'city-local-trip');
-console.assert(cityTrip && cityTrip.rates.find(r => r.duration === '2 Hours').price === '₹300');
-console.assert(cityTrip && cityTrip.rates.find(r => r.duration === '3 Hours').price === '₹350');
-console.assert(cityTrip && cityTrip.rates.find(r => r.duration === '4 Hours').price === '₹400');
-console.assert(cityTrip && cityTrip.rates.find(r => r.duration === 'Every Additional Hour').price === '₹60');
-
-const localTrip = TARIFF_CATEGORIES.find(c => c.id === 'local-trip');
-console.assert(localTrip && localTrip.rates.find(r => r.duration === '2 Hours').price === '₹300');
-console.assert(localTrip && localTrip.rates.find(r => r.duration === '3 Hours').price === '₹400');
-console.assert(localTrip && localTrip.rates.find(r => r.duration === '4 Hours').price === '₹500');
-console.assert(localTrip && localTrip.rates.find(r => r.duration === 'Every Additional Hour').price === '₹60');
-
-const outstation = TARIFF_CATEGORIES.find(c => c.id === 'outstation-trip');
-console.assert(outstation && outstation.startingRate === '₹1,300', 'Outstation price mismatch');
-console.assert(outstation && outstation.terms.some(t => t.includes('12 hours')), '12 hours condition missing');
-
-const oneWay = TARIFF_CATEGORIES.find(c => c.id === 'one-way-drop');
-console.assert(oneWay && oneWay.rates.find(r => r.route.includes('Tirunelveli')).price === '₹500');
-console.assert(oneWay && oneWay.rates.find(r => r.route.includes('Madurai')).price === '₹1,000');
-console.log('✓ All 5 Tariff Categories & Authoritative Rates Verified!');
-
-// 3. Verify Popular Routes
-console.log('\n3. Checking Popular Routes:');
-console.assert(POPULAR_ROUTES.length === 4, 'Must have 4 popular routes');
-const tirunelveliRoute = POPULAR_ROUTES.find(r => r.to === 'Tirunelveli');
-console.assert(tirunelveliRoute && tirunelveliRoute.price === '₹500' && tirunelveliRoute.priceVerified === true);
-const maduraiRoute = POPULAR_ROUTES.find(r => r.to === 'Madurai');
-console.assert(maduraiRoute && maduraiRoute.price === '₹1,000' && maduraiRoute.priceVerified === true);
-const rajapalayamRoute = POPULAR_ROUTES.find(r => r.to === 'Rajapalayam');
-console.assert(rajapalayamRoute && rajapalayamRoute.priceVerified === false, 'Rajapalayam price must not be invented');
-const trivandrumRoute = POPULAR_ROUTES.find(r => r.to === 'Trivandrum');
-console.assert(trivandrumRoute && trivandrumRoute.priceVerified === false, 'Trivandrum price must not be invented');
-console.log('✓ Popular Routes Verified without invented prices!');
-
-// 4. Verify WhatsApp URLs and Message Templates
-console.log('\n4. Checking WhatsApp URL Generation:');
-console.assert(WHATSAPP_NUMBER === '919344300320');
-const testMsg = getTemplateForCategory('minimum-trip', {
-  pickup: 'Tenkasi Bus Stand',
-  date: '2026-11-15',
-  time: '10:00 AM',
-  duration: '2 Hours'
+TARIFF_CATEGORIES.forEach((cat, idx) => {
+  const expectedSerial = String(idx + 1).padStart(2, '0');
+  console.assert(cat.serialNo === expectedSerial, `Serial order mismatch for ${cat.id}`);
+  console.assert(Array.isArray(cat.breakdown) && cat.breakdown.length > 0, `Missing breakdown for ${cat.id}`);
+  console.assert(Array.isArray(cat.additionalCharges) && cat.additionalCharges.length > 0, `Missing additionalCharges for ${cat.id}`);
+  console.assert(Array.isArray(cat.conditions) && cat.conditions.length > 0, `Missing conditions for ${cat.id}`);
 });
-console.assert(testMsg.includes('Hello KS ACTING DRIVING SERVICE'));
-console.assert(testMsg.includes('Pickup Location: Tenkasi Bus Stand'));
-const url = buildWhatsAppUrl(testMsg);
-console.assert(url.startsWith('https://wa.me/919344300320?text='));
-console.assert(url.includes('Hello%20KS%20ACTING%20DRIVING%20SERVICE'));
-console.log('✓ WhatsApp Message Templates & URL encoding OK!');
+console.assert(getTariffById('outstation-trip')?.serialNo === '04', 'Lookup helper mismatch');
+console.log('✓ All 5 Serial-Ordered Demo Tariff Categories Verified!');
 
-console.log('\n=== ALL 4 VERIFICATION SUITES PASSED PERFECTLY ===');
+// 3. Verify Hidden-by-Default Pricing on Services & Routes
+console.log('\n3. Checking Hidden Tariff Amounts on Default Cards:');
+SERVICES.forEach((s) => {
+  const serialized = JSON.stringify(s);
+  console.assert(!serialized.includes('₹'), `Service ${s.id} must not expose ₹ prices by default`);
+});
+POPULAR_ROUTES.forEach((r) => {
+  const serialized = JSON.stringify(r);
+  console.assert(!serialized.includes('₹'), `Route ${r.id} must not expose ₹ prices by default`);
+  console.assert(Boolean(getTariffById(r.tariffId)), `Route ${r.id} must map to a valid tariffId`);
+});
+console.assert(QUICK_LOCATIONS.length >= 4, 'Quick locations missing');
+console.log('✓ Services & Popular Routes contain zero openly exposed ₹ prices!');
+
+// 4. Verify WhatsApp Messages & Google Maps Location Links
+console.log('\n4. Checking WhatsApp & Location Link Integration:');
+console.assert(WHATSAPP_NUMBER === '919344300320', 'WhatsApp number mismatch');
+const mapsLink = buildGoogleMapsLink(8.9594, 77.3152);
+console.assert(mapsLink === 'https://www.google.com/maps?q=8.959400,77.315200', 'Maps link mismatch');
+
+const bookingMsg = WHATSAPP_TEMPLATES.BOOKING_REQUEST({
+  serviceTitle: 'One-Way Drop',
+  tripTypeName: 'One Way Drop',
+  pickup: 'Omni Bus Stand, Tenkasi',
+  pickupMeta: { address: 'Omni Bus Stand, Tenkasi', lat: 8.9594, lng: 77.3152 },
+  destination: 'Madurai Airport',
+  destinationMeta: { address: 'Madurai Airport (IXM)', lat: 9.8345, lng: 78.0934 },
+  date: '22 Dec 2026',
+  time: '10:30 AM',
+});
+console.assert(bookingMsg.includes('KAYESH'), 'WhatsApp booking message missing KAYESH');
+console.assert(bookingMsg.includes('8.959400, 77.315200'), 'Pickup coordinates missing');
+console.assert(bookingMsg.includes('https://www.google.com/maps?q=8.959400,77.315200'), 'Pickup Google Maps link missing');
+console.assert(bookingMsg.includes('https://www.google.com/maps?q=9.834500,78.093400'), 'Destination Google Maps link missing');
+
+const minMsg = getTemplateForCategory('minimum-trip', { pickup: 'Tenkasi' });
+console.assert(minMsg.includes('Hello KAYESH'), 'Minimum trip template must greet KAYESH');
+
+const url = buildWhatsAppUrl(bookingMsg);
+console.assert(url.startsWith('https://wa.me/919344300320?text='), 'Invalid WhatsApp URL');
+console.log('✓ WhatsApp Templates & Google Maps Coordinates OK!');
+
+console.log('\n=== ALL 4 VERIFICATION SUITES PASSED ===');

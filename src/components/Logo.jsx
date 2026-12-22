@@ -1,94 +1,103 @@
 import React from 'react';
-import { COMPANY_INFO } from '../data/pricing';
+import { motion } from 'framer-motion';
 
 /**
- * Official KS ACTING DRIVING SERVICE Brand Logo Component
- * Sourced directly from the official corporate identity emblem:
- * Features the uniformed chauffeur with keys, bold KS monogram,
- * sleek sedan silhouette, road highway, and bilingual Tamil typography.
+ * KAYESH Official Brand Logo Component
+ * Renders the refined high-resolution transparent PNG logo (/images/kayesh-logo.png)
+ * featuring the uniformed chauffeur wearing a cap gripping the steering wheel,
+ * bold KAYESH lettering, and "YOUR DRIVER, ANYTIME." tagline.
  */
+export function KayeshMark({ className = 'h-10 w-auto', animated = false }) {
+  if (animated) {
+    return (
+      <motion.img
+        src="/images/kayesh-logo.png"
+        alt="KAYESH — Your Driver, Anytime."
+        width="1204"
+        height="655"
+        initial={{ opacity: 0, y: 10, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        whileHover={{ scale: 1.02 }}
+        transition={{ type: 'spring', bounce: 0.12, duration: 0.55 }}
+        className={`object-contain select-none ${className}`}
+        loading="eager"
+        decoding="async"
+      />
+    );
+  }
+
+  return (
+    <img
+      src="/images/kayesh-logo.png"
+      alt="KAYESH — Your Driver, Anytime."
+      width="1204"
+      height="655"
+      className={`object-contain select-none ${className}`}
+      loading="eager"
+      decoding="async"
+    />
+  );
+}
+
 export default function Logo({
-  variant = 'default',
+  variant = 'navbar',
   className = '',
-  imgClassName = '',
-  showWordmark = true,
+  animated = false,
   ...props
 }) {
   if (variant === 'navbar') {
     return (
-      <div className={`flex items-center gap-2 sm:gap-2.5 ${className}`} {...props}>
+      <div className={`inline-flex items-center ${className}`} {...props}>
         <img
-          src="/images/ks-logo.png"
-          alt="KS ACTING DRIVING SERVICE Logo"
-          width="989"
-          height="638"
-          className={`h-8 sm:h-9 md:h-10 w-auto object-contain shrink-0 drop-shadow-sm transition-transform duration-200 group-hover:scale-105 ${imgClassName}`}
+          src="/images/kayesh-logo.png"
+          alt="KAYESH — Your Driver, Anytime."
+          width="1204"
+          height="655"
+          className="h-8 sm:h-9 md:h-10 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-[1.03]"
           loading="eager"
           decoding="async"
         />
-        {showWordmark && (
-          <div className="hidden sm:flex flex-col text-left">
-            <span className="font-display tracking-wider font-black text-slate-900 text-xs sm:text-sm md:text-base leading-tight">
-              {COMPANY_INFO.shortName}
-            </span>
-            <div className="flex items-center gap-1.5 mt-0.5 text-[10px] sm:text-[11px] text-slate-600 font-semibold leading-none">
-              <span className="font-tamil font-bold text-slate-700">
-                {COMPANY_INFO.tamilName}
-              </span>
-              <span className="text-slate-300">|</span>
-              <span className="uppercase tracking-widest text-[9px] sm:text-[10px] font-bold text-slate-700">
-                TENKASI
-              </span>
-            </div>
-          </div>
-        )}
       </div>
     );
   }
 
   if (variant === 'hero') {
     return (
-      <div className={`inline-flex flex-col items-center lg:items-start ${className}`} {...props}>
-        <div className="relative inline-block p-1.5 sm:p-2 rounded-2xl bg-white/80 backdrop-blur-md border border-pearl-border shadow-subtle group hover:border-champagne/60 transition-all duration-300">
-          <img
-            src="/images/ks-logo.png"
-            alt="KS ACTING DRIVING SERVICE Official Emblem"
-            width="989"
-            height="638"
-            className={`h-16 sm:h-20 lg:h-24 w-auto object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-[1.02] ${imgClassName}`}
-            loading="eager"
-            decoding="async"
-          />
-        </div>
+      <div className={`inline-flex items-center ${className}`} {...props}>
+        <KayeshMark
+          animated={animated}
+          className="w-[210px] sm:w-[260px] lg:w-[290px] h-auto drop-shadow-[0_10px_24px_rgba(11,22,40,0.12)]"
+        />
       </div>
     );
   }
 
   if (variant === 'footer') {
     return (
-      <div className={`flex flex-col items-start ${className}`} {...props}>
-        <div className="p-2 rounded-2xl bg-white border border-pearl-border shadow-subtle mb-4">
-          <img
-            src="/images/ks-logo.png"
-            alt="KS ACTING DRIVING SERVICE"
-            width="989"
-            height="638"
-            className={`h-14 sm:h-16 w-auto object-contain ${imgClassName}`}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
+      <div
+        className={`inline-flex items-center px-4 py-2.5 rounded-2xl bg-[#F8FAFC] border border-[#F8FAFC]/20 shadow-glass-sm ${className}`}
+        {...props}
+      >
+        <img
+          src="/images/kayesh-logo.png"
+          alt="KAYESH — Your Driver, Anytime."
+          width="1204"
+          height="655"
+          className="h-12 sm:h-14 w-auto object-contain"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     );
   }
 
   return (
     <img
-      src="/images/ks-logo.png"
-      alt="KS ACTING DRIVING SERVICE"
-      width="989"
-      height="638"
-      className={`h-12 w-auto object-contain drop-shadow-sm ${imgClassName} ${className}`}
+      src="/images/kayesh-logo.png"
+      alt="KAYESH — Your Driver, Anytime."
+      width="1204"
+      height="655"
+      className={`h-10 w-auto object-contain ${className}`}
       loading="lazy"
       decoding="async"
       {...props}

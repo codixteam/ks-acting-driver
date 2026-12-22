@@ -1,15 +1,26 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Calendar, Clock, Navigation, Plus, X, Sparkles } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  MapPin,
+  Calendar,
+  Clock,
+  Plus,
+  X,
+  CheckCircle2,
+  ExternalLink,
+  ArrowUpDown,
+} from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
+import LocationPickerModal from './LocationPickerModal';
 import { COMPANY_INFO } from '../data/pricing';
-import { openWhatsApp } from '../utils/whatsapp';
+import { openWhatsApp, WHATSAPP_TEMPLATES } from '../utils/whatsapp';
 
 /**
- * Interactive Booking Card Widget
- * Simple, elegant, compact, and high-converting:
- * - Direct, effortless native Date & Time pickers (color-scheme: dark)
- * - Zero enlargement, zero clutter
- * - Responds smoothly to "Book Now" / "Book Route" clicks
+ * KAYESH Redesigned Booking Card
+ * - Crisp Apple-inspired Liquid Glass Pearl surface (high contrast, zero clutter)
+ * - Sliding segmented trip selector (layoutId)
+ * - Connected From/To route block with swap action & single Map trigger per field
+ * - Clean Date & Time row with zero duplicate or overflowing native icons
  */
 export default function BookingCard({
   className = '',
@@ -17,16 +28,19 @@ export default function BookingCard({
   bookingIntent = null,
   onBooked,
 }) {
-  const [tripType, setTripType] = useState(initialTripType); // one-way, round-trip, city-use
+  const [tripType, setTripType] = useState(initialTripType);
   const [pickup, setPickup] = useState('Tenkasi');
+  const [pickupMeta, setPickupMeta] = useState(null);
   const [destination, setDestination] = useState('');
+  const [destinationMeta, setDestinationMeta] = useState(null);
+  const [pickerTarget, setPickerTarget] = useState(null);
+
   const [stops, setStops] = useState([]);
   const [showAddStop, setShowAddStop] = useState(false);
   const [stopInput, setStopInput] = useState('');
   const [selectedServiceBadge, setSelectedServiceBadge] = useState('');
   const [isHighlighted, setIsHighlighted] = useState(false);
 
-  // Helper to format Date object into YYYY-MM-DD
   const formatISO = (d) => {
     const year = d.getFullYear();
     const month = String(d.getMonth() + 1).padStart(2, '0');
@@ -34,40 +48,55 @@ export default function BookingCard({
     return `${year}-${month}-${day}`;
   };
 
-  const todayDate = new Date();
-  const todayStr = formatISO(todayDate);
-
+  const todayStr = formatISO(new Date());
   const [date, setDate] = useState(todayStr);
   const [time, setTime] = useState('10:30');
 
-  // React to bookingIntent redirection triggers
   useEffect(() => {
     if (bookingIntent && bookingIntent.timestamp) {
       if (bookingIntent.tripType) setTripType(bookingIntent.tripType);
-      if (typeof bookingIntent.destination !== 'undefined') setDestination(bookingIntent.destination);
-      if (bookingIntent.pickup) setPickup(bookingIntent.pickup);
-      if (bookingIntent.serviceTitle) setSelectedServiceBadge(bookingIntent.serviceTitle);
+      if (typeof bookingIntent.destination !== 'undefined') {
+        setDestination(bookingIntent.destination);
+        setDestinationMeta(bookingIntent.destinationMeta || null);
+      }
+      if (bookingIntent.pickup) {
+        setPickup(bookingIntent.pickup);
+        if (bookingIntent.pickupMeta) setPickupMeta(bookingIntent.pickupMeta);
+      }
+      if (bookingIntent.serviceTitle) {
+        setSelectedServiceBadge(bookingIntent.serviceTitle);
+      }
 
       setIsHighlighted(true);
-      const timer = setTimeout(() => setIsHighlighted(false), 2000);
+      const timer = setTimeout(() => setIsHighlighted(false), 1800);
       return () => clearTimeout(timer);
     }
   }, [bookingIntent]);
 
-  // Format date display for WhatsApp message: "17 Nov 2026"
   const parsedDate = new Date(date + 'T00:00:00');
-  const dayNum = isNaN(parsedDate.getDate()) ? '17' : String(parsedDate.getDate());
-  const monthYearStr = isNaN(parsedDate.getTime())
-    ? 'Nov 2026'
-    : parsedDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  const dateDisplay = isNaN(parsedDate.getTime())
+    ? date
+    : parsedDate.toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      });
 
-  // Format time display (e.g., 10:30 PM)
   const formatTimeDisplay = (time24) => {
-    if (!time24) return '10:30 PM';
+    if (!time24) return '10:30 AM';
     const [h, m] = time24.split(':').map(Number);
     const ampm = h >= 12 ? 'PM' : 'AM';
     const hour12 = h % 12 || 12;
     return `${hour12}:${String(m).padStart(2, '0')} ${ampm}`;
+  };
+
+  const handleSwapLocations = () => {
+    const prevPickup = pickup;
+    const prevPickupMeta = pickupMeta;
+    setPickup(destination || 'Tenkasi');
+    setPickupMeta(destinationMeta);
+    setDestination(prevPickup);
+    setDestinationMeta(prevPickupMeta);
   };
 
   const handleAddStop = () => {
@@ -82,288 +111,365 @@ export default function BookingCard({
     setStops(stops.filter((_, i) => i !== index));
   };
 
+  const handleLocationConfirm = (locationData) => {
+    if (pickerTarget === 'pickup') {
+      setPickup(locationData.address);
+      setPickupMeta(locationData);
+    } else if (pickerTarget === 'destination') {
+      setDestination(locationData.address);
+      setDestinationMeta(locationData);
+    }
+    setPickerTarget(null);
+  };
+
   const handleSubmit = (e) => {
     if (e && e.preventDefault) e.preventDefault();
 
     const tripTypeNames = {
       'one-way': 'One Way Drop',
       'round-trip': 'Round Trip (Outstation / Local)',
-      'city-use': 'City Use (Local Tenkasi)',
+      'city-use': 'City Use (Within City Limits)',
     };
 
-    const stopsText = stops.length > 0 ? `\n*Intermediate Stops:* ${stops.join(', ')}` : '';
-    const selectedText = selectedServiceBadge ? `\n*Selected Package / Route:* ${selectedServiceBadge}` : '';
-
-    const message = `*NEW BOOKING REQUEST – ${COMPANY_INFO.name}*
----------------------------------------
-*Service:* Professional Acting Driver${selectedText}
-*Trip Type:* ${tripTypeNames[tripType]}
-*Pickup Location:* ${pickup || 'Tenkasi'}
-*Destination:* ${tripType === 'city-use' ? (destination || 'Within Tenkasi city limits') : (destination || '[To Be Confirmed]')}
-*Travel Date:* ${dayNum} ${monthYearStr}
-*Pickup Time:* ${formatTimeDisplay(time)}${stopsText}
----------------------------------------
-Hello KS Acting Drivers, please confirm driver availability and fare for this trip. Thank you!`;
+    const message = WHATSAPP_TEMPLATES.BOOKING_REQUEST({
+      serviceTitle: selectedServiceBadge || 'Acting Driver Booking',
+      tripTypeName: tripTypeNames[tripType],
+      pickup: pickup || 'Tenkasi',
+      pickupMeta,
+      destination:
+        tripType === 'city-use'
+          ? destination || 'Within Tenkasi city limits'
+          : destination || '[To Be Confirmed]',
+      destinationMeta,
+      date: dateDisplay,
+      time: formatTimeDisplay(time),
+      stops,
+    });
 
     openWhatsApp(message);
     if (onBooked) onBooked();
   };
 
   return (
-    <div
-      className={`relative bg-[#16202A] text-white rounded-3xl p-5 sm:p-6 shadow-2xl border transition-all duration-300 max-w-lg mx-auto w-full ${
-        isHighlighted
-          ? 'border-emerald-400 ring-2 ring-[#0C614C]/60 shadow-[0_0_30px_rgba(12,97,76,0.35)]'
-          : 'border-slate-700/60'
-      } ${className}`}
-    >
-      
-      {/* Dynamic Active Service / Route Pill Banner */}
-      {selectedServiceBadge && (
-        <div className="mb-4 py-2 px-3.5 rounded-2xl bg-[#0B4A3F]/40 border border-[#0C614C] text-emerald-300 text-xs font-semibold flex items-center justify-between shadow-sm animate-fade-in">
-          <div className="flex items-center gap-2 truncate">
-            <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span className="truncate">
-              Selected Service: <strong className="text-white font-extrabold">{selectedServiceBadge}</strong>
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setSelectedServiceBadge('')}
-            className="text-slate-400 hover:text-white p-0.5 rounded-md hover:bg-white/10 transition-colors ml-2 shrink-0"
-            title="Clear service selection"
-            aria-label="Clear service selection"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      )}
-
-      {/* Trip Type Segmented Control (One Way, Round Trip, City Use) */}
-      <div className="bg-[#0D141C] p-1 rounded-xl flex items-center justify-between text-xs font-semibold mb-5 border border-slate-800">
-        <button
-          type="button"
-          onClick={() => setTripType('one-way')}
-          className={`flex-1 py-2 text-center rounded-lg transition-all ${
-            tripType === 'one-way'
-              ? 'bg-[#1E2938] text-white font-bold shadow-sm border border-slate-600/40'
-              : 'text-slate-400 hover:text-white'
-          }`}
-        >
-          One Way
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setTripType('round-trip')}
-          className={`flex-1 py-2 text-center rounded-lg transition-all ${
-            tripType === 'round-trip'
-              ? 'bg-[#1E2938] text-white font-bold shadow-sm border border-slate-600/40'
-              : 'text-slate-400 hover:text-white'
-          }`}
-        >
-          Round Trip
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setTripType('city-use')}
-          className={`flex-1 py-2 text-center rounded-lg transition-all ${
-            tripType === 'city-use'
-              ? 'bg-[#1E2938] text-white font-bold shadow-sm border border-slate-600/40'
-              : 'text-slate-400 hover:text-white'
-          }`}
-        >
-          City Use
-        </button>
-      </div>
-
-      {/* Form Fields Container */}
-      <form onSubmit={handleSubmit} className="space-y-4">
-        
-        {/* PICKUP LOCATION */}
-        <div>
-          <label className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-            PICKUP LOCATION
-          </label>
-          <div className="relative bg-[#0F161E] rounded-xl border border-slate-700/60 flex items-center px-3.5 py-3 focus-within:border-[#FF5B26] transition-colors">
-            <MapPin className="w-4 h-4 text-slate-400 shrink-0 mr-3" />
-            <input
-              type="text"
-              value={pickup}
-              onChange={(e) => setPickup(e.target.value)}
-              placeholder="Enter pickup location in Tenkasi"
-              required
-              className="bg-transparent text-white placeholder-slate-500 text-sm w-full focus:outline-none"
-            />
-          </div>
-        </div>
-
-        {/* PICKUP DATE & TIME (Clean, Compact, Native Dual Controls) */}
-        <div>
-          <label className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-            PICKUP DATE & TIME
-          </label>
-
-          <div className="bg-[#0F161E] rounded-xl border border-slate-700/60 p-2 sm:p-2.5 flex items-center justify-between gap-2 focus-within:border-[#FF5B26] transition-colors">
-            
-            {/* Left Date Picker */}
-            <label className="flex items-center gap-2 cursor-pointer flex-1 group hover:bg-slate-800/40 px-2 py-1.5 rounded-lg transition-colors">
-              <Calendar className="w-4 h-4 text-slate-400 shrink-0 group-hover:text-[#FF5B26] transition-colors" />
-              <input
-                type="date"
-                value={date}
-                min={todayStr}
-                onChange={(e) => setDate(e.target.value)}
-                onClick={(e) => {
-                  try {
-                    if (typeof e.currentTarget.showPicker === 'function') {
-                      e.currentTarget.showPicker();
-                    }
-                  } catch (err) {}
-                }}
-                style={{ colorScheme: 'dark' }}
-                className="bg-transparent text-white font-extrabold text-xs sm:text-sm w-full focus:outline-none cursor-pointer"
-              />
-            </label>
-
-            {/* Vertical Divider */}
-            <div className="h-6 w-[1px] bg-slate-700/70 shrink-0"></div>
-
-            {/* Right Time Picker */}
-            <label className="flex items-center gap-2 cursor-pointer flex-1 group hover:bg-slate-800/40 px-2 py-1.5 rounded-lg transition-colors">
-              <Clock className="w-4 h-4 text-slate-400 shrink-0 group-hover:text-[#FF5B26] transition-colors" />
-              <input
-                type="time"
-                value={time}
-                onChange={(e) => setTime(e.target.value)}
-                onClick={(e) => {
-                  try {
-                    if (typeof e.currentTarget.showPicker === 'function') {
-                      e.currentTarget.showPicker();
-                    }
-                  } catch (err) {}
-                }}
-                style={{ colorScheme: 'dark' }}
-                className="bg-transparent text-white font-extrabold text-xs sm:text-sm w-full focus:outline-none cursor-pointer"
-              />
-            </label>
-
-          </div>
-        </div>
-
-        {/* Dynamic Stops Display */}
-        {stops.length > 0 && (
-          <div className="space-y-1.5 pt-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
-              Intermediate Stops
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {stops.map((stop, sIdx) => (
-                <span
-                  key={sIdx}
-                  className="inline-flex items-center gap-1.5 bg-[#0D141C] border border-slate-700 text-xs px-2.5 py-1 rounded-lg text-slate-200"
-                >
-                  <span>{stop}</span>
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveStop(sIdx)}
-                    className="text-slate-400 hover:text-red-400 p-0.5"
-                    aria-label={`Remove stop ${stop}`}
-                  >
-                    <X className="w-3 h-3" />
-                  </button>
-                </span>
-              ))}
+    <>
+      <div
+        className={`relative rounded-[28px] p-4 sm:p-6 bg-[#F8FAFC]/88 backdrop-blur-2xl backdrop-saturate-[190%] border max-w-md sm:max-w-lg mx-auto w-full transition-all duration-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_20px_50px_-16px_rgba(11,22,40,0.16)] ${
+          isHighlighted
+            ? 'border-[#10B981] ring-2 ring-[#10B981]/30'
+            : 'border-[#0B1628]/10'
+        } ${className}`}
+      >
+        {/* Active Service Badge */}
+        {selectedServiceBadge && (
+          <div className="mb-3.5 py-2 px-3 rounded-2xl bg-[#10B981]/10 border border-[#10B981]/25 text-[#0B1628] text-xs font-medium flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 truncate">
+              <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
+              <span className="truncate">
+                <strong className="font-bold">{selectedServiceBadge}</strong>
+              </span>
             </div>
+            <button
+              type="button"
+              onClick={() => setSelectedServiceBadge('')}
+              className="text-[#0B1628]/50 hover:text-[#0B1628] p-0.5 shrink-0"
+              aria-label="Clear selected service"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
           </div>
         )}
 
-        {/* + Add Stop Action / Input */}
-        <div>
-          {showAddStop ? (
-            <div className="flex items-center gap-2 bg-[#0F161E] p-1.5 rounded-xl border border-slate-700">
-              <input
-                type="text"
-                value={stopInput}
-                onChange={(e) => setStopInput(e.target.value)}
-                placeholder="Enter intermediate stop (e.g. Courtallam)"
-                className="flex-1 bg-[#0F161E] text-white placeholder-slate-500 text-xs px-3 py-2 rounded-lg border border-slate-700 focus:outline-none focus:border-[#FF5B26]"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault();
-                    handleAddStop();
-                  }
-                }}
-              />
+        {/* Segmented Trip Type Switcher */}
+        <div className="bg-[#0B1628]/[0.05] p-1 rounded-2xl grid grid-cols-3 gap-0.5 mb-4 border border-[#0B1628]/[0.06]">
+          {[
+            { id: 'one-way', label: 'One Way' },
+            { id: 'round-trip', label: 'Round Trip' },
+            { id: 'city-use', label: 'City Use' },
+          ].map((tab) => {
+            const active = tripType === tab.id;
+            return (
               <button
+                key={tab.id}
                 type="button"
-                onClick={handleAddStop}
-                className="px-3 py-2 rounded-lg bg-[#FF5B26] text-white text-xs font-bold"
+                onClick={() => setTripType(tab.id)}
+                className={`relative py-2 rounded-xl text-xs font-bold transition-colors ${
+                  active ? 'text-[#F8FAFC]' : 'text-[#0B1628]/60 hover:text-[#0B1628]'
+                }`}
               >
-                Add
+                {active && (
+                  <motion.span
+                    layoutId="bookingTripPill"
+                    transition={{ type: 'spring', bounce: 0.15, duration: 0.35 }}
+                    className="absolute inset-0 rounded-xl bg-[#0B1628] shadow-sm"
+                  />
+                )}
+                <span className="relative z-10">{tab.label}</span>
               </button>
+            );
+          })}
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-3.5">
+          {/* Unified Connected Route Block (From → To) */}
+          <div className="relative rounded-2xl bg-white/90 border border-[#0B1628]/10 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.06)] overflow-hidden">
+            {/* Vertical subtle route line */}
+            <span
+              aria-hidden="true"
+              className="absolute left-[22px] top-[32px] bottom-[32px] w-px bg-[#0B1628]/15"
+            />
+
+            {/* FROM */}
+            <div className="flex items-center gap-3 px-3.5 py-2.5 border-b border-[#0B1628]/[0.07]">
+              <span className="relative z-10 w-3 h-3 rounded-full bg-[#10B981] ring-4 ring-[#10B981]/15 shrink-0" />
+              <div className="flex-1 min-w-0">
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
+                  From
+                </label>
+                <input
+                  type="text"
+                  value={pickup}
+                  onChange={(e) => {
+                    setPickup(e.target.value);
+                    setPickupMeta(null);
+                  }}
+                  placeholder="Pickup location"
+                  required
+                  className="w-full bg-transparent text-sm font-semibold text-[#0B1628] placeholder-[#0B1628]/35 focus:outline-none truncate"
+                />
+              </div>
               <button
                 type="button"
-                onClick={() => setShowAddStop(false)}
-                className="px-2 py-2 rounded-lg bg-slate-800 text-slate-400 hover:text-white text-xs"
+                onClick={() => setPickerTarget('pickup')}
+                className="btn-press w-9 h-9 rounded-xl bg-[#0B1628]/[0.05] hover:bg-[#10B981]/15 text-[#0B1628]/70 hover:text-[#10B981] flex items-center justify-center shrink-0 transition-colors"
+                title="Pick pickup on map"
+                aria-label="Pick pickup on map"
               >
-                Cancel
+                <MapPin className="w-4 h-4" />
               </button>
             </div>
-          ) : (
+
+            {/* Subtle Swap Button on right edge between rows */}
             <button
               type="button"
-              onClick={() => setShowAddStop(true)}
-              className="btn-press inline-flex items-center gap-1.5 text-xs font-semibold text-[#FF5B26] hover:text-[#ff7a4d] px-3 py-1 rounded-lg border border-dashed border-[#FF5B26]/60 hover:border-[#FF5B26] bg-[#FF5B26]/5 transition-all"
+              onClick={handleSwapLocations}
+              className="btn-press absolute right-14 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-[#F8FAFC] border border-[#0B1628]/12 text-[#0B1628]/60 hover:text-[#0B1628] flex items-center justify-center shadow-sm"
+              title="Swap locations"
+              aria-label="Swap pickup and destination"
             >
-              <Plus className="w-3 h-3" />
-              <span>Add Stop</span>
+              <ArrowUpDown className="w-3.5 h-3.5" />
             </button>
-          )}
-        </div>
 
-        {/* DESTINATION */}
-        <div>
-          <label className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-            DESTINATION
-          </label>
-          <div className="relative bg-[#0F161E] rounded-xl border border-slate-700/60 flex items-center px-3.5 py-3 focus-within:border-[#FF5B26] transition-colors">
-            <Navigation className="w-4 h-4 text-blue-400 shrink-0 mr-3 -rotate-45" />
-            <input
-              type="text"
-              value={destination}
-              onChange={(e) => setDestination(e.target.value)}
-              placeholder={tripType === 'city-use' ? 'Within Tenkasi local limits' : 'Enter destination (e.g. Tirunelveli, Madurai)'}
-              required={tripType !== 'city-use'}
-              className="bg-transparent text-white placeholder-slate-500 text-sm w-full focus:outline-none"
-            />
+            {/* TO */}
+            <div className="flex items-center gap-3 px-3.5 py-2.5">
+              <span className="relative z-10 w-3 h-3 rounded-[3px] bg-[#0B1628] shrink-0" />
+              <div className="flex-1 min-w-0">
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
+                  To
+                </label>
+                <input
+                  type="text"
+                  value={destination}
+                  onChange={(e) => {
+                    setDestination(e.target.value);
+                    setDestinationMeta(null);
+                  }}
+                  placeholder={
+                    tripType === 'city-use' ? 'City limits (optional)' : 'Destination'
+                  }
+                  required={tripType !== 'city-use'}
+                  className="w-full bg-transparent text-sm font-semibold text-[#0B1628] placeholder-[#0B1628]/35 focus:outline-none truncate"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => setPickerTarget('destination')}
+                className="btn-press w-9 h-9 rounded-xl bg-[#0B1628]/[0.05] hover:bg-[#10B981]/15 text-[#0B1628]/70 hover:text-[#10B981] flex items-center justify-center shrink-0 transition-colors"
+                title="Pick destination on map"
+                aria-label="Pick destination on map"
+              >
+                <MapPin className="w-4 h-4" />
+              </button>
+            </div>
           </div>
-        </div>
 
-        {/* Primary CTA Button: Book Now */}
-        <div className="pt-2">
+          {/* Pinned Coordinates Feedback (only appears when confirmed on map) */}
+          {(pickupMeta || destinationMeta) && (
+            <div className="flex flex-wrap gap-2 px-1">
+              {pickupMeta && (
+                <a
+                  href={pickupMeta.googleMapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#10B981]/10 border border-[#10B981]/25 text-[11px] font-semibold text-[#0B1628] hover:bg-[#10B981]/20"
+                >
+                  <MapPin className="w-3 h-3 text-[#10B981]" />
+                  <span>From pinned</span>
+                  <ExternalLink className="w-2.5 h-2.5 text-[#10B981]" />
+                </a>
+              )}
+              {destinationMeta && (
+                <a
+                  href={destinationMeta.googleMapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0B1628]/[0.06] border border-[#0B1628]/12 text-[11px] font-semibold text-[#0B1628] hover:bg-[#0B1628]/10"
+                >
+                  <MapPin className="w-3 h-3 text-[#0B1628]" />
+                  <span>To pinned</span>
+                  <ExternalLink className="w-2.5 h-2.5 text-[#0B1628]/60" />
+                </a>
+              )}
+            </div>
+          )}
+
+          {/* Intermediate Stops */}
+          {(stops.length > 0 || showAddStop) && (
+            <div className="space-y-2">
+              {stops.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {stops.map((stop, sIdx) => (
+                    <span
+                      key={sIdx}
+                      className="inline-flex items-center gap-1.5 bg-[#0B1628]/[0.06] border border-[#0B1628]/10 text-xs font-medium px-2.5 py-1 rounded-full text-[#0B1628]"
+                    >
+                      <span>{stop}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveStop(sIdx)}
+                        className="text-[#0B1628]/50 hover:text-[#0B1628]"
+                        aria-label={`Remove stop ${stop}`}
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {showAddStop && (
+                <div className="flex items-center gap-2 bg-white/90 p-1.5 rounded-2xl border border-[#0B1628]/12">
+                  <input
+                    type="text"
+                    value={stopInput}
+                    onChange={(e) => setStopInput(e.target.value)}
+                    placeholder="Add stop (e.g. Courtallam)"
+                    className="flex-1 bg-transparent text-[#0B1628] placeholder-[#0B1628]/40 text-xs px-3 py-1.5 focus:outline-none"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleAddStop();
+                      }
+                    }}
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAddStop}
+                    className="btn-press px-3 py-1.5 rounded-xl bg-[#0B1628] text-[#F8FAFC] text-xs font-bold"
+                  >
+                    Add
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowAddStop(false)}
+                    className="px-2 py-1.5 text-[#0B1628]/55 hover:text-[#0B1628] text-xs"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Clean Dual Date & Time Row (NO duplicate or overflowing icons) */}
+          <div className="grid grid-cols-2 gap-2.5">
+            <label className="relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/90 border border-[#0B1628]/10 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.06)] cursor-pointer focus-within:border-[#10B981] transition-colors overflow-hidden">
+              <Calendar className="w-4 h-4 text-[#0B1628]/55 shrink-0" />
+              <div className="min-w-0 flex-1">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
+                  Date
+                </span>
+                <input
+                  type="date"
+                  value={date}
+                  min={todayStr}
+                  onChange={(e) => setDate(e.target.value)}
+                  onClick={(e) => {
+                    try {
+                      if (typeof e.currentTarget.showPicker === 'function') {
+                        e.currentTarget.showPicker();
+                      }
+                    } catch {
+                      // fallback
+                    }
+                  }}
+                  style={{ colorScheme: 'light' }}
+                  className="clean-picker w-full bg-transparent text-xs sm:text-sm font-bold text-[#0B1628] focus:outline-none cursor-pointer"
+                />
+              </div>
+            </label>
+
+            <label className="relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/90 border border-[#0B1628]/10 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.06)] cursor-pointer focus-within:border-[#10B981] transition-colors overflow-hidden">
+              <Clock className="w-4 h-4 text-[#0B1628]/55 shrink-0" />
+              <div className="min-w-0 flex-1">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
+                  Time
+                </span>
+                <input
+                  type="time"
+                  value={time}
+                  onChange={(e) => setTime(e.target.value)}
+                  onClick={(e) => {
+                    try {
+                      if (typeof e.currentTarget.showPicker === 'function') {
+                        e.currentTarget.showPicker();
+                      }
+                    } catch {
+                      // fallback
+                    }
+                  }}
+                  style={{ colorScheme: 'light' }}
+                  className="clean-picker w-full bg-transparent text-xs sm:text-sm font-bold text-[#0B1628] focus:outline-none cursor-pointer"
+                />
+              </div>
+            </label>
+          </div>
+
+          {/* Subtle Add Stop Link */}
+          {!showAddStop && (
+            <div className="flex justify-start px-1">
+              <button
+                type="button"
+                onClick={() => setShowAddStop(true)}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B1628]/55 hover:text-[#0B1628] transition-colors"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add a stop</span>
+              </button>
+            </div>
+          )}
+
+          {/* Primary Submit CTA */}
           <button
             type="submit"
-            className="btn-press w-full py-4 px-6 rounded-2xl bg-[#FF5B26] hover:bg-[#E04B15] active:scale-[0.99] text-white font-extrabold text-base tracking-wide shadow-xl shadow-[#FF5B26]/25 transition-all flex items-center justify-center gap-2"
+            className="btn-press btn-emerald w-full h-12 sm:h-13 px-6 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2.5"
           >
-            <span>Book Now</span>
+            <WhatsAppIcon className="w-5 h-5 text-[#0B1628]" />
+            <span>Book on WhatsApp</span>
           </button>
-        </div>
 
-      </form>
+          <p className="text-[11px] text-center text-[#0B1628]/45">
+            Maps pin sent automatically to {COMPANY_INFO.name}.
+          </p>
+        </form>
+      </div>
 
-      {/* Floating Circular WhatsApp Button on bottom right corner */}
-      <button
-        type="button"
-        onClick={handleSubmit}
-        className="btn-press absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl flex items-center justify-center border-2 border-[#16202A] focus:outline-none focus:ring-4 focus:ring-[#25D366]/40 transition-transform hover:scale-110 active:scale-95"
-        title="Direct WhatsApp Booking"
-        aria-label="Direct WhatsApp Booking"
-      >
-        <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
-      </button>
-
-    </div>
+      <LocationPickerModal
+        isOpen={Boolean(pickerTarget)}
+        onClose={() => setPickerTarget(null)}
+        onConfirm={handleLocationConfirm}
+        fieldLabel={pickerTarget === 'destination' ? 'Destination' : 'Pickup Location'}
+        initialLocation={pickerTarget === 'destination' ? destinationMeta : pickupMeta}
+      />
+    </>
   );
 }
