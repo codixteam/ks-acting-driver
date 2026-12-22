@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   MapPin,
@@ -15,26 +15,13 @@ import {
 import WhatsAppIcon from './WhatsAppIcon';
 import LocationPickerModal from './LocationPickerModal';
 import { COMPANY_INFO } from '../data/pricing';
-import { QUICK_LOCATIONS } from '../data/routes';
+import useLocationSuggestions from '../hooks/useLocationSuggestions';
+import LocationSuggestions from './LocationSuggestions';
 import {
   openWhatsApp,
   WHATSAPP_TEMPLATES,
   buildGoogleMapsLink,
 } from '../utils/whatsapp';
-
-/**
- * Haversine distance (km) so we can sort recommendations closest to the user first.
- */
-function distanceKm(lat1, lng1, lat2, lng2) {
-  const toRad = (v) => (v * Math.PI) / 180;
-  const R = 6371;
-  const dLat = toRad(lat2 - lat1);
-  const dLng = toRad(lng2 - lng1);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
 
 /**
  * KAYESH Booking Card
@@ -49,6 +36,7 @@ export default function BookingCard({
   bookingIntent = null,
   onBooked,
 }) {
+  const fieldId = useId();
   const [tripType, setTripType] = useState(initialTripType);
   const [pickup, setPickup] = useState('Tenkasi');
   const [pickupMeta, setPickupMeta] = useState(null);
@@ -58,13 +46,16 @@ export default function BookingCard({
 
   // Live typing autocomplete state (location-biased)
   const [activeField, setActiveField] = useState(null); // 'pickup' | 'destination' | null
-  const [suggestions, setSuggestions] = useState([]);
-  const [isSearching, setIsSearching] = useState(false);
   const [userCoords, setUserCoords] = useState(null); // { lat, lng }
   const [isLocating, setIsLocating] = useState(false);
   const routeWrapperRef = useRef(null);
-  const searchTimerRef = useRef(null);
-  const abortRef = useRef(null);
+  const searchBias = activeField === 'destination'
+    ? pickupMeta || userCoords || COMPANY_INFO.defaultCoords
+    : userCoords || COMPANY_INFO.defaultCoords;
+  const searchQuery = activeField === 'pickup' ? pickup : destination;
+  const { suggestions, isSearching, error: searchError, search: searchMore } = useLocationSuggestions(
+    searchQuery, searchBias, activeField, activeField === 'destination' ? pickup : ''
+  );
 
   const [stops, setStops] = useState([]);
   const [showAddStop, setShowAddStop] = useState(false);
@@ -145,108 +136,6 @@ export default function BookingCard({
       return () => clearTimeout(timer);
     }
   }, [bookingIntent]);
-
-  // Fetch location-biased recommendations as the user types
-  const runLocationSearch = useCallback(
-    (query) => {
-      if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
-      if (abortRef.current) abortRef.current.abort();
-
-      const bias = userCoords || COMPANY_INFO.defaultCoords;
-      const trimmed = query.trim();
-      const qLower = trimmed.toLowerCase();
-
-      // Instant local quick-picks sorted by distance from user (or Tenkasi)
-      const localMatches = QUICK_LOCATIONS.filter((loc) =>
-        !trimmed
-          ? true
-          : loc.name.toLowerCase().includes(qLower) ||
-            loc.address.toLowerCase().includes(qLower)
-      )
-        .map((loc) => ({
-          id: `local-${loc.name}`,
-          label: loc.name,
-          address: loc.address,
-          lat: loc.lat,
-          lng: loc.lng,
-          dist: distanceKm(bias.lat, bias.lng, loc.lat, loc.lng),
-          isLocal: true,
-        }))
-        .sort((a, b) => a.dist - b.dist);
-
-      if (trimmed.length < 2) {
-        setSuggestions(localMatches.slice(0, 5));
-        setIsSearching(false);
-        return;
-      }
-
-      // Show local matches immediately while live API loads
-      setSuggestions(localMatches.slice(0, 3));
-      setIsSearching(true);
-
-      searchTimerRef.current = setTimeout(async () => {
-        const controller = new AbortController();
-        abortRef.current = controller;
-
-        // Build geographic viewbox around user's current location (or Tenkasi default)
-        const delta = 0.7;
-        const left = (bias.lng - delta).toFixed(4);
-        const right = (bias.lng + delta).toFixed(4);
-        const top = (bias.lat + delta).toFixed(4);
-        const bottom = (bias.lat - delta).toFixed(4);
-
-        try {
-          const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=in&accept-language=en&viewbox=${left},${top},${right},${bottom}&q=${encodeURIComponent(
-            trimmed
-          )}`;
-          const res = await fetch(url, { signal: controller.signal });
-          if (!res.ok) throw new Error('Search unavailable');
-          const data = await res.json();
-
-          const remoteMatches = (data || [])
-            .map((item) => {
-              const lat = parseFloat(item.lat);
-              const lng = parseFloat(item.lon);
-              return {
-                id: `osm-${item.place_id}`,
-                label: item.name || item.display_name.split(',')[0],
-                address: item.display_name,
-                lat,
-                lng,
-                dist: distanceKm(bias.lat, bias.lng, lat, lng),
-                isLocal: false,
-              };
-            })
-            .sort((a, b) => a.dist - b.dist);
-
-          // Deduplicate by label
-          const seen = new Set();
-          const merged = [...localMatches, ...remoteMatches].filter((item) => {
-            const key = item.label.toLowerCase();
-            if (seen.has(key)) return false;
-            seen.add(key);
-            return true;
-          });
-
-          setSuggestions(merged.slice(0, 6));
-        } catch (err) {
-          if (err.name !== 'AbortError') {
-            setSuggestions(localMatches.slice(0, 5));
-          }
-        } finally {
-          setIsSearching(false);
-        }
-      }, 300);
-    },
-    [userCoords]
-  );
-
-  // Trigger search whenever active field or its input value changes
-  useEffect(() => {
-    if (!activeField) return;
-    const value = activeField === 'pickup' ? pickup : destination;
-    runLocationSearch(value);
-  }, [activeField, pickup, destination, runLocationSearch]);
 
   // Explicit "Use my location" trigger inside the suggestion dropdown
   const handleUseMyLocation = async () => {
@@ -453,7 +342,9 @@ export default function BookingCard({
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
           {/* Unified Connected Route Block + Inline Location Recommendations */}
-          <div ref={routeWrapperRef} className="relative">
+          <div ref={routeWrapperRef} className="relative" onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setActiveField(null);
+          }}>
             <div className="relative rounded-2xl bg-white/90 border border-[#0B1628]/10 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.06)]">
               {/* Vertical subtle route line */}
               <span
@@ -465,11 +356,24 @@ export default function BookingCard({
               <div className="relative flex items-center gap-3 px-3.5 py-2.5 border-b border-[#0B1628]/[0.07]">
                 <span className="relative z-10 w-3 h-3 rounded-full bg-[#10B981] ring-4 ring-[#10B981]/15 shrink-0" />
                 <div className="flex-1 min-w-0">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
+                  <label htmlFor={`${fieldId}-pickup`} className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
                     From
                   </label>
                   <input
                     type="text"
+                    id={`${fieldId}-pickup`}
+                    aria-expanded={activeField === 'pickup'}
+                    aria-controls={activeField === 'pickup' ? `${fieldId}-suggestions` : undefined}
+                    onKeyDown={(event) => {
+                      if (event.key === 'ArrowDown') {
+                        event.preventDefault();
+                        setActiveField('pickup');
+                        requestAnimationFrame(() => routeWrapperRef.current?.querySelector('ul button')?.focus());
+                      } else if (event.key === 'Enter' && activeField) {
+                        event.preventDefault();
+                        searchMore();
+                      }
+                    }}
                     value={pickup}
                     onFocus={() => setActiveField('pickup')}
                     onChange={(e) => {
@@ -504,7 +408,8 @@ export default function BookingCard({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-2xl bg-white border border-[#0B1628]/15 shadow-[0_24px_56px_-12px_rgba(11,22,40,0.28)] overflow-hidden"
+                      id={`${fieldId}-suggestions`}
+                      className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-2xl bg-white border border-[#0B1628]/15 shadow-[0_24px_56px_-12px_rgba(11,22,40,0.28)] max-h-[60dvh] overflow-y-auto"
                     >
                       <div className="px-3.5 py-2 border-b border-[#0B1628]/8 flex items-center justify-between gap-2 bg-[#F8FAFC]">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 flex items-center gap-1.5">
@@ -514,8 +419,7 @@ export default function BookingCard({
                         <div className="flex items-center gap-2 shrink-0">
                           <button
                             type="button"
-                            onMouseDown={(e) => {
-                              e.preventDefault();
+                            onClick={() => {
                               handleUseMyLocation();
                             }}
                             disabled={isLocating}
@@ -530,8 +434,7 @@ export default function BookingCard({
                           </button>
                           <button
                             type="button"
-                            onMouseDown={(e) => {
-                              e.preventDefault();
+                            onClick={() => {
                               setActiveField(null);
                             }}
                             className="w-6 h-6 rounded-full bg-[#0B1628]/[0.06] hover:bg-[#0B1628]/15 text-[#0B1628]/60 hover:text-[#0B1628] flex items-center justify-center transition-colors"
@@ -542,43 +445,11 @@ export default function BookingCard({
                           </button>
                         </div>
                       </div>
-                      {suggestions.length > 0 ? (
-                        <ul className="max-h-56 overflow-y-auto divide-y divide-[#0B1628]/[0.06]">
-                          {suggestions.map((item) => (
-                            <li key={item.id}>
-                              <button
-                                type="button"
-                                onMouseDown={(e) => {
-                                  e.preventDefault();
-                                  handleSelectSuggestion(item);
-                                }}
-                                className="w-full text-left px-3.5 py-2.5 hover:bg-[#10B981]/10 transition-colors flex items-start justify-between gap-2.5"
-                              >
-                                <div className="flex items-start gap-2.5 min-w-0">
-                                  <MapPin className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                                  <div className="min-w-0">
-                                    <div className="text-xs sm:text-sm font-bold text-[#0B1628] truncate">
-                                      {item.label}
-                                    </div>
-                                    <div className="text-[11px] text-[#0B1628]/55 line-clamp-1">
-                                      {item.address}
-                                    </div>
-                                  </div>
-                                </div>
-                                {typeof item.dist === 'number' && isFinite(item.dist) && (
-                                  <span className="text-[10px] font-mono font-semibold text-[#0B1628]/40 shrink-0 pt-0.5">
-                                    {item.dist < 1 ? '<1 km' : `${Math.round(item.dist)} km`}
-                                  </span>
-                                )}
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <div className="px-4 py-3 text-xs text-[#0B1628]/50">
-                          {isSearching ? 'Searching nearby locations…' : 'No matches found. Tap the map pin to pick directly.'}
-                        </div>
-                      )}
+                      <LocationSuggestions
+                        suggestions={suggestions} query={searchQuery}
+                        isSearching={isSearching} error={searchError}
+                        onSearch={searchMore} onSelect={handleSelectSuggestion}
+                      />
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -599,11 +470,24 @@ export default function BookingCard({
               <div className="relative flex items-center gap-3 px-3.5 py-2.5">
                 <span className="relative z-10 w-3 h-3 rounded-[3px] bg-[#0B1628] shrink-0" />
                 <div className="flex-1 min-w-0">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
+                  <label htmlFor={`${fieldId}-destination`} className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
                     To
                   </label>
                   <input
                     type="text"
+                    id={`${fieldId}-destination`}
+                    aria-expanded={activeField === 'destination'}
+                    aria-controls={activeField === 'destination' ? `${fieldId}-suggestions` : undefined}
+                    onKeyDown={(event) => {
+                      if (event.key === 'ArrowDown') {
+                        event.preventDefault();
+                        setActiveField('destination');
+                        requestAnimationFrame(() => routeWrapperRef.current?.querySelector('ul button')?.focus());
+                      } else if (event.key === 'Enter' && activeField) {
+                        event.preventDefault();
+                        searchMore();
+                      }
+                    }}
                     value={destination}
                     onFocus={() => setActiveField('destination')}
                     onChange={(e) => {
@@ -640,7 +524,8 @@ export default function BookingCard({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-2xl bg-white border border-[#0B1628]/15 shadow-[0_24px_56px_-12px_rgba(11,22,40,0.28)] overflow-hidden"
+                      id={`${fieldId}-suggestions`}
+                      className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-2xl bg-white border border-[#0B1628]/15 shadow-[0_24px_56px_-12px_rgba(11,22,40,0.28)] max-h-[60dvh] overflow-y-auto"
                     >
                       <div className="px-3.5 py-2 border-b border-[#0B1628]/8 flex items-center justify-between gap-2 bg-[#F8FAFC]">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 flex items-center gap-1.5">
@@ -650,8 +535,7 @@ export default function BookingCard({
                         <div className="flex items-center gap-2 shrink-0">
                           <button
                             type="button"
-                            onMouseDown={(e) => {
-                              e.preventDefault();
+                            onClick={() => {
                               handleUseMyLocation();
                             }}
                             disabled={isLocating}
@@ -666,8 +550,7 @@ export default function BookingCard({
                           </button>
                           <button
                             type="button"
-                            onMouseDown={(e) => {
-                              e.preventDefault();
+                            onClick={() => {
                               setActiveField(null);
                             }}
                             className="w-6 h-6 rounded-full bg-[#0B1628]/[0.06] hover:bg-[#0B1628]/15 text-[#0B1628]/60 hover:text-[#0B1628] flex items-center justify-center transition-colors"
@@ -678,43 +561,11 @@ export default function BookingCard({
                           </button>
                         </div>
                       </div>
-                      {suggestions.length > 0 ? (
-                        <ul className="max-h-56 overflow-y-auto divide-y divide-[#0B1628]/[0.06]">
-                          {suggestions.map((item) => (
-                            <li key={item.id}>
-                              <button
-                                type="button"
-                                onMouseDown={(e) => {
-                                  e.preventDefault();
-                                  handleSelectSuggestion(item);
-                                }}
-                                className="w-full text-left px-3.5 py-2.5 hover:bg-[#10B981]/10 transition-colors flex items-start justify-between gap-2.5"
-                              >
-                                <div className="flex items-start gap-2.5 min-w-0">
-                                  <MapPin className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                                  <div className="min-w-0">
-                                    <div className="text-xs sm:text-sm font-bold text-[#0B1628] truncate">
-                                      {item.label}
-                                    </div>
-                                    <div className="text-[11px] text-[#0B1628]/55 line-clamp-1">
-                                      {item.address}
-                                    </div>
-                                  </div>
-                                </div>
-                                {typeof item.dist === 'number' && isFinite(item.dist) && (
-                                  <span className="text-[10px] font-mono font-semibold text-[#0B1628]/40 shrink-0 pt-0.5">
-                                    {item.dist < 1 ? '<1 km' : `${Math.round(item.dist)} km`}
-                                  </span>
-                                )}
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <div className="px-4 py-3 text-xs text-[#0B1628]/50">
-                          {isSearching ? 'Searching nearby locations…' : 'No matches found. Tap the map pin to pick directly.'}
-                        </div>
-                      )}
+                      <LocationSuggestions
+                        suggestions={suggestions} query={searchQuery}
+                        isSearching={isSearching} error={searchError}
+                        onSearch={searchMore} onSelect={handleSelectSuggestion}
+                      />
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -888,7 +739,7 @@ export default function BookingCard({
           </button>
 
           <p className="text-[11px] text-center text-[#0B1628]/45">
-            Maps pin sent automatically to {COMPANY_INFO.name}.
+            Review your trip details in WhatsApp, then tap Send to request your booking with {COMPANY_INFO.name}. Any selected map pins are included.
           </p>
         </form>
       </div>

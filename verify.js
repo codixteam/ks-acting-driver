@@ -79,7 +79,8 @@ const bookingMsg = WHATSAPP_TEMPLATES.BOOKING_REQUEST({
   time: '10:30 AM',
 });
 console.assert(bookingMsg.includes('KAYESH'), 'WhatsApp booking message missing KAYESH');
-console.assert(bookingMsg.includes('8.959400, 77.315200'), 'Pickup coordinates missing');
+console.assert(!bookingMsg.includes('Coordinates:'), 'Booking message must not include coordinate lines');
+console.assert(!/[\p{Extended_Pictographic}\uFFFD]/u.test(bookingMsg), 'Booking message must not include emojis or replacement characters');
 console.assert(bookingMsg.includes('https://www.google.com/maps?q=8.959400,77.315200'), 'Pickup Google Maps link missing');
 console.assert(bookingMsg.includes('https://www.google.com/maps?q=9.834500,78.093400'), 'Destination Google Maps link missing');
 

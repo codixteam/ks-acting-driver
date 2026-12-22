@@ -2,6 +2,10 @@
 
 A modern, mobile-first, automotive-inspired website and booking platform for **KS ACTING DRIVING SERVICE** in Tenkasi, Tamil Nadu. Designed and engineered following Emil Kowalski's UI engineering principles with direct WhatsApp booking integration.
 
+Destination suggestions use an offline catalogue of local landmarks and popular route cities, with relevance ranking, Tamil aliases, and tolerance for small spelling mistakes. City suggestions indicate a city centre; customers can use the map to choose an exact address. Distances shown in suggestions are straight-line estimates, not driving distances.
+
+Online suggestions appear automatically after at least three characters and a 700 ms typing pause. India-only Photon lookups use caching, cancellation, and an eight-second timeout; failed requests offer a retry. The default [Photon public server](https://github.com/komoot/photon#demo-server) is intended for occasional searches and has no availability guarantee. Set `VITE_PLACE_SEARCH_URL` to a hosted Photon-compatible endpoint for higher traffic (see `.env.example`). Online searches send the entered place name and search-origin coordinates to that provider. Run `npm run test:locations` to check ranking and search handling.
+
 ---
 
 ## 🚗 Company & Brand Overview

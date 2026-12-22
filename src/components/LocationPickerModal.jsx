@@ -14,7 +14,8 @@ import {
   Navigation,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/pricing';
-import { QUICK_LOCATIONS } from '../data/routes';
+import useLocationSuggestions from '../hooks/useLocationSuggestions';
+import LocationSuggestions from './LocationSuggestions';
 import { buildGoogleMapsLink } from '../utils/whatsapp';
 
 /**
@@ -37,7 +38,7 @@ const createEmeraldMarkerIcon = () =>
  * KAYESH Interactive Location Picker
  * - Full-screen native experience on mobile, Liquid Glass modal on desktop
  * - OpenStreetMap + Leaflet (zero paid API keys)
- * - Autocomplete search via Nominatim + instant Tenkasi landmarks fallback
+ * - Instant local recommendations + online suggestions as you type
  * - Use My Current Location (Geolocation API)
  * - Click/tap map to drop marker + draggable marker
  * - Captures latitude, longitude, formatted address & Google Maps link
@@ -52,7 +53,6 @@ export default function LocationPickerModal({
   const mapContainerRef = useRef(null);
   const mapInstanceRef = useRef(null);
   const markerRef = useRef(null);
-  const searchTimeoutRef = useRef(null);
 
   const defaultLat = initialLocation?.lat ?? COMPANY_INFO.defaultCoords.lat;
   const defaultLng = initialLocation?.lng ?? COMPANY_INFO.defaultCoords.lng;
@@ -65,12 +65,13 @@ export default function LocationPickerModal({
     initialLocation?.address || COMPANY_INFO.address
   );
   const [searchQuery, setSearchQuery] = useState('');
-  const [suggestions, setSuggestions] = useState([]);
-  const [isSearching, setIsSearching] = useState(false);
   const [isReverseGeocoding, setIsReverseGeocoding] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
   const [geoError, setGeoError] = useState('');
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const { suggestions, isSearching, error: searchError, search: searchMore } = useLocationSuggestions(
+    searchQuery, selectedCoords, isOpen && showSuggestions
+  );
 
   // Sync when reopened with new initialLocation
   useEffect(() => {
@@ -85,7 +86,6 @@ export default function LocationPickerModal({
             : COMPANY_INFO.address)
       );
       setSearchQuery('');
-      setSuggestions([]);
       setShowSuggestions(false);
       setGeoError('');
     }
@@ -208,64 +208,11 @@ export default function LocationPickerModal({
     }
   }, []);
 
-  // Debounced autocomplete search
+  // Local recommendations update instantly; the shared hook debounces online lookup.
   const handleSearchChange = (e) => {
-    const val = e.target.value;
-    setSearchQuery(val);
+    setSearchQuery(e.target.value);
     setGeoError('');
-
-    if (searchTimeoutRef.current) {
-      clearTimeout(searchTimeoutRef.current);
-    }
-
-    if (!val.trim() || val.trim().length < 2) {
-      setSuggestions([]);
-      setShowSuggestions(val.trim().length === 0);
-      return;
-    }
-
     setShowSuggestions(true);
-    setIsSearching(true);
-
-    searchTimeoutRef.current = setTimeout(async () => {
-      // Combine instant local matches with Nominatim live search
-      const q = val.trim().toLowerCase();
-      const localMatches = QUICK_LOCATIONS.filter(
-        (loc) =>
-          loc.name.toLowerCase().includes(q) ||
-          loc.address.toLowerCase().includes(q)
-      ).map((loc) => ({
-        id: `local-${loc.name}`,
-        label: loc.name,
-        address: loc.address,
-        lat: loc.lat,
-        lng: loc.lng,
-        isLocal: true,
-      }));
-
-      try {
-        const res = await fetch(
-          `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=in&accept-language=en&q=${encodeURIComponent(
-            val.trim()
-          )}`
-        );
-        if (!res.ok) throw new Error('Search failed');
-        const data = await res.json();
-        const remoteMatches = (data || []).map((item) => ({
-          id: `osm-${item.place_id}`,
-          label: item.name || item.display_name.split(',')[0],
-          address: item.display_name,
-          lat: parseFloat(item.lat),
-          lng: parseFloat(item.lon),
-          isLocal: false,
-        }));
-        setSuggestions([...localMatches, ...remoteMatches]);
-      } catch {
-        setSuggestions(localMatches);
-      } finally {
-        setIsSearching(false);
-      }
-    }, 420);
   };
 
   const handleSelectSuggestion = (item) => {
@@ -399,7 +346,6 @@ export default function LocationPickerModal({
                         type="button"
                         onClick={() => {
                           setSearchQuery('');
-                          setSuggestions([]);
                         }}
                         className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#0B1628]/45 hover:text-[#0B1628]"
                         aria-label="Clear search"
@@ -434,63 +380,11 @@ export default function LocationPickerModal({
               {/* Autocomplete Dropdown */}
               {showSuggestions && (
                 <div className="absolute left-4 right-4 sm:left-6 sm:right-6 top-full mt-1.5 rounded-2xl liquid-glass-strong bg-[#F8FAFC] border border-[#0B1628]/12 shadow-glass-lg overflow-hidden max-h-60 overflow-y-auto z-40">
-                  {suggestions.length > 0 ? (
-                    <ul className="divide-y divide-[#0B1628]/6">
-                      {suggestions.map((item) => (
-                        <li key={item.id}>
-                          <button
-                            type="button"
-                            onClick={() => handleSelectSuggestion(item)}
-                            className="w-full text-left px-4 py-3 hover:bg-[#10B981]/10 transition-colors flex items-start gap-3"
-                          >
-                            <MapPin className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                            <div className="min-w-0">
-                              <div className="text-sm font-bold text-[#0B1628] truncate">
-                                {item.label}
-                              </div>
-                              <div className="text-xs text-[#0B1628]/60 line-clamp-1">
-                                {item.address}
-                              </div>
-                            </div>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <div className="p-2">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 px-2.5 py-1.5">
-                        Quick Tenkasi & South TN Locations
-                      </div>
-                      <ul className="divide-y divide-[#0B1628]/6">
-                        {QUICK_LOCATIONS.map((loc) => (
-                          <li key={loc.name}>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleSelectSuggestion({
-                                  label: loc.name,
-                                  address: loc.address,
-                                  lat: loc.lat,
-                                  lng: loc.lng,
-                                })
-                              }
-                              className="w-full text-left px-3 py-2.5 hover:bg-[#10B981]/10 rounded-xl transition-colors flex items-center gap-2.5"
-                            >
-                              <MapPin className="w-4 h-4 text-[#10B981] shrink-0" />
-                              <div className="min-w-0">
-                                <div className="text-xs sm:text-sm font-bold text-[#0B1628] truncate">
-                                  {loc.name}
-                                </div>
-                                <div className="text-[11px] text-[#0B1628]/55 truncate">
-                                  {loc.address}
-                                </div>
-                              </div>
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
+                  <LocationSuggestions
+                    suggestions={suggestions} query={searchQuery}
+                    isSearching={isSearching} error={searchError}
+                    onSearch={searchMore} onSelect={handleSelectSuggestion}
+                  />
                 </div>
               )}
             </div>

@@ -16,12 +16,12 @@ export function buildGoogleMapsLink(lat, lng) {
 
 export function formatLocationBlock(label, value, locationMeta = null) {
   if (locationMeta && typeof locationMeta.lat === "number" && typeof locationMeta.lng === "number") {
-    const addr = locationMeta.address || value || "Pinned Location";
-    const coords = `${locationMeta.lat.toFixed(6)}, ${locationMeta.lng.toFixed(6)}`;
+    const addr = (locationMeta.address || value || "Selected location (see map)")
+      .replace(/^(?:Current|Pinned) Location\s*\([^)]*\)$/i, "Selected location (see map)");
     const link = buildGoogleMapsLink(locationMeta.lat, locationMeta.lng);
-    return `${label}: ${addr}\nCoordinates: ${coords}\nMap Link: ${link}`;
+    return `${label}: ${addr}${link ? `\nMap: ${link}` : ""}`;
   }
-  return `${label}: ${value || "[To Be Confirmed]"}`;
+  return `${label}: ${value || "To be confirmed"}`;
 }
 
 export function buildWhatsAppUrl(message) {
@@ -132,22 +132,29 @@ Please share driver availability and tariff details.`;
       stops = [],
     } = data;
 
-    const stopsLine = stops.length > 0 ? `\nIntermediate Stops: ${stops.join(", ")}` : "";
+    const stopDetails = stops.map((stop) => stop.trim()).filter(Boolean);
+    const stopsBlock = stopDetails.length > 0
+      ? `\n\nAdditional Stops:\n${stopDetails.map((stop, index) => `${index + 1}. ${stop}`).join("\n")}`
+      : "";
 
-    return `NEW BOOKING REQUEST — KAYESH
-Tagline: Your Driver, Anytime.
----------------------------------------
+    return `NEW BOOKING REQUEST - KAYESH
+Your Driver, Anytime.
+
+Hello KAYESH! I would like to book an acting driver for the trip below.
+
 Service: ${serviceTitle}
 Trip Type: ${tripTypeName}
 
-${formatLocationBlock("From (Pickup)", pickup, pickupMeta)}
+TRIP SCHEDULE
+Travel Date: ${date || "To be confirmed"}
+Pickup Time: ${time || "To be confirmed"}
+
+ROUTE DETAILS
+${formatLocationBlock("From (Pickup)", pickup, pickupMeta)}${stopsBlock}
 
 ${formatLocationBlock("To (Destination)", destination, destinationMeta)}
 
-Travel Date: ${date}
-Pickup Time: ${time}${stopsLine}
----------------------------------------
-Hello KAYESH, please confirm driver availability and final fare for this trip. Thank you!`;
+Please confirm driver availability and share the total fare, including any additional charges, before confirming my booking. Thank you!`;
   },
 
   GENERAL_INQUIRY: () => {
