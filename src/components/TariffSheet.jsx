@@ -7,8 +7,8 @@ import { openWhatsApp, getTemplateForCategory } from '../utils/whatsapp';
 
 /**
  * Shared Tariff Details Body
- * Strictly serial-ordered breakdown, additional charges, applicable conditions,
- * and clearly labelled DEMO TARIFF DATA banner.
+ * Strictly serial-ordered official breakdown, additional charges, applicable conditions,
+ * and Official Tariff banner.
  */
 export function TariffDetailContent({ tariff, onClose, onBookService }) {
   if (!tariff) return null;
@@ -45,7 +45,7 @@ export function TariffDetailContent({ tariff, onClose, onBookService }) {
         </button>
       </div>
 
-      {/* Demo Tariff Notice */}
+      {/* Tariff Schedule Notice */}
       <div className="rounded-2xl bg-[#0B1628]/[0.04] border border-[#0B1628]/10 px-4 py-3 flex items-start gap-2.5">
         <AlertCircle className="w-4 h-4 text-[#0B1628]/70 shrink-0 mt-0.5" />
         <p className="text-xs text-[#0B1628]/75 leading-relaxed">
@@ -61,7 +61,7 @@ export function TariffDetailContent({ tariff, onClose, onBookService }) {
             <span className="w-8">Sl.</span>
             <span>Tariff Breakdown</span>
           </div>
-          <span>Demo Rate</span>
+          <span>{TARIFF_META.isDemo ? 'Demo Rate' : 'Tariff Rate'}</span>
         </div>
 
         <div className="divide-y divide-[#0B1628]/8">

@@ -3,6 +3,7 @@ import {
   Clock,
   Compass,
   MapPin,
+  RotateCcw,
   Navigation,
   Milestone,
   ArrowRight,
@@ -27,6 +28,8 @@ export default function Services({ onOpenBooking }) {
         return <Compass className="w-5 h-5" />;
       case 'MapPin':
         return <MapPin className="w-5 h-5" />;
+      case 'RotateCcw':
+        return <RotateCcw className="w-5 h-5" />;
       case 'Navigation':
         return <Navigation className="w-5 h-5" />;
       case 'Milestone':

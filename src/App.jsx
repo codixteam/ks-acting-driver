@@ -52,13 +52,18 @@ export default function App() {
           break;
         case 'city-local-trip':
           tripType = 'city-use';
-          destination = 'Within Tenkasi city limits';
+          destination = 'Ex: Tenkasi to Tenkasi, Pavoorchatram to Pavoorchatram';
           serviceTitle = 'City Local Trip';
           break;
         case 'local-trip':
           tripType = 'round-trip';
-          destination = 'Nearby Towns (Tirunelveli / Rajapalayam)';
-          serviceTitle = 'Local Trip';
+          destination = 'Tirunelveli / Rajapalayam';
+          serviceTitle = 'Local Out-of-Town Trip';
+          break;
+        case 'same-day-return':
+          tripType = 'round-trip';
+          destination = 'Madurai / Thiruvananthapuram / Nagercoil / Thoothukudi';
+          serviceTitle = 'Same-Day Return Trip';
           break;
         case 'outstation-trip':
           tripType = 'round-trip';

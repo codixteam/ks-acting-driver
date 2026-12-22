@@ -19,10 +19,10 @@ console.assert(COMPANY_INFO.phone === '9344300320', 'Phone mismatch');
 console.assert(COMPANY_INFO.whatsappNumber === '919344300320', 'WhatsApp number mismatch');
 console.log('✓ KAYESH Brand OK:', COMPANY_INFO.name, '|', COMPANY_INFO.tagline);
 
-// 2. Verify Central Demo Tariff Config
-console.log('\n2. Checking Central Demo Tariff Configuration:');
-console.assert(TARIFF_META.isDemo === true, 'Tariff must be labelled as demo data');
-console.assert(TARIFF_CATEGORIES.length === 5, 'Must have 5 tariff categories');
+// 2. Verify Official 8-Item Tariff Schedule & Text Updates
+console.log('\n2. Checking Official 8-Item Tariff Configuration:');
+console.assert(TARIFF_META.isDemo === false, 'Official tariff must have isDemo=false');
+console.assert(TARIFF_CATEGORIES.length === 8, 'Must have 8 official tariff categories (01–08)');
 TARIFF_CATEGORIES.forEach((cat, idx) => {
   const expectedSerial = String(idx + 1).padStart(2, '0');
   console.assert(cat.serialNo === expectedSerial, `Serial order mismatch for ${cat.id}`);
@@ -30,8 +30,23 @@ TARIFF_CATEGORIES.forEach((cat, idx) => {
   console.assert(Array.isArray(cat.additionalCharges) && cat.additionalCharges.length > 0, `Missing additionalCharges for ${cat.id}`);
   console.assert(Array.isArray(cat.conditions) && cat.conditions.length > 0, `Missing conditions for ${cat.id}`);
 });
-console.assert(getTariffById('outstation-trip')?.serialNo === '04', 'Lookup helper mismatch');
-console.log('✓ All 5 Serial-Ordered Demo Tariff Categories Verified!');
+
+const cityLocal = getTariffById('city-local-trip');
+console.assert(
+  cityLocal?.subtitle === 'Ex: Tenkasi to Tenkasi, Pavoorchatram to Pavoorchatram',
+  'City Local Trip subtitle mismatch'
+);
+const sameDay = getTariffById('same-day-return');
+console.assert(
+  sameDay?.subtitle.includes('Thiruvananthapuram') && !sameDay?.subtitle.includes('Tirunelveli'),
+  'Same-Day Return Trip must list Thiruvananthapuram instead of Tirunelveli'
+);
+console.assert(sameDay?.breakdown[0].amount === '₹1,000', 'Same-Day Return base rate mismatch');
+console.assert(sameDay?.breakdown[1].amount === '₹80 / hr', 'Same-Day Return extra hour mismatch');
+console.assert(getTariffById('outstation-trip')?.breakdown[0].amount === '₹1,300', 'Outstation rate mismatch');
+console.assert(getTariffById('night-charges')?.breakdown[1].amount === '₹100', 'Night charge mismatch');
+console.assert(getTariffById('cancellation-charge')?.breakdown[0].amount === '₹100', 'Cancellation charge mismatch');
+console.log('✓ All 8 Official Tariff Categories & Custom Edits Verified!');
 
 // 3. Verify Hidden-by-Default Pricing on Services & Routes
 console.log('\n3. Checking Hidden Tariff Amounts on Default Cards:');

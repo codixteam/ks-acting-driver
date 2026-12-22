@@ -17,7 +17,7 @@ export default function HowItWorks({ onOpenBooking }) {
       title: 'Choose Your Service',
       tamilTitle: 'சேவையை தேர்ந்தெடுக்கவும்',
       description:
-        'Select from Minimum Trip, City Local, Local Trip, Outstation, or One-Way Drop and inspect demo tariff details on demand.',
+        'Select from Minimum Trip, City Local, Out-of-Town, Same-Day Return, Outstation, or One-Way Drop and inspect official tariff details on demand.',
       icon: MousePointerClick,
     },
     {

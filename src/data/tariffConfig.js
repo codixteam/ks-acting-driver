@@ -1,21 +1,20 @@
 /**
- * KAYESH — Central Tariff Configuration File
+ * KAYESH — Official Central Tariff Configuration
  * ------------------------------------------------------------
- * NOTE: The figures below are clearly labelled DEMO TARIFF DATA
- * for display and workflow verification until the final official
- * tariff sheet is provided.
+ * Authoritative tariff schedule (Serial 01–08):
+ * - Serial 02 (City Local Trip): Ex: Tenkasi to Tenkasi, Pavoorchatram to Pavoorchatram
+ * - Serial 04 (Same-Day Return Trip): Madurai, Thiruvananthapuram, Nagercoil, Thoothukudi, etc.
  *
- * To update production pricing later, replace values in this
- * single file only — all View Tariff panels and bottom sheets
- * read directly from TARIFF_CONFIG.
+ * Prices are intentionally hidden across default cards and revealed
+ * only inside the View Tariff popup container.
  */
 
 export const TARIFF_META = {
-  isDemo: true,
-  label: "Demo Tariff Data",
+  isDemo: false,
+  label: "Official Tariff",
   disclaimer:
-    "Sample demo rates shown for illustration until the final official tariff sheet is confirmed. Final fare is confirmed via WhatsApp before dispatch.",
-  lastUpdated: "Demo Edition",
+    "Driver service charges only. Fuel, road tolls, parking, and applicable night/return fares are extra. Final fare is confirmed via WhatsApp before dispatch.",
+  lastUpdated: "Official Schedule",
 };
 
 export const TARIFF_CATEGORIES = [
@@ -23,146 +22,189 @@ export const TARIFF_CATEGORIES = [
     id: "minimum-trip",
     serialNo: "01",
     title: "Minimum Trip",
+    subtitle: "Starting",
     tamilTitle: "குறைந்தபட்ச பயணம்",
-    badge: "Short Errands",
+    badge: "Starting",
     description:
-      "Designed for brief local errands, medical appointments, vehicle servicing, or quick point-to-point car shifting within town.",
-    summaryPoints: [
-      "Prompt chauffeur dispatch in Tenkasi",
-      "Manual & automatic car expertise",
-      "Ideal for short, single-slot visits",
-    ],
+      "Ideal for brief local errands, medical appointments, vehicle servicing, or quick car shifting.",
     breakdown: [
-      { slNo: "1", item: "Minimum Base Slot (Up to 2 Hours)", amount: "₹300", note: "Demo rate — flat base slot" },
-      { slNo: "2", item: "Each Additional Hour", amount: "₹60 / hr", note: "Demo rate — prorated after 2 hours" },
-      { slNo: "3", item: "Grace Waiting Window", amount: "15 mins", note: "Included before next hour begins" },
+      { slNo: "1", item: "Up to 2 Hours", amount: "₹300", note: "Minimum starting fare" },
     ],
     additionalCharges: [
-      { label: "Late-night duty (10 PM – 5 AM)", value: "₹150 extra (demo)" },
-      { label: "Fuel, tolls & parking", value: "Borne by vehicle owner" },
+      { label: "Night charges (10 PM – 6 AM)", value: "₹50 – ₹100 extra" },
+      { label: "Cancellation (after confirmation)", value: "₹100 (if en route / arrived)" },
+      { label: "Fuel, tolls & parking", value: "Borne by customer" },
     ],
     conditions: [
-      "Minimum booking period is 2 hours from driver arrival.",
-      "Driver assignment is subject to real-time availability.",
-      "Demo pricing shown; confirm exact fare on WhatsApp before the trip.",
+      "Minimum booking duration is 2 hours.",
+      "Driver assignment is subject to availability.",
+      "Night charges apply in addition to trip fare between 10:00 PM and 6:00 AM.",
     ],
   },
   {
     id: "city-local-trip",
     serialNo: "02",
     title: "City Local Trip",
+    subtitle: "Ex: Tenkasi to Tenkasi, Pavoorchatram to Pavoorchatram",
     tamilTitle: "நகர உள்ளூர் பயணம்",
-    badge: "Within City Limits",
+    badge: "City Local",
     description:
-      "Dedicated chauffeur service for shopping runs, family functions, office commutes, and temple visits inside Tenkasi municipal limits.",
-    summaryPoints: [
-      "Flexible hourly duration slabs",
-      "Multiple stops within city limits",
-      "Zero peak-hour surge multipliers",
-    ],
+      "Ex: Tenkasi to Tenkasi, Pavoorchatram to Pavoorchatram — local shopping, functions, and office commutes.",
     breakdown: [
-      { slNo: "1", item: "2 Hours Package", amount: "₹300", note: "Demo rate — within Tenkasi limits" },
-      { slNo: "2", item: "3 Hours Package", amount: "₹350", note: "Demo rate — extended errands" },
-      { slNo: "3", item: "4 Hours Package", amount: "₹400", note: "Demo rate — half-day city use" },
-      { slNo: "4", item: "Every Additional Hour", amount: "₹60 / hr", note: "Demo rate — beyond 4 hours" },
+      { slNo: "1", item: "Up to 2 Hours", amount: "₹300", note: "Ex: Tenkasi to Tenkasi, Pavoorchatram to Pavoorchatram" },
+      { slNo: "2", item: "Every Extra Hour", amount: "₹60 / hr", note: "Beyond 2 hours" },
     ],
     additionalCharges: [
-      { label: "Night allowance (10 PM – 5 AM)", value: "₹150 extra (demo)" },
-      { label: "Fuel, tolls & parking", value: "Borne by vehicle owner" },
+      { label: "Night charges (10 PM – 6 AM)", value: "₹50 – ₹100 extra" },
+      { label: "Cancellation (after confirmation)", value: "₹100 (if en route / arrived)" },
+      { label: "Fuel, tolls & parking", value: "Borne by customer" },
     ],
     conditions: [
-      "Valid strictly for travel inside Tenkasi municipal limits.",
-      "Trip duration is calculated from pickup arrival to final release.",
-      "Demo pricing shown; final bill is confirmed directly with KAYESH.",
+      "Ex: Tenkasi to Tenkasi, Pavoorchatram to Pavoorchatram.",
+      "Duration is calculated from driver arrival to release time.",
+      "Every extra hour beyond 2 hours is billed at ₹60.",
     ],
   },
   {
     id: "local-trip",
     serialNo: "03",
-    title: "Local Trip",
+    title: "Local Out-of-Town Trip",
+    subtitle: "Up to Tirunelveli, Rajapalayam, etc.",
     tamilTitle: "அருகிலுள்ள நகரப் பயணம்",
-    badge: "Nearby Towns",
+    badge: "Out-of-Town",
     description:
-      "Comfortable driver service connecting Tenkasi with surrounding hub towns including Tirunelveli, Rajapalayam, and Sankarankovil.",
-    summaryPoints: [
-      "Regional town-to-town coverage",
-      "Round-trip convenience in your own car",
-      "Experienced with district corridors",
-    ],
+      "Up to Tirunelveli, Rajapalayam, etc. — convenient hourly driver service for nearby town visits.",
     breakdown: [
-      { slNo: "1", item: "2 Hours Package", amount: "₹300", note: "Demo rate — quick regional run" },
-      { slNo: "2", item: "3 Hours Package", amount: "₹400", note: "Demo rate — short visit" },
-      { slNo: "3", item: "4 Hours Package", amount: "₹500", note: "Demo rate — standard regional trip" },
-      { slNo: "4", item: "Every Additional Hour", amount: "₹60 / hr", note: "Demo rate — beyond 4 hours" },
+      { slNo: "1", item: "2 Hours", amount: "₹300", note: "Base slot" },
+      { slNo: "2", item: "3 Hours", amount: "₹400", note: "Short visit" },
+      { slNo: "3", item: "4 Hours", amount: "₹500", note: "Half-day local trip" },
+      { slNo: "4", item: "Every Extra Hour", amount: "₹60 / hr", note: "Beyond 4 hours" },
     ],
     additionalCharges: [
-      { label: "Out-of-radius waiting / detour", value: "As quoted on WhatsApp" },
-      { label: "Night duty (10 PM – 5 AM)", value: "₹200 extra (demo)" },
-      { label: "Fuel, tolls & parking", value: "Borne by vehicle owner" },
+      { label: "Night charges (10 PM – 6 AM)", value: "₹50 – ₹100 extra" },
+      { label: "Cancellation (after confirmation)", value: "₹100 (if en route / arrived)" },
+      { label: "Fuel, tolls & parking", value: "Borne by customer" },
     ],
     conditions: [
-      "Applies to nearby towns around Tenkasi district corridor.",
-      "For extended stays exceeding 12 hours, outstation terms apply.",
-      "Demo pricing shown; confirm route availability via WhatsApp.",
+      "Applies to nearby destinations up to Tirunelveli, Rajapalayam, etc.",
+      "Every extra hour beyond 4 hours is billed at ₹60.",
+      "Night charges apply between 10:00 PM and 6:00 AM.",
+    ],
+  },
+  {
+    id: "same-day-return",
+    serialNo: "04",
+    title: "Same-Day Return Trip",
+    subtitle: "Madurai, Thiruvananthapuram, Nagercoil, Thoothukudi, etc.",
+    tamilTitle: "அன்றே திரும்பும் வெளியூர் பயணம்",
+    badge: "Outstation",
+    description:
+      "Outstation same-day return trips (Madurai, Thiruvananthapuram, Nagercoil, Thoothukudi, etc.).",
+    breakdown: [
+      { slNo: "1", item: "Up to 10 Hours", amount: "₹1,000", note: "Madurai, Thiruvananthapuram, Nagercoil, Thoothukudi, etc." },
+      { slNo: "2", item: "Every Extra Hour", amount: "₹80 / hr", note: "Beyond 10 hours" },
+    ],
+    additionalCharges: [
+      { label: "Night charges (10 PM – 6 AM)", value: "₹50 – ₹100 extra" },
+      { label: "Cancellation (after confirmation)", value: "₹100 (if en route / arrived)" },
+      { label: "Fuel, tolls & parking", value: "Borne by customer" },
+    ],
+    conditions: [
+      "For outstation same-day return trips such as Madurai, Thiruvananthapuram, Nagercoil, Thoothukudi, etc.",
+      "Every extra hour beyond 10 hours is billed at ₹80.",
+      "Driver food is recommended to be provided during full-day trips.",
     ],
   },
   {
     id: "outstation-trip",
-    serialNo: "04",
+    serialNo: "05",
     title: "Outstation Trip",
-    tamilTitle: "வெளியூர் பயணம்",
-    badge: "Full-Day & Multi-Day",
+    subtitle: "With Stay",
+    tamilTitle: "வெளியூர் பயணம் (தங்கும் வசதி)",
+    badge: "With Stay",
     featured: true,
     description:
-      "Relax in the comfort of your own car during family vacations, pilgrimage circuits, business travel, and interstate highway tours.",
-    summaryPoints: [
-      "Highway, night & ghat-road specialists",
-      "Structured day-wise driving schedule",
-      "Suitable for single or multi-day tours",
-    ],
+      "Multi-day or overnight outstation driver service with stay for family vacations, tours, and business trips.",
     breakdown: [
-      { slNo: "1", item: "1 Day / 1 Night Base Duty", amount: "₹1,300 / day", note: "Demo rate — up to 12 hrs driving" },
-      { slNo: "2", item: "Extra Driving Beyond 12 Hours", amount: "₹100 / hr", note: "Demo rate — safety-capped overtime" },
-      { slNo: "3", item: "Multi-Day Tour Allowance", amount: "₹1,300 / day", note: "Demo rate — billed per calendar day" },
+      { slNo: "1", item: "1 Day (1 Day & 1 Night)", amount: "₹1,300", note: "Includes up to 12 hours of driving" },
+      { slNo: "2", item: "Extra Driving Hours", amount: "Charged Extra", note: "Beyond 12 hours per day" },
     ],
     additionalCharges: [
-      { label: "Driver food & accommodation", value: "Provided or borne by client" },
-      { label: "Interstate permits, tolls & parking", value: "Borne by vehicle owner" },
-      { label: "Return travel (if trip ends outstation)", value: "Actual bus/train fare extra" },
+      { label: "Driver food & accommodation", value: "Borne by customer" },
+      { label: "Night charges (10 PM – 6 AM)", value: "₹50 – ₹100 extra" },
+      { label: "Fuel, tolls & permits", value: "Borne by customer" },
     ],
     conditions: [
-      "Maximum 12 hours of driving per day for passenger safety.",
-      "Vehicle fuel, road tolls, and interstate taxes are owner-borne.",
-      "Demo pricing shown; final outstation package confirmed on WhatsApp.",
+      "Includes up to 12 hours of driving per day (1 Day & 1 Night).",
+      "Extra driving hours beyond 12 hours are charged additionally.",
+      "Driver food & accommodation must be borne by the customer.",
     ],
   },
   {
     id: "one-way-drop",
-    serialNo: "05",
+    serialNo: "06",
     title: "One-Way Drop",
+    subtitle: "Rates vary by destination",
     tamilTitle: "ஒரு வழி பயணம்",
-    badge: "Station & Airport",
+    badge: "One-Way",
     description:
-      "Point-to-point drop service to railway junctions, airports, hospitals, or intercity destinations without driving back yourself.",
-    summaryPoints: [
-      "Direct airport & railway transfers",
-      "Safe vehicle handover at destination",
-      "Custom quotes for any city corridor",
-    ],
+      "Direct point-to-point drops to railway junctions, airports, hospitals, or intercity destinations.",
     breakdown: [
-      { slNo: "1", item: "Tenkasi → Tirunelveli (One Way)", amount: "₹500", note: "Demo rate — direct drop" },
-      { slNo: "2", item: "Tenkasi → Madurai (One Way)", amount: "₹1,000", note: "Demo rate — airport / city drop" },
-      { slNo: "3", item: "Other Destinations", amount: "On Request", note: "Calculated by distance via WhatsApp" },
+      { slNo: "1", item: "Tenkasi to Tirunelveli", amount: "₹500", note: "Direct one-way drop" },
+      { slNo: "2", item: "Tenkasi to Madurai", amount: "₹1,000", note: "Direct one-way drop" },
+      { slNo: "3", item: "Other Destinations", amount: "On Request", note: "Rates vary by destination" },
     ],
     additionalCharges: [
-      { label: "Driver return transportation", value: "Actual bus/train fare extra" },
-      { label: "Night drop (10 PM – 5 AM)", value: "₹200 extra (demo)" },
-      { label: "Fuel, tolls & airport parking", value: "Borne by vehicle owner" },
+      { label: "Driver return bus / train fare", value: "Extra (actual fare)" },
+      { label: "Night charges (10 PM – 6 AM)", value: "₹50 – ₹100 extra" },
+      { label: "Fuel, tolls & parking", value: "Borne by customer" },
     ],
     conditions: [
-      "Final fare depends on exact drop distance and highway corridor.",
-      "Driver return transport charges apply for all one-way drops.",
-      "Demo pricing shown; confirm destination quote on WhatsApp.",
+      "Rates vary by final drop destination.",
+      "Driver return bus/train fare is extra for all one-way drops.",
+      "Night charges apply in addition to the drop fare between 10:00 PM and 6:00 AM.",
+    ],
+  },
+  {
+    id: "night-charges",
+    serialNo: "07",
+    title: "Night Charges",
+    subtitle: "Applicable in addition to trip fare",
+    tamilTitle: "இரவு நேர கட்டணம்",
+    badge: "Addon",
+    description:
+      "Additional charges applicable for late-night and early-morning trips between 10:00 PM and 6:00 AM.",
+    breakdown: [
+      { slNo: "1", item: "10:00 PM – 11:00 PM", amount: "₹50", note: "Late evening slot" },
+      { slNo: "2", item: "11:00 PM – 5:00 AM", amount: "₹100", note: "Overnight slot" },
+      { slNo: "3", item: "5:00 AM – 6:00 AM", amount: "₹50", note: "Early morning slot" },
+    ],
+    additionalCharges: [
+      { label: "Applies to", value: "All trip categories" },
+    ],
+    conditions: [
+      "Applicable in addition to the regular trip fare.",
+      "Charged based on the active duty time window.",
+    ],
+  },
+  {
+    id: "cancellation-charge",
+    serialNo: "08",
+    title: "Cancellation Charge",
+    subtitle: "After booking confirmation",
+    tamilTitle: "ரத்து கட்டணம்",
+    badge: "Policy",
+    description:
+      "Nominal cancellation policy applied only once a confirmed driver is en route or has arrived nearby.",
+    breakdown: [
+      { slNo: "1", item: "Cancellation Fee", amount: "₹100", note: "Applicable after confirmation if driver is en route or nearby" },
+    ],
+    additionalCharges: [
+      { label: "Cancellation before dispatch", value: "No charge" },
+    ],
+    conditions: [
+      "Applicable only if cancelled after booking confirmation once the driver is en route or has arrived nearby.",
+      "Please inform dispatch early via WhatsApp or phone for any schedule changes.",
     ],
   },
 ];

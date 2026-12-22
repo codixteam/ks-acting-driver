@@ -45,7 +45,7 @@ export default function PopularRoutes({ onOpenBooking }) {
           </p>
 
           <p className="text-xs sm:text-sm text-[#0B1628]/65 mt-2.5 leading-relaxed">
-            Direct corridors from Tenkasi for railway stations, airports, hospitals, and scenic tours. Tap <span className="font-bold text-[#0B1628]">View Tariff</span> to reveal demo fare details.
+            Direct corridors from Tenkasi for railway stations, airports, hospitals, and scenic tours. Tap <span className="font-bold text-[#0B1628]">View Tariff</span> to reveal official fare details.
           </p>
         </div>
 
