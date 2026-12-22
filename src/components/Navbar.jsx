@@ -84,7 +84,7 @@ export default function Navbar({ onOpenBooking }) {
                 className={`relative text-xs font-semibold px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap ${
                   isActive
                     ? 'text-[#F8FAFC]'
-                    : 'text-[#0B1628]/90 hover:text-[#0B1628]'
+                    : 'text-[#0B1628]/70 hover:text-[#0B1628]'
                 }`}
               >
                 {isActive && (

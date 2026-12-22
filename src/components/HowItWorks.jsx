@@ -50,7 +50,7 @@ export default function HowItWorks({ onOpenBooking }) {
     <section className="py-12 sm:py-16 lg:py-20 bg-[#F8FAFC] relative overflow-hidden border-b border-[#0B1628]/[0.06]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass text-[11px] font-bold uppercase tracking-wider text-[#0B1628]/90 mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass text-[11px] font-bold uppercase tracking-wider text-[#0B1628]/75 mb-3">
             <span>Four Simple Steps</span>
           </div>
 
@@ -58,7 +58,7 @@ export default function HowItWorks({ onOpenBooking }) {
             How KAYESH Works
           </h2>
 
-          <p className="text-sm font-semibold text-[#0B1628]/80 font-tamil mt-1.5">
+          <p className="text-sm font-semibold text-[#0B1628]/55 font-tamil mt-1.5">
             முன்பதிவு செய்வது எப்படி?
           </p>
         </div>
@@ -78,7 +78,7 @@ export default function HowItWorks({ onOpenBooking }) {
               >
                 <div>
                   <div className="flex items-center justify-between mb-4 sm:mb-5">
-                    <span className="text-2xl font-extrabold font-mono text-[#0B1628]/80">
+                    <span className="text-2xl font-extrabold font-mono text-[#0B1628]/30">
                       {step.number}
                     </span>
                     <div className="w-11 h-11 rounded-2xl bg-[#0B1628] text-[#F8FAFC] flex items-center justify-center">
@@ -88,10 +88,10 @@ export default function HowItWorks({ onOpenBooking }) {
                   <h3 className="text-base font-extrabold text-[#0B1628] tracking-display">
                     {step.title}
                   </h3>
-                  <p className="text-xs font-semibold text-[#0B1628]/80 font-tamil mt-0.5 mb-2">
+                  <p className="text-xs font-semibold text-[#0B1628]/55 font-tamil mt-0.5 mb-2">
                     {step.tamilTitle}
                   </p>
-                  <p className="text-xs sm:text-sm text-[#0B1628]/80 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#0B1628]/65 leading-relaxed">
                     {step.description}
                   </p>
                 </div>

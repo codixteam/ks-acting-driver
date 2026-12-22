@@ -55,7 +55,7 @@ export default function Services({ onOpenBooking }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass text-[11px] font-bold uppercase tracking-wider text-[#0B1628]/90 mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass text-[11px] font-bold uppercase tracking-wider text-[#0B1628]/75 mb-3">
             <span>Five Service Categories</span>
           </div>
 
@@ -63,11 +63,11 @@ export default function Services({ onOpenBooking }) {
             Acting Driver Services
           </h2>
 
-          <p className="text-sm font-semibold text-[#0B1628]/80 font-tamil mt-1.5">
+          <p className="text-sm font-semibold text-[#0B1628]/55 font-tamil mt-1.5">
             எங்கள் டிரைவர் சேவைகள்
           </p>
 
-          <p className="text-xs sm:text-sm text-[#0B1628]/80 mt-2.5 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#0B1628]/65 mt-2.5 leading-relaxed">
             Choose the service that fits your journey. Pricing is kept clean and hidden until you tap <span className="font-bold text-[#0B1628]">View Tariff</span>.
           </p>
         </div>
@@ -96,7 +96,7 @@ export default function Services({ onOpenBooking }) {
                     <div className="w-11 h-11 rounded-2xl bg-[#0B1628] text-[#F8FAFC] flex items-center justify-center shrink-0">
                       {renderIcon(service.iconName)}
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-[#0B1628]/[0.06] text-[#0B1628]/90 text-[11px] font-bold tracking-wide">
+                    <span className="px-3 py-1 rounded-full bg-[#0B1628]/[0.06] text-[#0B1628]/75 text-[11px] font-bold tracking-wide">
                       {service.serialNo} • {service.badge}
                     </span>
                   </div>
@@ -104,11 +104,11 @@ export default function Services({ onOpenBooking }) {
                   <h3 className="text-xl font-extrabold text-[#0B1628] tracking-display">
                     {service.title}
                   </h3>
-                  <p className="text-xs font-semibold text-[#0B1628]/80 font-tamil mt-0.5 mb-3">
+                  <p className="text-xs font-semibold text-[#0B1628]/55 font-tamil mt-0.5 mb-3">
                     {service.tamilTitle}
                   </p>
 
-                  <p className="text-xs sm:text-sm text-[#0B1628]/80 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#0B1628]/65 leading-relaxed mb-4">
                     {service.description}
                   </p>
 
@@ -116,9 +116,9 @@ export default function Services({ onOpenBooking }) {
                     {service.features.map((feat) => (
                       <li
                         key={feat}
-                        className="flex items-start gap-2 text-xs text-[#0B1628]/90 font-medium"
+                        className="flex items-start gap-2 text-xs text-[#0B1628]/75 font-medium"
                       >
-                        <Check className="w-3.5 h-3.5 text-[#0B1628]/80 shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-[#0B1628]/55 shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
                     ))}

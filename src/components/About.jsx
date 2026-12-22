@@ -22,7 +22,7 @@ export default function About({ onOpenBooking }) {
                 loading="lazy"
                 decoding="async"
               />
-              <div className="mt-5 pt-4 border-t border-[#0B1628]/8 w-full flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[#0B1628]/80">
+              <div className="mt-5 pt-4 border-t border-[#0B1628]/8 w-full flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[#0B1628]/55">
                 <MapPin className="w-3.5 h-3.5 shrink-0" />
                 <span>Near Omni Bus Stand, Tenkasi</span>
               </div>
@@ -31,20 +31,20 @@ export default function About({ onOpenBooking }) {
 
           {/* Right: Minimal About Copy */}
           <div className="md:col-span-7 text-center md:text-left">
-            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#0B1628]/80 mb-3">
+            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#0B1628]/50 mb-3">
               About {COMPANY_INFO.name}
             </p>
 
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B1628] tracking-[-0.03em] leading-[1.08]">
               Your car.
-              <span className="block text-[#0B1628]/80">Our responsibility.</span>
+              <span className="block text-[#0B1628]/55">Our responsibility.</span>
             </h2>
 
-            <p className="text-xs sm:text-sm font-medium text-[#0B1628]/80 font-tamil mt-2.5">
+            <p className="text-xs sm:text-sm font-medium text-[#0B1628]/55 font-tamil mt-2.5">
               உங்கள் காரில் பாதுகாப்பான, வசதியான பயணம்
             </p>
 
-            <p className="text-sm sm:text-[15px] text-[#0B1628]/80 leading-relaxed mt-4 max-w-md mx-auto md:mx-0">
+            <p className="text-sm sm:text-[15px] text-[#0B1628]/65 leading-relaxed mt-4 max-w-md mx-auto md:mx-0">
               Verified acting drivers for your personal car across Tenkasi, nearby towns, and outstation routes — reliable, courteous, and ready anytime.
             </p>
 

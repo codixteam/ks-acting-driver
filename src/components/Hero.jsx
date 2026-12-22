@@ -123,7 +123,7 @@ export default function Hero({ onOpenBooking }) {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#0B1628]/80 mb-4 sm:mb-5"
+              className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#0B1628]/55 mb-4 sm:mb-5"
             >
               Professional Acting Driver Service
             </motion.p>
@@ -147,7 +147,7 @@ export default function Hero({ onOpenBooking }) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className="text-sm sm:text-base font-medium text-[#0B1628]/80 font-tamil mt-4 sm:mt-5"
+              className="text-sm sm:text-base font-medium text-[#0B1628]/55 font-tamil mt-4 sm:mt-5"
             >
               {COMPANY_INFO.taglineTamil}
             </motion.p>
@@ -157,7 +157,7 @@ export default function Hero({ onOpenBooking }) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.46, ease: [0.22, 1, 0.36, 1] }}
-              className="text-sm sm:text-[15px] text-[#0B1628]/80 leading-relaxed mt-3.5 max-w-lg"
+              className="text-sm sm:text-[15px] text-[#0B1628]/65 leading-relaxed mt-3.5 max-w-lg"
             >
               From everyday errands to outstation journeys, enjoy the comfort of your own car with a professional driver.
             </motion.p>
@@ -274,12 +274,12 @@ export default function Hero({ onOpenBooking }) {
                 key={item.label}
                 className={`flex items-center gap-3 ${idx > 0 ? 'lg:pl-6' : ''}`}
               >
-                <Icon className="w-5 h-5 text-[#0B1628]/90 shrink-0" />
+                <Icon className="w-5 h-5 text-[#0B1628]/70 shrink-0" />
                 <div className="min-w-0">
                   <div className="text-xs sm:text-sm font-bold text-[#0B1628] truncate">
                     {item.label}
                   </div>
-                  <div className="text-[11px] text-[#0B1628]/80 truncate">
+                  <div className="text-[11px] text-[#0B1628]/50 truncate">
                     {item.detail}
                   </div>
                 </div>
