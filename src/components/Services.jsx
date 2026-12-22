@@ -141,7 +141,6 @@ export default function Services({ onOpenBooking }) {
                     onClick={() => handleViewTariff(service.id)}
                     className="btn-press tariff-shine w-full h-9 px-3 rounded-xl bg-[#10B981]/10 hover:bg-[#10B981]/20 border border-[#10B981]/35 text-xs font-bold text-[#10B981] flex items-center justify-center gap-1.5 transition-colors"
                   >
-                    <span className="tariff-pulse-dot" aria-hidden="true" />
                     <ReceiptText className="w-3.5 h-3.5" />
                     <span>{isSelected ? 'Hide Tariff' : 'View Tariff'}</span>
                   </button>

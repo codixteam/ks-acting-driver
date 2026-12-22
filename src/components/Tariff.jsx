@@ -103,7 +103,6 @@ export default function Tariff({ onOpenBooking }) {
 
               <div className="pt-3 border-t border-[#0B1628]/8 flex items-center justify-between w-full text-xs">
                 <span className="tariff-shine inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#10B981]/10 border border-[#10B981]/30 font-bold text-[#10B981]">
-                  <span className="tariff-pulse-dot" aria-hidden="true" />
                   <span>View Tariff</span>
                 </span>
                 <ArrowUpRight className="w-4 h-4 text-[#0B1628]/35 group-hover:text-[#10B981] transition-colors" />
