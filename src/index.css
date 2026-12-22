@@ -126,8 +126,7 @@ button:not(:disabled):active,
   box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.55);
   animation: phonePulseGlow 2.4s ease-in-out infinite;
 }
-.btn-emerald::after,
-.btn-press::after {
+.btn-emerald::after {
   content: '';
   position: absolute;
   top: 0;
@@ -136,16 +135,27 @@ button:not(:disabled):active,
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.48),
     transparent
   );
   animation: tariffShimmer 3s ease-in-out infinite;
   pointer-events: none;
 }
-.btn-press {
-  position: relative;
-  overflow: hidden;
+
+/* Secondary / general buttons: gentle breathing shadow instead of shimmer */
+@keyframes buttonBreath {
+  0%, 100% {
+    box-shadow: 0 4px 12px -4px rgba(11, 22, 40, 0.10);
+  }
+  50% {
+    box-shadow: 0 8px 20px -4px rgba(11, 22, 40, 0.20);
+  }
 }
+
+.btn-press:not(.btn-emerald):not(.tariff-shine) {
+  animation: buttonBreath 3.2s ease-in-out infinite;
+}
+
 .btn-emerald:hover {
   background-color: #0ea572;
 }
@@ -206,8 +216,8 @@ button:not(:disabled):active,
 @media (prefers-reduced-motion: reduce) {
   .tariff-shine::after,
   .btn-emerald::after,
-  .btn-press::after,
   .btn-emerald,
+  .btn-press,
   .phone-highlight-anim {
     animation: none;
   }
