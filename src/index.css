@@ -18,14 +18,13 @@
 html {
   -webkit-tap-highlight-color: transparent;
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   background-color: var(--color-pearl);
   color: var(--color-navy);
 }
 
 body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-weight: 600;
   color: var(--color-navy);
   background-color: var(--color-pearl);
   overflow-x: hidden;
@@ -117,12 +116,35 @@ button:not(:disabled):active,
   border-bottom: 1px solid rgba(11, 22, 40, 0.07);
 }
 
-/* Emerald interactive CTA tokens */
+/* Emerald interactive CTA tokens with live shimmer & pulse */
 .btn-emerald {
+  position: relative;
+  overflow: hidden;
   background-color: #10B981;
   color: #0B1628;
-  font-weight: 700;
+  font-weight: 800;
   box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.55);
+  animation: phonePulseGlow 2.4s ease-in-out infinite;
+}
+.btn-emerald::after,
+.btn-press::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  animation: tariffShimmer 3s ease-in-out infinite;
+  pointer-events: none;
+}
+.btn-press {
+  position: relative;
+  overflow: hidden;
 }
 .btn-emerald:hover {
   background-color: #0ea572;
@@ -183,6 +205,9 @@ button:not(:disabled):active,
 
 @media (prefers-reduced-motion: reduce) {
   .tariff-shine::after,
+  .btn-emerald::after,
+  .btn-press::after,
+  .btn-emerald,
   .phone-highlight-anim {
     animation: none;
   }

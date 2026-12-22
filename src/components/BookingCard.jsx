@@ -292,11 +292,11 @@ export default function BookingCard({
       >
         {/* Active Service Badge */}
         {selectedServiceBadge && (
-          <div className="mb-3.5 py-2 px-3 rounded-2xl bg-[#10B981]/10 border border-[#10B981]/25 text-[#0B1628] text-xs font-medium flex items-center justify-between gap-2">
+          <div className="mb-3.5 py-2 px-3 rounded-2xl bg-[#10B981]/10 border border-[#10B981]/25 text-[#0B1628] text-xs font-semibold flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 truncate">
               <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
               <span className="truncate">
-                <strong className="font-bold">{selectedServiceBadge}</strong>
+                <strong className="font-extrabold">{selectedServiceBadge}</strong>
               </span>
             </div>
             <button
@@ -323,7 +323,7 @@ export default function BookingCard({
                 key={tab.id}
                 type="button"
                 onClick={() => setTripType(tab.id)}
-                className={`relative py-2 rounded-xl text-xs font-bold transition-colors ${
+                className={`relative py-2 rounded-xl text-xs font-extrabold transition-colors ${
                   active ? 'text-[#F8FAFC]' : 'text-[#0B1628]/60 hover:text-[#0B1628]'
                 }`}
               >
@@ -356,7 +356,7 @@ export default function BookingCard({
               <div className="relative flex items-center gap-3 px-3.5 py-2.5 border-b border-[#0B1628]/[0.07]">
                 <span className="relative z-10 w-3 h-3 rounded-full bg-[#10B981] ring-4 ring-[#10B981]/15 shrink-0" />
                 <div className="flex-1 min-w-0">
-                  <label htmlFor={`${fieldId}-pickup`} className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
+                  <label htmlFor={`${fieldId}-pickup`} className="block text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
                     From
                   </label>
                   <input
@@ -384,7 +384,7 @@ export default function BookingCard({
                     placeholder="Pickup location"
                     autoComplete="off"
                     required
-                    className="w-full bg-transparent text-sm font-semibold text-[#0B1628] placeholder-[#0B1628]/35 focus:outline-none truncate"
+                    className="w-full bg-transparent text-sm font-bold text-[#0B1628] placeholder-[#0B1628]/35 focus:outline-none truncate"
                   />
                 </div>
                 <button
@@ -412,7 +412,7 @@ export default function BookingCard({
                       className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-2xl bg-white border border-[#0B1628]/15 shadow-[0_24px_56px_-12px_rgba(11,22,40,0.28)] max-h-[60dvh] overflow-y-auto"
                     >
                       <div className="px-3.5 py-2 border-b border-[#0B1628]/8 flex items-center justify-between gap-2 bg-[#F8FAFC]">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 flex items-center gap-1.5">
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/45 flex items-center gap-1.5">
                           {isSearching && <Loader2 className="w-3 h-3 animate-spin text-[#10B981]" />}
                           <span>{userCoords ? 'Near you · From' : 'Near Tenkasi · From'}</span>
                         </span>
@@ -423,7 +423,7 @@ export default function BookingCard({
                               handleUseMyLocation();
                             }}
                             disabled={isLocating}
-                            className="text-[11px] font-bold text-[#10B981] hover:underline inline-flex items-center gap-1 disabled:opacity-60"
+                            className="text-[11px] font-extrabold text-[#10B981] hover:underline inline-flex items-center gap-1 disabled:opacity-60"
                           >
                             {isLocating ? (
                               <Loader2 className="w-3 h-3 animate-spin" />
@@ -470,7 +470,7 @@ export default function BookingCard({
               <div className="relative flex items-center gap-3 px-3.5 py-2.5">
                 <span className="relative z-10 w-3 h-3 rounded-[3px] bg-[#0B1628] shrink-0" />
                 <div className="flex-1 min-w-0">
-                  <label htmlFor={`${fieldId}-destination`} className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
+                  <label htmlFor={`${fieldId}-destination`} className="block text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
                     To
                   </label>
                   <input
@@ -500,7 +500,7 @@ export default function BookingCard({
                     }
                     autoComplete="off"
                     required={tripType !== 'city-use'}
-                    className="w-full bg-transparent text-sm font-semibold text-[#0B1628] placeholder-[#0B1628]/35 focus:outline-none truncate"
+                    className="w-full bg-transparent text-sm font-bold text-[#0B1628] placeholder-[#0B1628]/35 focus:outline-none truncate"
                   />
                 </div>
                 <button
@@ -528,7 +528,7 @@ export default function BookingCard({
                       className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-2xl bg-white border border-[#0B1628]/15 shadow-[0_24px_56px_-12px_rgba(11,22,40,0.28)] max-h-[60dvh] overflow-y-auto"
                     >
                       <div className="px-3.5 py-2 border-b border-[#0B1628]/8 flex items-center justify-between gap-2 bg-[#F8FAFC]">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 flex items-center gap-1.5">
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/45 flex items-center gap-1.5">
                           {isSearching && <Loader2 className="w-3 h-3 animate-spin text-[#10B981]" />}
                           <span>{userCoords ? 'Near you · To' : 'Near Tenkasi · To'}</span>
                         </span>
@@ -539,7 +539,7 @@ export default function BookingCard({
                               handleUseMyLocation();
                             }}
                             disabled={isLocating}
-                            className="text-[11px] font-bold text-[#10B981] hover:underline inline-flex items-center gap-1 disabled:opacity-60"
+                            className="text-[11px] font-extrabold text-[#10B981] hover:underline inline-flex items-center gap-1 disabled:opacity-60"
                           >
                             {isLocating ? (
                               <Loader2 className="w-3 h-3 animate-spin" />
@@ -581,7 +581,7 @@ export default function BookingCard({
                   href={pickupMeta.googleMapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#10B981]/10 border border-[#10B981]/25 text-[11px] font-semibold text-[#0B1628] hover:bg-[#10B981]/20"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#10B981]/10 border border-[#10B981]/25 text-[11px] font-bold text-[#0B1628] hover:bg-[#10B981]/20"
                 >
                   <MapPin className="w-3 h-3 text-[#10B981]" />
                   <span>From pinned</span>
@@ -593,7 +593,7 @@ export default function BookingCard({
                   href={destinationMeta.googleMapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0B1628]/[0.06] border border-[#0B1628]/12 text-[11px] font-semibold text-[#0B1628] hover:bg-[#0B1628]/10"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0B1628]/[0.06] border border-[#0B1628]/12 text-[11px] font-bold text-[#0B1628] hover:bg-[#0B1628]/10"
                 >
                   <MapPin className="w-3 h-3 text-[#0B1628]" />
                   <span>To pinned</span>
@@ -611,7 +611,7 @@ export default function BookingCard({
                   {stops.map((stop, sIdx) => (
                     <span
                       key={sIdx}
-                      className="inline-flex items-center gap-1.5 bg-[#0B1628]/[0.06] border border-[#0B1628]/10 text-xs font-medium px-2.5 py-1 rounded-full text-[#0B1628]"
+                      className="inline-flex items-center gap-1.5 bg-[#0B1628]/[0.06] border border-[#0B1628]/10 text-xs font-semibold px-2.5 py-1 rounded-full text-[#0B1628]"
                     >
                       <span>{stop}</span>
                       <button
@@ -645,7 +645,7 @@ export default function BookingCard({
                   <button
                     type="button"
                     onClick={handleAddStop}
-                    className="btn-press px-3 py-1.5 rounded-xl bg-[#0B1628] text-[#F8FAFC] text-xs font-bold"
+                    className="btn-press px-3 py-1.5 rounded-xl bg-[#0B1628] text-[#F8FAFC] text-xs font-extrabold"
                   >
                     Add
                   </button>
@@ -666,7 +666,7 @@ export default function BookingCard({
             <label className="relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/90 border border-[#0B1628]/10 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.06)] cursor-pointer focus-within:border-[#10B981] transition-colors overflow-hidden">
               <Calendar className="w-4 h-4 text-[#0B1628]/55 shrink-0" />
               <div className="min-w-0 flex-1">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
+                <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
                   Date
                 </span>
                 <input
@@ -684,7 +684,7 @@ export default function BookingCard({
                     }
                   }}
                   style={{ colorScheme: 'light' }}
-                  className="clean-picker w-full bg-transparent text-xs sm:text-sm font-bold text-[#0B1628] focus:outline-none cursor-pointer"
+                  className="clean-picker w-full bg-transparent text-xs sm:text-sm font-extrabold text-[#0B1628] focus:outline-none cursor-pointer"
                 />
               </div>
             </label>
@@ -692,7 +692,7 @@ export default function BookingCard({
             <label className="relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/90 border border-[#0B1628]/10 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.06)] cursor-pointer focus-within:border-[#10B981] transition-colors overflow-hidden">
               <Clock className="w-4 h-4 text-[#0B1628]/55 shrink-0" />
               <div className="min-w-0 flex-1">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
+                <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/45 leading-none mb-1">
                   Time
                 </span>
                 <input
@@ -709,7 +709,7 @@ export default function BookingCard({
                     }
                   }}
                   style={{ colorScheme: 'light' }}
-                  className="clean-picker w-full bg-transparent text-xs sm:text-sm font-bold text-[#0B1628] focus:outline-none cursor-pointer"
+                  className="clean-picker w-full bg-transparent text-xs sm:text-sm font-extrabold text-[#0B1628] focus:outline-none cursor-pointer"
                 />
               </div>
             </label>
@@ -721,7 +721,7 @@ export default function BookingCard({
               <button
                 type="button"
                 onClick={() => setShowAddStop(true)}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B1628]/55 hover:text-[#0B1628] transition-colors"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0B1628]/55 hover:text-[#0B1628] transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add a stop</span>

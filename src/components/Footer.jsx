@@ -38,7 +38,7 @@ export default function Footer({ onOpenBooking }) {
 
           {/* Links */}
           <div className="lg:col-span-3">
-            <h4 className="text-[11px] font-bold uppercase tracking-widest text-[#F8FAFC]/50 mb-4">
+            <h4 className="text-[11px] font-extrabold uppercase tracking-widest text-[#F8FAFC]/50 mb-4">
               Navigation
             </h4>
             <ul className="space-y-2.5 text-sm">
@@ -57,7 +57,7 @@ export default function Footer({ onOpenBooking }) {
 
           {/* Contact */}
           <div className="lg:col-span-4">
-            <h4 className="text-[11px] font-bold uppercase tracking-widest text-[#F8FAFC]/50 mb-4">
+            <h4 className="text-[11px] font-extrabold uppercase tracking-widest text-[#F8FAFC]/50 mb-4">
               Contact Dispatch
             </h4>
 
@@ -67,7 +67,7 @@ export default function Footer({ onOpenBooking }) {
                 <div>
                   <a
                     href={`tel:${COMPANY_INFO.phone}`}
-                    className="font-bold text-[#10B981] hover:underline"
+                    className="font-extrabold text-[#10B981] hover:underline"
                   >
                     {COMPANY_INFO.phoneFormatted}
                   </a>
@@ -80,7 +80,7 @@ export default function Footer({ onOpenBooking }) {
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#F8FAFC]/55 shrink-0 mt-1" />
                 <div>
-                  <span className="text-[#F8FAFC]/80 font-medium">
+                  <span className="text-[#F8FAFC]/80 font-semibold">
                     {COMPANY_INFO.address}
                   </span>
                   <span className="block text-xs text-[#F8FAFC]/50">
@@ -101,7 +101,7 @@ export default function Footer({ onOpenBooking }) {
               <button
                 type="button"
                 onClick={() => openWhatsApp(WHATSAPP_TEMPLATES.GENERAL_INQUIRY())}
-                className="btn-press h-11 px-4 rounded-xl border border-[#10B981]/40 bg-[#10B981]/15 hover:bg-[#10B981]/25 text-[#F8FAFC] text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                className="btn-press h-11 px-4 rounded-xl border border-[#10B981]/40 bg-[#10B981]/15 hover:bg-[#10B981]/25 text-[#F8FAFC] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 text-[#10B981]" />
                 <span>WhatsApp</span>
@@ -121,7 +121,7 @@ export default function Footer({ onOpenBooking }) {
               href="https://team-codix.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-[#10B981] hover:underline"
+              className="font-extrabold text-[#10B981] hover:underline"
             >
               Team Codix
             </a>

@@ -59,7 +59,7 @@ export default function Tariff({ onOpenBooking }) {
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1628] tracking-display">
             Tariff Guide
           </h2>
-          <p className="text-xs sm:text-sm font-medium text-[#0B1628]/55 mt-1.5">
+          <p className="text-xs sm:text-sm font-semibold text-[#0B1628]/55 mt-1.5">
             Select any service to view its official rates, extra charges, and conditions.
           </p>
         </div>
@@ -82,7 +82,7 @@ export default function Tariff({ onOpenBooking }) {
                 <div className="w-10 h-10 rounded-2xl bg-[#0B1628] text-[#F8FAFC] flex items-center justify-center shrink-0">
                   {renderIcon(service.id)}
                 </div>
-                <span className="text-[11px] font-mono font-bold text-[#0B1628]/35">
+                <span className="text-[11px] font-mono font-extrabold text-[#0B1628]/35">
                   {service.serialNo}
                 </span>
               </div>
@@ -96,13 +96,13 @@ export default function Tariff({ onOpenBooking }) {
                     {service.subtitle}
                   </p>
                 )}
-                <p className="text-[11px] font-semibold text-[#0B1628]/45 font-tamil mt-1">
+                <p className="text-[11px] font-bold text-[#0B1628]/45 font-tamil mt-1">
                   {service.tamilTitle}
                 </p>
               </div>
 
               <div className="pt-3 border-t border-[#0B1628]/8 flex items-center justify-between w-full text-xs">
-                <span className="tariff-shine inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#10B981]/10 border border-[#10B981]/30 font-bold text-[#10B981]">
+                <span className="tariff-shine inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#10B981]/10 border border-[#10B981]/30 font-extrabold text-[#10B981]">
                   <span>View Tariff</span>
                 </span>
                 <ArrowUpRight className="w-4 h-4 text-[#0B1628]/35 group-hover:text-[#10B981] transition-colors" />
@@ -118,7 +118,7 @@ export default function Tariff({ onOpenBooking }) {
             className="btn-press group h-full text-left rounded-[24px] p-5 bg-[#0B1628] text-[#F8FAFC] hover:bg-[#0B1628]/95 transition-all flex flex-col justify-between gap-4 shadow-glass"
           >
             <div className="flex items-start justify-between gap-3 w-full">
-              <span className="px-2.5 py-1 rounded-full bg-[#F8FAFC]/10 text-[10px] font-bold uppercase tracking-wider text-[#F8FAFC]/80">
+              <span className="px-2.5 py-1 rounded-full bg-[#F8FAFC]/10 text-[10px] font-extrabold uppercase tracking-wider text-[#F8FAFC]/80">
                 Custom Trip
               </span>
               <ArrowUpRight className="w-4 h-4 text-[#10B981]" />
@@ -134,7 +134,7 @@ export default function Tariff({ onOpenBooking }) {
             </div>
 
             <div className="pt-3 border-t border-[#F8FAFC]/10 flex items-center justify-between w-full text-xs">
-              <span className="font-bold text-[#10B981] group-hover:underline">
+              <span className="font-extrabold text-[#10B981] group-hover:underline">
                 Ask on WhatsApp
               </span>
               <ArrowUpRight className="w-4 h-4 text-[#F8FAFC]/50 group-hover:text-[#10B981] transition-colors" />
@@ -144,7 +144,7 @@ export default function Tariff({ onOpenBooking }) {
 
         {/* Minimal Terms & Conditions Strip (Cancellation, Night Charges & General Notes) */}
         <div className="mt-6 rounded-[24px] liquid-glass p-5 sm:p-6">
-          <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0B1628]/55 mb-3.5">
+          <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0B1628]/55 mb-3.5">
             <Info className="w-3.5 h-3.5" />
             <span>Terms &amp; Conditions</span>
           </div>

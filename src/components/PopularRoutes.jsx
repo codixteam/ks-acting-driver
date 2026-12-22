@@ -49,7 +49,7 @@ export default function PopularRoutes({ onOpenBooking }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass text-[11px] font-bold uppercase tracking-wider text-[#0B1628]/75 mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass text-[11px] font-extrabold uppercase tracking-wider text-[#0B1628]/75 mb-3">
             <Navigation className="w-3.5 h-3.5" />
             <span>Popular Corridors</span>
           </div>
@@ -58,12 +58,12 @@ export default function PopularRoutes({ onOpenBooking }) {
             Frequent Travel Routes
           </h2>
 
-          <p className="text-sm font-semibold text-[#0B1628]/55 font-tamil mt-1.5">
+          <p className="text-sm font-bold text-[#0B1628]/55 font-tamil mt-1.5">
             பிரபலமான பயண வழித்தடங்கள்
           </p>
 
           <p className="text-xs sm:text-sm text-[#0B1628]/65 mt-2.5 leading-relaxed">
-            Direct corridors from Tenkasi for railway stations, airports, hospitals, and scenic tours. Tap <span className="font-bold text-[#0B1628]">View Tariff</span> to reveal official fare details.
+            Direct corridors from Tenkasi for railway stations, airports, hospitals, and scenic tours. Tap <span className="font-extrabold text-[#0B1628]">View Tariff</span> to reveal official fare details.
           </p>
         </div>
 
@@ -87,7 +87,7 @@ export default function PopularRoutes({ onOpenBooking }) {
 
           <div className="md:col-span-8 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#10B981] mb-1">
+              <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#10B981] mb-1">
                 <Compass className="w-3.5 h-3.5" />
                 <span>Driver-Guided Tour</span>
               </div>
@@ -104,7 +104,7 @@ export default function PopularRoutes({ onOpenBooking }) {
                 {['Main Falls', 'Five Falls', 'Old Courtallam', '+4 more'].map((spot) => (
                   <span
                     key={spot}
-                    className="px-2.5 py-0.5 rounded-full bg-[#0B1628]/[0.06] border border-[#0B1628]/10 text-[10px] font-semibold text-[#0B1628]/75"
+                    className="px-2.5 py-0.5 rounded-full bg-[#0B1628]/[0.06] border border-[#0B1628]/10 text-[10px] font-bold text-[#0B1628]/75"
                   >
                     {spot}
                   </span>
@@ -125,7 +125,7 @@ export default function PopularRoutes({ onOpenBooking }) {
               <button
                 type="button"
                 onClick={() => setCourtallamOpen(true)}
-                className="btn-press tariff-shine flex-1 sm:flex-none h-10 px-4 rounded-xl bg-[#10B981]/10 hover:bg-[#10B981]/20 border border-[#10B981]/35 text-[#10B981] text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                className="btn-press tariff-shine flex-1 sm:flex-none h-10 px-4 rounded-xl bg-[#10B981]/10 hover:bg-[#10B981]/20 border border-[#10B981]/35 text-[#10B981] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"
               >
                 <span>View Details</span>
               </button>
@@ -161,7 +161,7 @@ export default function PopularRoutes({ onOpenBooking }) {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0B1628]/90 via-[#0B1628]/30 to-transparent" />
 
                     <div className="absolute top-3 right-3">
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider liquid-glass-dark text-[#F8FAFC]">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider liquid-glass-dark text-[#F8FAFC]">
                         {route.badge}
                       </span>
                     </div>
@@ -181,11 +181,11 @@ export default function PopularRoutes({ onOpenBooking }) {
                   {/* Body */}
                   <div className="p-4 sm:p-5">
                     <div className="flex items-center justify-between text-xs text-[#0B1628]/65 mb-3 pb-3 border-b border-[#0B1628]/8">
-                      <span className="inline-flex items-center gap-1 font-bold text-[#0B1628]">
+                      <span className="inline-flex items-center gap-1 font-extrabold text-[#0B1628]">
                         <MapPin className="w-3.5 h-3.5" />
                         {route.distance}
                       </span>
-                      <span className="inline-flex items-center gap-1 font-semibold">
+                      <span className="inline-flex items-center gap-1 font-bold">
                         <Clock className="w-3.5 h-3.5" />
                         {route.approxDuration}
                       </span>
@@ -199,7 +199,7 @@ export default function PopularRoutes({ onOpenBooking }) {
                       {route.highlights.map((h) => (
                         <li
                           key={h}
-                          className="flex items-start gap-2 text-[11px] text-[#0B1628]/75 font-medium"
+                          className="flex items-start gap-2 text-[11px] text-[#0B1628]/75 font-semibold"
                         >
                           <span className="w-1 h-1 rounded-full bg-[#0B1628]/50 shrink-0 mt-1.5" />
                           <span>{h}</span>
@@ -242,7 +242,7 @@ export default function PopularRoutes({ onOpenBooking }) {
                       onClick={() =>
                         openWhatsApp(WHATSAPP_TEMPLATES.ROUTE_BOOKING(route.from, route.to))
                       }
-                      className="btn-press h-10 px-2 rounded-xl border border-[#10B981]/30 text-[#0B1628] text-xs font-bold flex items-center justify-center gap-1 hover:bg-[#10B981]/10"
+                      className="btn-press h-10 px-2 rounded-xl border border-[#10B981]/30 text-[#0B1628] text-xs font-extrabold flex items-center justify-center gap-1 hover:bg-[#10B981]/10"
                     >
                       <WhatsAppIcon className="w-3.5 h-3.5 text-[#10B981]" />
                       <span>Chat</span>
@@ -252,7 +252,7 @@ export default function PopularRoutes({ onOpenBooking }) {
                   <button
                     type="button"
                     onClick={() => handleViewRouteTariff(route)}
-                    className="btn-press tariff-shine w-full h-9 px-3 rounded-xl bg-[#10B981]/10 hover:bg-[#10B981]/20 border border-[#10B981]/35 text-xs font-bold text-[#10B981] flex items-center justify-center gap-1.5 transition-colors"
+                    className="btn-press tariff-shine w-full h-9 px-3 rounded-xl bg-[#10B981]/10 hover:bg-[#10B981]/20 border border-[#10B981]/35 text-xs font-extrabold text-[#10B981] flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <ReceiptText className="w-3.5 h-3.5" />
                     <span>{isSelected ? 'Hide Tariff' : 'View Tariff'}</span>

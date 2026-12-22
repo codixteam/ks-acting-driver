@@ -19,10 +19,10 @@ export function TariffDetailContent({ tariff, onClose, onBookService }) {
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2 mb-1.5">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0B1628] text-[#F8FAFC] text-[10px] font-bold tracking-widest uppercase">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0B1628] text-[#F8FAFC] text-[10px] font-extrabold tracking-widest uppercase">
               Service {tariff.serialNo}
             </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#0B1628]/8 text-[#0B1628] text-[10px] font-bold uppercase tracking-wider border border-[#0B1628]/12">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#0B1628]/8 text-[#0B1628] text-[10px] font-extrabold uppercase tracking-wider border border-[#0B1628]/12">
               <Info className="w-3 h-3 text-[#0B1628]/70" />
               {TARIFF_META.label}
             </span>
@@ -30,7 +30,7 @@ export function TariffDetailContent({ tariff, onClose, onBookService }) {
           <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B1628] tracking-display">
             {tariff.title}
           </h3>
-          <p className="text-xs sm:text-sm font-semibold text-[#0B1628]/60 font-tamil mt-0.5">
+          <p className="text-xs sm:text-sm font-bold text-[#0B1628]/60 font-tamil mt-0.5">
             {tariff.tamilTitle}
           </p>
         </div>
@@ -56,7 +56,7 @@ export function TariffDetailContent({ tariff, onClose, onBookService }) {
 
       {/* Serial-Order Pricing Breakdown Table */}
       <div className="rounded-2xl border border-[#0B1628]/10 overflow-hidden bg-[#F8FAFC]/80">
-        <div className="px-4 py-2.5 bg-[#0B1628] text-[#F8FAFC] flex items-center justify-between text-[11px] font-bold uppercase tracking-wider">
+        <div className="px-4 py-2.5 bg-[#0B1628] text-[#F8FAFC] flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider">
           <div className="flex items-center gap-3">
             <span className="w-8">Sl.</span>
             <span>Tariff Breakdown</span>
@@ -71,11 +71,11 @@ export function TariffDetailContent({ tariff, onClose, onBookService }) {
               className="px-4 py-3 flex items-center justify-between gap-3"
             >
               <div className="flex items-start gap-3 min-w-0">
-                <span className="w-8 text-xs font-mono font-bold text-[#0B1628]/45 shrink-0 pt-0.5">
+                <span className="w-8 text-xs font-mono font-extrabold text-[#0B1628]/45 shrink-0 pt-0.5">
                   0{row.slNo}
                 </span>
                 <div className="min-w-0">
-                  <div className="text-sm font-bold text-[#0B1628] leading-snug">
+                  <div className="text-sm font-extrabold text-[#0B1628] leading-snug">
                     {row.item}
                   </div>
                   {row.note && (
@@ -106,7 +106,7 @@ export function TariffDetailContent({ tariff, onClose, onBookService }) {
                 className="flex items-start justify-between gap-2 text-xs leading-snug"
               >
                 <span className="text-[#0B1628]/75">{chg.label}</span>
-                <span className="font-bold text-[#0B1628] text-right shrink-0">
+                <span className="font-extrabold text-[#0B1628] text-right shrink-0">
                   {chg.value}
                 </span>
               </li>
@@ -146,7 +146,7 @@ export function TariffDetailContent({ tariff, onClose, onBookService }) {
         <button
           type="button"
           onClick={() => openWhatsApp(getTemplateForCategory(tariff.id))}
-          className="btn-press h-12 px-5 rounded-2xl border border-[#10B981]/40 bg-[#10B981]/10 hover:bg-[#10B981]/20 text-[#0B1628] text-sm font-bold flex items-center justify-center gap-2"
+          className="btn-press h-12 px-5 rounded-2xl border border-[#10B981]/40 bg-[#10B981]/10 hover:bg-[#10B981]/20 text-[#0B1628] text-sm font-extrabold flex items-center justify-center gap-2"
         >
           <WhatsAppIcon className="w-4 h-4 text-[#10B981]" />
           <span>Confirm on WhatsApp</span>
