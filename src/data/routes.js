@@ -87,6 +87,64 @@ export const POPULAR_ROUTES = [
   },
 ];
 
+export const COURTALLAM_PACKAGE = {
+  id: "courtallam-package",
+  title: "Courtallam Falls Package",
+  tamilTitle: "குற்றாலம் அருவி சுற்றுலா",
+  badge: "Featured Guided Package",
+  from: "Tenkasi",
+  to: "Courtallam Waterfalls",
+  distance: "~10–35 km loop",
+  approxDuration: "Half / Full Day",
+  image: "/images/tirunelveli.jpg",
+  coords: { lat: 8.9327, lng: 77.2699 },
+  guideNote:
+    "Our experienced local KAYESH drivers will personally guide you across every scenic waterfall, parking area, and temple stop — waiting comfortably while you and your family enjoy the falls.",
+  places: [
+    {
+      name: "Main Falls (Peraruvi)",
+      tamil: "மெயின் அருவி",
+      note: "Courtallam's iconic signature waterfall near the temple town.",
+    },
+    {
+      name: "Five Falls (Aintharuvi)",
+      tamil: "ஐந்தருவி",
+      note: "Famous five-stream cascading waterfall ideal for families.",
+    },
+    {
+      name: "Old Courtallam Falls",
+      tamil: "பழைய குற்றாலம்",
+      note: "Calm, scenic waterfall loved for relaxed bathing and photos.",
+    },
+    {
+      name: "Tiger Falls (Puli Aruvi)",
+      tamil: "புலி அருவி",
+      note: "Peaceful foothill waterfall surrounded by lush greenery.",
+    },
+    {
+      name: "Small Falls (Chitraruvi)",
+      tamil: "சிற்றருவி",
+      note: "Quieter forest waterfall spot away from peak crowds.",
+    },
+    {
+      name: "Shenbaga Devi Falls",
+      tamil: "செண்பகாதேவி அருவி",
+      note: "Scenic hill trail & seasonal waterfall stop above Main Falls.",
+    },
+    {
+      name: "Sri Kutralanathar Temple",
+      tamil: "குற்றாலநாதர் கோவில்",
+      note: "Historic Chola-era Shiva temple right beside Main Falls.",
+    },
+  ],
+  driverHighlights: [
+    "Local driver guides you to the best falls & less-crowded timings",
+    "Dedicated driver waits safely near parking while you enjoy",
+    "Flexible stops for food, tea, changing rooms & local shopping",
+    "Custom trip duration — half day, full day, or family group tour",
+  ],
+};
+
 export const QUICK_LOCATIONS = [
   {
     name: "Omni Bus Stand, Tenkasi",

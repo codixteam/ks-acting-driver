@@ -1,17 +1,35 @@
 import React, { useState } from 'react';
-import { MapPin, ArrowRight, Clock, Navigation, ReceiptText } from 'lucide-react';
+import { MapPin, ArrowRight, Clock, Navigation, ReceiptText, Droplets, Compass } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
-import { POPULAR_ROUTES } from '../data/routes';
+import { POPULAR_ROUTES, COURTALLAM_PACKAGE } from '../data/routes';
 import { getTariffById } from '../data/tariffConfig';
 import { TariffBottomSheet } from './TariffSheet';
+import CourtallamModal from './CourtallamModal';
 import { openWhatsApp, WHATSAPP_TEMPLATES } from '../utils/whatsapp';
 import MobileAutoCarousel from './MobileAutoCarousel';
 
 export default function PopularRoutes({ onOpenBooking }) {
   const [selectedTariffId, setSelectedTariffId] = useState(null);
   const [selectedRouteLabel, setSelectedRouteLabel] = useState('');
+  const [courtallamOpen, setCourtallamOpen] = useState(false);
 
   const selectedTariff = selectedTariffId ? getTariffById(selectedTariffId) : null;
+
+  const handleBookCourtallam = () => {
+    onOpenBooking({
+      serviceId: 'local-trip',
+      tripType: 'round-trip',
+      pickup: 'Tenkasi',
+      destination: 'Courtallam Waterfalls (Main Falls, Five Falls, Old Courtallam)',
+      destinationMeta: {
+        address: 'Courtallam Main Falls, Tenkasi, Tamil Nadu 627802',
+        lat: COURTALLAM_PACKAGE.coords.lat,
+        lng: COURTALLAM_PACKAGE.coords.lng,
+        googleMapsLink: `https://www.google.com/maps?q=${COURTALLAM_PACKAGE.coords.lat.toFixed(6)},${COURTALLAM_PACKAGE.coords.lng.toFixed(6)}`,
+      },
+      title: 'Courtallam Falls Package',
+    });
+  };
 
   const handleViewRouteTariff = (route) => {
     setSelectedTariffId(route.tariffId);
@@ -47,6 +65,80 @@ export default function PopularRoutes({ onOpenBooking }) {
           <p className="text-xs sm:text-sm text-[#0B1628]/65 mt-2.5 leading-relaxed">
             Direct corridors from Tenkasi for railway stations, airports, hospitals, and scenic tours. Tap <span className="font-bold text-[#0B1628]">View Tariff</span> to reveal official fare details.
           </p>
+        </div>
+
+        {/* Highlighted Featured Card: Courtallam Falls Guided Package */}
+        <div className="mb-7 sm:mb-9 rounded-[28px] overflow-hidden bg-[#0B1628] text-[#F8FAFC] shadow-[0_24px_60px_-18px_rgba(11,22,40,0.4)] ring-1 ring-[#10B981]/35 grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-5 relative min-h-[190px] sm:min-h-[220px] overflow-hidden bg-[#0B1628]">
+            <img
+              src={COURTALLAM_PACKAGE.image}
+              alt="Courtallam Waterfalls Package"
+              className="w-full h-full object-cover object-center opacity-85"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#0B1628]/85 via-[#0B1628]/25 to-transparent" />
+            <div className="absolute top-3.5 left-3.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#10B981] text-[#0B1628] text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
+                <Droplets className="w-3 h-3" />
+                <span>{COURTALLAM_PACKAGE.badge}</span>
+              </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-4">
+            <div>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-[#10B981] mb-1.5">
+                <span className="inline-flex items-center gap-1">
+                  <Compass className="w-3.5 h-3.5" />
+                  Driver-Guided Tour
+                </span>
+                <span className="text-[#F8FAFC]/30">•</span>
+                <span className="text-[#F8FAFC]/65">{COURTALLAM_PACKAGE.approxDuration}</span>
+              </div>
+
+              <h3 className="text-xl sm:text-2xl font-extrabold tracking-display">
+                {COURTALLAM_PACKAGE.title}
+              </h3>
+              <p className="text-xs font-semibold text-[#F8FAFC]/60 font-tamil mt-0.5">
+                {COURTALLAM_PACKAGE.tamilTitle}
+              </p>
+
+              <p className="text-xs sm:text-sm text-[#F8FAFC]/75 leading-relaxed mt-2.5">
+                Local KAYESH drivers guide you smoothly to <strong className="text-[#F8FAFC]">Main Falls</strong>, <strong className="text-[#F8FAFC]">Five Falls</strong>, <strong className="text-[#F8FAFC]">Old Courtallam</strong>, Tiger Falls, Small Falls &amp; nearby temples — waiting while you enjoy.
+              </p>
+
+              <div className="flex flex-wrap gap-1.5 mt-3.5">
+                {['Main Falls', 'Five Falls', 'Old Courtallam', 'Tiger Falls', 'Small Falls'].map((spot) => (
+                  <span
+                    key={spot}
+                    className="px-2.5 py-1 rounded-full bg-[#F8FAFC]/10 border border-[#F8FAFC]/15 text-[11px] font-medium text-[#F8FAFC]/90"
+                  >
+                    {spot}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => setCourtallamOpen(true)}
+                className="btn-press tariff-shine h-11 px-5 rounded-full bg-[#F8FAFC] hover:bg-white text-[#0B1628] text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5"
+              >
+                <Compass className="w-4 h-4 text-[#10B981]" />
+                <span>View Details</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleBookCourtallam}
+                className="btn-press btn-emerald h-11 px-5 rounded-full text-xs sm:text-sm inline-flex items-center gap-1.5"
+              >
+                <span>Book Package</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Routes: Horizontal Auto-Scroll on Mobile, Grid on Desktop */}
@@ -186,6 +278,14 @@ export default function PopularRoutes({ onOpenBooking }) {
         isOpen={Boolean(selectedTariff)}
         onClose={handleCloseTariff}
         onBookService={onOpenBooking}
+      />
+
+      {/* Courtallam Falls Guided Package Details Popup */}
+      <CourtallamModal
+        pkg={COURTALLAM_PACKAGE}
+        isOpen={courtallamOpen}
+        onClose={() => setCourtallamOpen(false)}
+        onBookPackage={handleBookCourtallam}
       />
     </section>
   );
