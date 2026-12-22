@@ -142,13 +142,32 @@ export default function Tariff({ onOpenBooking }) {
           </button>
         </MobileAutoCarousel>
 
-        {/* Minimal Official Tariff Footnote */}
-        <p className="mt-6 text-center text-[11px] text-[#0B1628]/45 flex items-center justify-center gap-1.5">
-          <Info className="w-3.5 h-3.5 shrink-0" />
-          <span>
-            {TARIFF_META.label} · Driver charges only. Final fare confirmed on WhatsApp.
-          </span>
-        </p>
+        {/* Minimal Terms & Conditions Strip (Cancellation, Night Charges & General Notes) */}
+        <div className="mt-6 rounded-[24px] liquid-glass p-5 sm:p-6">
+          <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0B1628]/55 mb-3.5">
+            <Info className="w-3.5 h-3.5" />
+            <span>Terms &amp; Conditions</span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-xs text-[#0B1628]/70 leading-relaxed">
+            <p>
+              <strong className="text-[#0B1628]">Cancellation Charge:</strong>{' '}
+              ₹100 applicable if cancelled after booking confirmation once the driver is en route or has arrived nearby.
+            </p>
+            <p>
+              <strong className="text-[#0B1628]">Night Charges:</strong>{' '}
+              ₹50 (10 PM – 11 PM), ₹100 (11 PM – 5 AM), and ₹50 (5 AM – 6 AM) in addition to trip fare.
+            </p>
+            <p>
+              <strong className="text-[#0B1628]">Driver Allowances:</strong>{' '}
+              Driver food &amp; accommodation extra for outstation stay trips. Return bus/train fare extra for one-way drops.
+            </p>
+            <p>
+              <strong className="text-[#0B1628]">Vehicle Expenses:</strong>{' '}
+              Fuel, road tolls, interstate permits, and parking fees are borne by the customer.
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Liquid Glass Popup Container */}
