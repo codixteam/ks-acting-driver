@@ -121,6 +121,67 @@ input, select, textarea {
   color: #0b9668;
 }
 
+/* Subtle shining sweep + soft blink indicator for View Tariff triggers */
+@keyframes tariffShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  55%, 100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes tariffPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.18);
+    box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+  }
+}
+
+.tariff-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.tariff-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  animation: tariffShimmer 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.tariff-pulse-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: #10B981;
+  animation: tariffPulse 1.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tariff-shine::after,
+  .tariff-pulse-dot {
+    animation: none;
+  }
+}
+
 /* Hide duplicate native date/time picker icons (custom Lucide icons used) */
 input[type="date"].clean-picker::-webkit-calendar-picker-indicator,
 input[type="time"].clean-picker::-webkit-calendar-picker-indicator {
