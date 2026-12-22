@@ -93,7 +93,8 @@ export async function searchMorePlaces(query, bias, signal, fetcher = fetch) {
   if (saved && Date.now() - saved.time < CACHE_TTL) return saved.places;
   // Keep public Photon usage light with debouncing and cached responses.
   // Configure a hosted instance for higher traffic.
-  const endpoint = import.meta.env?.VITE_PLACE_SEARCH_URL || 'https://photon.komoot.io/api/';
+  const endpoint = import.meta.env?.VITE_PLACE_SEARCH_URL
+    || (import.meta.env?.PROD ? '/api/places' : 'https://photon.komoot.io/api/');
   const url = new URL(endpoint, globalThis.location?.origin || 'http://localhost');
   url.search = new URLSearchParams({ q: query.trim(), lat: bias.lat, lon: bias.lng,
     limit: '12', lang: 'en', countrycode: 'IN' }).toString();
