@@ -309,7 +309,7 @@ export default function LocationPickerModal({
                   <h3 className="text-sm sm:text-base font-extrabold text-[#0B1628] leading-tight truncate">
                     Select {fieldLabel}
                   </h3>
-                  <p className="text-[11px] text-[#0B1628]/60 truncate">
+                  <p className="text-[11px] text-[#0B1628]/80 truncate">
                     Search, tap the map, or drag the marker to refine
                   </p>
                 </div>
@@ -329,7 +329,7 @@ export default function LocationPickerModal({
             <div className="px-4 sm:px-6 py-3 border-b border-[#0B1628]/10 bg-[#F8FAFC]/95 relative z-30 shrink-0">
               <div className="flex flex-col sm:flex-row gap-2">
                 <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-[#0B1628]/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-4 h-4 text-[#0B1628]/80 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
@@ -347,7 +347,7 @@ export default function LocationPickerModal({
                         onClick={() => {
                           setSearchQuery('');
                         }}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#0B1628]/45 hover:text-[#0B1628]"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#0B1628]/80 hover:text-[#0B1628]"
                         aria-label="Clear search"
                       >
                         <X className="w-3.5 h-3.5" />
@@ -404,7 +404,7 @@ export default function LocationPickerModal({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/55">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#0B1628]/80">
                       <MapPin className="w-3 h-3 text-[#10B981]" />
                       Selected Address
                     </span>
@@ -418,7 +418,7 @@ export default function LocationPickerModal({
                   <p className="text-xs sm:text-sm font-bold text-[#0B1628] line-clamp-2 leading-snug">
                     {address}
                   </p>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[11px] text-[#0B1628]/55 font-mono">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[11px] text-[#0B1628]/80 font-mono">
                     <span>
                       Lat: {selectedCoords.lat.toFixed(6)}, Lng: {selectedCoords.lng.toFixed(6)}
                     </span>

@@ -22,9 +22,9 @@ export default function LocationSuggestions({ suggestions, query, isSearching, e
                 <MapPin className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs sm:text-sm font-bold text-[#0B1628]">{item.label}</span>
-                  <span className="block text-[11px] text-[#0B1628]/55 line-clamp-2">{item.address}</span>
+                  <span className="block text-[11px] text-[#0B1628]/80 line-clamp-2">{item.address}</span>
                 </span>
-                <span className="text-[10px] text-[#0B1628]/45 shrink-0 pt-0.5" title="Straight-line distance from the search origin, not driving distance">
+                <span className="text-[10px] text-[#0B1628]/80 shrink-0 pt-0.5" title="Straight-line distance from the search origin, not driving distance">
                   ~{item.dist < 1 ? '<1' : Math.round(item.dist)} km
                 </span>
               </button>
@@ -32,7 +32,7 @@ export default function LocationSuggestions({ suggestions, query, isSearching, e
           ))}
         </ul>
       ) : (
-        <p className="px-4 py-3 text-xs text-[#0B1628]/55">
+        <p className="px-4 py-3 text-xs text-[#0B1628]/80">
           {isSearching ? 'Finding matching cities, addresses and landmarks…'
             : query.trim().length < 3 ? 'Type at least 3 characters to search cities, addresses and landmarks.'
               : 'No matching places yet. Try adding the city name or pick on the map.'}
@@ -51,11 +51,11 @@ export default function LocationSuggestions({ suggestions, query, isSearching, e
           Retry online search
         </button>
       )}
-      <p role="status" className="px-4 py-2 text-[10px] text-[#0B1628]/55">
+      <p role="status" className="px-4 py-2 text-[10px] text-[#0B1628]/80">
         {error || 'City suggestions mark the city centre. Use the map for an exact address.'}
       </p>
       {suggestions.some((item) => !item.isLocal) && (
-        <p className="px-4 pb-2 text-[10px] text-[#0B1628]/45">Search by Photon · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline">OpenStreetMap contributors</a></p>
+        <p className="px-4 pb-2 text-[10px] text-[#0B1628]/80">Search by Photon · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline">OpenStreetMap contributors</a></p>
       )}
     </div>
   );

@@ -53,7 +53,7 @@ export default function WhyChooseUs() {
     <section className="py-12 sm:py-16 lg:py-20 bg-[#F8FAFC] relative overflow-hidden border-b border-[#0B1628]/[0.06]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass text-[11px] font-bold uppercase tracking-wider text-[#0B1628]/75 mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass text-[11px] font-bold uppercase tracking-wider text-[#0B1628]/90 mb-3">
             <span>Why KAYESH</span>
           </div>
 
@@ -61,7 +61,7 @@ export default function WhyChooseUs() {
             Built for Peace of Mind
           </h2>
 
-          <p className="text-sm font-semibold text-[#0B1628]/55 font-tamil mt-1.5">
+          <p className="text-sm font-semibold text-[#0B1628]/80 font-tamil mt-1.5">
             ஏன் கயேஷ் தேர்வு செய்ய வேண்டும்?
           </p>
         </div>
@@ -85,10 +85,10 @@ export default function WhyChooseUs() {
                 <h3 className="text-base font-extrabold text-[#0B1628] tracking-display">
                   {pt.title}
                 </h3>
-                <p className="text-xs font-semibold text-[#0B1628]/55 font-tamil mt-0.5 mb-2">
+                <p className="text-xs font-semibold text-[#0B1628]/80 font-tamil mt-0.5 mb-2">
                   {pt.tamilTitle}
                 </p>
-                <p className="text-xs sm:text-sm text-[#0B1628]/65 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#0B1628]/80 leading-relaxed">
                   {pt.description}
                 </p>
               </div>

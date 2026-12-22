@@ -59,7 +59,7 @@ export default function Tariff({ onOpenBooking }) {
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1628] tracking-display">
             Tariff Guide
           </h2>
-          <p className="text-xs sm:text-sm font-medium text-[#0B1628]/55 mt-1.5">
+          <p className="text-xs sm:text-sm font-medium text-[#0B1628]/80 mt-1.5">
             Select any service to view its official rates, extra charges, and conditions.
           </p>
         </div>
@@ -82,7 +82,7 @@ export default function Tariff({ onOpenBooking }) {
                 <div className="w-10 h-10 rounded-2xl bg-[#0B1628] text-[#F8FAFC] flex items-center justify-center shrink-0">
                   {renderIcon(service.id)}
                 </div>
-                <span className="text-[11px] font-mono font-bold text-[#0B1628]/35">
+                <span className="text-[11px] font-mono font-bold text-[#0B1628]/80">
                   {service.serialNo}
                 </span>
               </div>
@@ -92,11 +92,11 @@ export default function Tariff({ onOpenBooking }) {
                   {service.title}
                 </h3>
                 {service.subtitle && (
-                  <p className="text-[11px] text-[#0B1628]/55 mt-1 leading-snug line-clamp-2">
+                  <p className="text-[11px] text-[#0B1628]/80 mt-1 leading-snug line-clamp-2">
                     {service.subtitle}
                   </p>
                 )}
-                <p className="text-[11px] font-semibold text-[#0B1628]/45 font-tamil mt-1">
+                <p className="text-[11px] font-semibold text-[#0B1628]/80 font-tamil mt-1">
                   {service.tamilTitle}
                 </p>
               </div>
@@ -105,7 +105,7 @@ export default function Tariff({ onOpenBooking }) {
                 <span className="tariff-shine inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#10B981]/10 border border-[#10B981]/30 font-bold text-[#10B981]">
                   <span>View Tariff</span>
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-[#0B1628]/35 group-hover:text-[#10B981] transition-colors" />
+                <ArrowUpRight className="w-4 h-4 text-[#0B1628]/80 group-hover:text-[#10B981] transition-colors" />
               </div>
             </button>
           ))}
@@ -144,12 +144,12 @@ export default function Tariff({ onOpenBooking }) {
 
         {/* Minimal Terms & Conditions Strip (Cancellation, Night Charges & General Notes) */}
         <div className="mt-6 rounded-[24px] liquid-glass p-5 sm:p-6">
-          <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0B1628]/55 mb-3.5">
+          <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0B1628]/80 mb-3.5">
             <Info className="w-3.5 h-3.5" />
             <span>Terms &amp; Conditions</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-xs text-[#0B1628]/70 leading-relaxed">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-xs text-[#0B1628]/90 leading-relaxed">
             <p>
               <strong className="text-[#0B1628]">Cancellation Charge:</strong>{' '}
               ₹100 applicable if cancelled after booking confirmation once the driver is en route or has arrived nearby.
