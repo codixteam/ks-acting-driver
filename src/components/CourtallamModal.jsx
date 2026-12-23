@@ -50,7 +50,7 @@ Please share driver availability and package fare details.`;
           <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B1628] tracking-display">
             {pkg.title}
           </h3>
-          <p className="text-xs sm:text-sm font-bold text-[#0B1628]/55 font-tamil mt-0.5">
+          <p className="text-xs sm:text-sm font-bold text-[#0B1628]/70 font-tamil mt-0.5">
             {pkg.tamilTitle}
           </p>
         </div>
@@ -82,7 +82,7 @@ Please share driver availability and package fare details.`;
 
       {/* Available Places & Waterfalls */}
       <div>
-        <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B1628]/55 mb-2.5">
+        <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B1628]/70 mb-2.5">
           Available Places &amp; Waterfalls
         </h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -96,10 +96,10 @@ Please share driver availability and package fare details.`;
                 <div className="text-xs sm:text-sm font-extrabold text-[#0B1628] leading-snug">
                   {place.name}
                 </div>
-                <div className="text-[10px] font-bold text-[#0B1628]/50 font-tamil">
+                <div className="text-[10px] font-bold text-[#0B1628]/70 font-tamil">
                   {place.tamil}
                 </div>
-                <p className="text-[11px] text-[#0B1628]/60 mt-0.5 leading-snug">
+                <p className="text-[11px] text-[#0B1628]/75 mt-0.5 leading-snug">
                   {place.note}
                 </p>
               </div>
@@ -110,7 +110,7 @@ Please share driver availability and package fare details.`;
 
       {/* Driver Guidance Highlights */}
       <div className="rounded-2xl bg-[#0B1628]/[0.04] border border-[#0B1628]/10 p-4">
-        <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B1628]/55 mb-2.5">
+        <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B1628]/70 mb-2.5">
           What Your KAYESH Driver Provides
         </h4>
         <ul className="space-y-1.5">

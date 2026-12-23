@@ -61,7 +61,7 @@ export default function WhyChooseUs() {
             Built for Peace of Mind
           </h2>
 
-          <p className="text-sm font-bold text-[#0B1628]/55 font-tamil mt-1.5">
+          <p className="text-sm font-bold text-[#0B1628]/70 font-tamil mt-1.5">
             ஏன் கயேஷ் தேர்வு செய்ய வேண்டும்?
           </p>
         </div>
@@ -85,10 +85,10 @@ export default function WhyChooseUs() {
                 <h3 className="text-base font-extrabold text-[#0B1628] tracking-display">
                   {pt.title}
                 </h3>
-                <p className="text-xs font-bold text-[#0B1628]/55 font-tamil mt-0.5 mb-2">
+                <p className="text-xs font-bold text-[#0B1628]/70 font-tamil mt-0.5 mb-2">
                   {pt.tamilTitle}
                 </p>
-                <p className="text-xs sm:text-sm text-[#0B1628]/65 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#0B1628]/75 leading-relaxed">
                   {pt.description}
                 </p>
               </div>

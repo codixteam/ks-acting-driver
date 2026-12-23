@@ -80,7 +80,7 @@ export default function Footer({ onOpenBooking }) {
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#F8FAFC]/55 shrink-0 mt-1" />
                 <div>
-                  <span className="text-[#F8FAFC]/80 font-semibold">
+                  <span className="text-[#F8FAFC]/80 font-bold">
                     {COMPANY_INFO.address}
                   </span>
                   <span className="block text-xs text-[#F8FAFC]/50">

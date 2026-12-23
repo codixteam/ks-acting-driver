@@ -58,7 +58,7 @@ export default function HowItWorks({ onOpenBooking }) {
             How KAYESH Works
           </h2>
 
-          <p className="text-sm font-bold text-[#0B1628]/55 font-tamil mt-1.5">
+          <p className="text-sm font-bold text-[#0B1628]/70 font-tamil mt-1.5">
             முன்பதிவு செய்வது எப்படி?
           </p>
         </div>
@@ -78,7 +78,7 @@ export default function HowItWorks({ onOpenBooking }) {
               >
                 <div>
                   <div className="flex items-center justify-between mb-4 sm:mb-5">
-                    <span className="text-2xl font-extrabold font-mono text-[#0B1628]/30">
+                    <span className="text-2xl font-extrabold font-mono text-[#0B1628]/70">
                       {step.number}
                     </span>
                     <div className="w-11 h-11 rounded-2xl bg-[#0B1628] text-[#F8FAFC] flex items-center justify-center">
@@ -88,10 +88,10 @@ export default function HowItWorks({ onOpenBooking }) {
                   <h3 className="text-base font-extrabold text-[#0B1628] tracking-display">
                     {step.title}
                   </h3>
-                  <p className="text-xs font-bold text-[#0B1628]/55 font-tamil mt-0.5 mb-2">
+                  <p className="text-xs font-bold text-[#0B1628]/70 font-tamil mt-0.5 mb-2">
                     {step.tamilTitle}
                   </p>
-                  <p className="text-xs sm:text-sm text-[#0B1628]/65 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#0B1628]/75 leading-relaxed">
                     {step.description}
                   </p>
                 </div>

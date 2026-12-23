@@ -58,11 +58,11 @@ export default function PopularRoutes({ onOpenBooking }) {
             Frequent Travel Routes
           </h2>
 
-          <p className="text-sm font-bold text-[#0B1628]/55 font-tamil mt-1.5">
+          <p className="text-sm font-bold text-[#0B1628]/70 font-tamil mt-1.5">
             பிரபலமான பயண வழித்தடங்கள்
           </p>
 
-          <p className="text-xs sm:text-sm text-[#0B1628]/65 mt-2.5 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#0B1628]/75 mt-2.5 leading-relaxed">
             Direct corridors from Tenkasi for railway stations, airports, hospitals, and scenic tours. Tap <span className="font-extrabold text-[#0B1628]">View Tariff</span> to reveal official fare details.
           </p>
         </div>
@@ -96,7 +96,7 @@ export default function PopularRoutes({ onOpenBooking }) {
                 {COURTALLAM_PACKAGE.title}
               </h3>
 
-              <p className="text-xs text-[#0B1628]/65 mt-1 leading-snug line-clamp-2">
+              <p className="text-xs text-[#0B1628]/75 mt-1 leading-snug line-clamp-2">
                 Main Falls, Five Falls, Old Courtallam &amp; nearby falls with local driver guidance.
               </p>
 
@@ -180,7 +180,7 @@ export default function PopularRoutes({ onOpenBooking }) {
 
                   {/* Body */}
                   <div className="p-4 sm:p-5">
-                    <div className="flex items-center justify-between text-xs text-[#0B1628]/65 mb-3 pb-3 border-b border-[#0B1628]/8">
+                    <div className="flex items-center justify-between text-xs text-[#0B1628]/75 mb-3 pb-3 border-b border-[#0B1628]/8">
                       <span className="inline-flex items-center gap-1 font-extrabold text-[#0B1628]">
                         <MapPin className="w-3.5 h-3.5" />
                         {route.distance}
@@ -191,7 +191,7 @@ export default function PopularRoutes({ onOpenBooking }) {
                       </span>
                     </div>
 
-                    <p className="text-xs text-[#0B1628]/65 leading-relaxed mb-3">
+                    <p className="text-xs text-[#0B1628]/75 leading-relaxed mb-3">
                       {route.description}
                     </p>
 
@@ -199,7 +199,7 @@ export default function PopularRoutes({ onOpenBooking }) {
                       {route.highlights.map((h) => (
                         <li
                           key={h}
-                          className="flex items-start gap-2 text-[11px] text-[#0B1628]/75 font-semibold"
+                          className="flex items-start gap-2 text-[11px] text-[#0B1628]/75 font-bold"
                         >
                           <span className="w-1 h-1 rounded-full bg-[#0B1628]/50 shrink-0 mt-1.5" />
                           <span>{h}</span>

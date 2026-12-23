@@ -63,11 +63,11 @@ export default function Services({ onOpenBooking }) {
             Acting Driver Services
           </h2>
 
-          <p className="text-sm font-bold text-[#0B1628]/55 font-tamil mt-1.5">
+          <p className="text-sm font-bold text-[#0B1628]/70 font-tamil mt-1.5">
             எங்கள் டிரைவர் சேவைகள்
           </p>
 
-          <p className="text-xs sm:text-sm text-[#0B1628]/65 mt-2.5 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#0B1628]/75 mt-2.5 leading-relaxed">
             Choose the service that fits your journey. Pricing is kept clean and hidden until you tap <span className="font-extrabold text-[#0B1628]">View Tariff</span>.
           </p>
         </div>
@@ -104,11 +104,11 @@ export default function Services({ onOpenBooking }) {
                   <h3 className="text-xl font-extrabold text-[#0B1628] tracking-display">
                     {service.title}
                   </h3>
-                  <p className="text-xs font-bold text-[#0B1628]/55 font-tamil mt-0.5 mb-3">
+                  <p className="text-xs font-bold text-[#0B1628]/70 font-tamil mt-0.5 mb-3">
                     {service.tamilTitle}
                   </p>
 
-                  <p className="text-xs sm:text-sm text-[#0B1628]/65 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#0B1628]/75 leading-relaxed mb-4">
                     {service.description}
                   </p>
 
@@ -116,9 +116,9 @@ export default function Services({ onOpenBooking }) {
                     {service.features.map((feat) => (
                       <li
                         key={feat}
-                        className="flex items-start gap-2 text-xs text-[#0B1628]/75 font-semibold"
+                        className="flex items-start gap-2 text-xs text-[#0B1628]/75 font-bold"
                       >
-                        <Check className="w-3.5 h-3.5 text-[#0B1628]/55 shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-[#0B1628]/70 shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
                     ))}

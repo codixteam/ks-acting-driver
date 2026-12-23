@@ -30,7 +30,7 @@ export function TariffDetailContent({ tariff, onClose, onBookService }) {
           <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B1628] tracking-display">
             {tariff.title}
           </h3>
-          <p className="text-xs sm:text-sm font-bold text-[#0B1628]/60 font-tamil mt-0.5">
+          <p className="text-xs sm:text-sm font-bold text-[#0B1628]/75 font-tamil mt-0.5">
             {tariff.tamilTitle}
           </p>
         </div>
@@ -71,7 +71,7 @@ export function TariffDetailContent({ tariff, onClose, onBookService }) {
               className="px-4 py-3 flex items-center justify-between gap-3"
             >
               <div className="flex items-start gap-3 min-w-0">
-                <span className="w-8 text-xs font-mono font-extrabold text-[#0B1628]/45 shrink-0 pt-0.5">
+                <span className="w-8 text-xs font-mono font-extrabold text-[#0B1628]/70 shrink-0 pt-0.5">
                   0{row.slNo}
                 </span>
                 <div className="min-w-0">
@@ -79,7 +79,7 @@ export function TariffDetailContent({ tariff, onClose, onBookService }) {
                     {row.item}
                   </div>
                   {row.note && (
-                    <div className="text-[11px] text-[#0B1628]/55 mt-0.5">
+                    <div className="text-[11px] text-[#0B1628]/70 mt-0.5">
                       {row.note}
                     </div>
                   )}
@@ -96,7 +96,7 @@ export function TariffDetailContent({ tariff, onClose, onBookService }) {
       {/* Additional Charges & Conditions Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div className="rounded-2xl border border-[#0B1628]/10 bg-[#F8FAFC]/70 p-4">
-          <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B1628]/60 mb-2.5">
+          <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B1628]/75 mb-2.5">
             Additional Charges
           </h4>
           <ul className="space-y-2">
@@ -115,13 +115,13 @@ export function TariffDetailContent({ tariff, onClose, onBookService }) {
         </div>
 
         <div className="rounded-2xl border border-[#0B1628]/10 bg-[#F8FAFC]/70 p-4">
-          <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B1628]/60 mb-2.5">
+          <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B1628]/75 mb-2.5">
             Applicable Conditions
           </h4>
           <ul className="space-y-1.5">
             {tariff.conditions.map((cond, idx) => (
               <li key={idx} className="flex items-start gap-2 text-xs text-[#0B1628]/75 leading-snug">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#0B1628]/55 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#0B1628]/70 shrink-0 mt-0.5" />
                 <span>{cond}</span>
               </li>
             ))}
