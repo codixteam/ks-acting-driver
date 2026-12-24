@@ -89,7 +89,7 @@ export const POPULAR_ROUTES = [
 
 export const COURTALLAM_PACKAGE = {
   id: "courtallam-package",
-  title: "Courtallam Falls Package",
+  title: "Courtallam Package",
   tamilTitle: "குற்றாலம் அருவி சுற்றுலா",
   badge: "Featured Guided Package",
   from: "Tenkasi",

@@ -27,7 +27,7 @@ export default function PopularRoutes({ onOpenBooking }) {
         lng: COURTALLAM_PACKAGE.coords.lng,
         googleMapsLink: `https://www.google.com/maps?q=${COURTALLAM_PACKAGE.coords.lat.toFixed(6)},${COURTALLAM_PACKAGE.coords.lng.toFixed(6)}`,
       },
-      title: 'Courtallam Falls Package',
+      title: COURTALLAM_PACKAGE.title,
     });
   };
 
@@ -67,12 +67,12 @@ export default function PopularRoutes({ onOpenBooking }) {
           </p>
         </div>
 
-        {/* Compact Highlighted Card: Courtallam Falls Guided Package */}
+        {/* Compact Highlighted Card: Courtallam Package */}
         <div className="mb-6 rounded-[24px] overflow-hidden bg-white text-[#0B1628] border-2 border-[#10B981] shadow-[0_0_0_4px_rgba(16,185,129,0.12),0_16px_40px_-14px_rgba(11,22,40,0.14)] grid grid-cols-1 md:grid-cols-12 max-w-5xl mx-auto">
           <div className="md:col-span-4 relative h-36 md:h-auto overflow-hidden bg-[#0B1628]">
             <img
               src={COURTALLAM_PACKAGE.image}
-              alt="Courtallam Waterfalls Package"
+              alt="Courtallam Package"
               className="w-full h-full object-cover object-center"
               loading="lazy"
             />
@@ -168,8 +168,6 @@ export default function PopularRoutes({ onOpenBooking }) {
 
                     <div className="absolute bottom-3 left-3.5 right-3.5 text-[#F8FAFC]">
                       <div className="flex items-center gap-1.5 text-sm font-extrabold">
-                        <span>{route.from}</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
                         <span>{route.to}</span>
                       </div>
                       <div className="text-[11px] font-tamil text-[#F8FAFC]/75 mt-0.5">
@@ -209,7 +207,7 @@ export default function PopularRoutes({ onOpenBooking }) {
                   </div>
                 </div>
 
-                {/* Actions: Booking first, tariff kept subtle */}
+                {/* Booking and clearly highlighted tariff actions */}
                 <div className="p-4 sm:p-5 pt-0 space-y-2">
                   <div className="grid grid-cols-2 gap-2">
                     <button
@@ -252,9 +250,9 @@ export default function PopularRoutes({ onOpenBooking }) {
                   <button
                     type="button"
                     onClick={() => handleViewRouteTariff(route)}
-                    className="btn-press tariff-shine w-full h-9 px-3 rounded-xl bg-[#10B981]/10 hover:bg-[#10B981]/20 border border-[#10B981]/35 text-xs font-extrabold text-[#10B981] flex items-center justify-center gap-1.5 transition-colors"
+                    className="btn-press tariff-shine w-full h-12 px-4 rounded-xl bg-[#D1FAE5] hover:bg-[#A7F3D0] border border-[#6EE7B7] text-sm font-extrabold text-[#065F46] flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
                   >
-                    <ReceiptText className="w-3.5 h-3.5" />
+                    <ReceiptText className="w-4 h-4" />
                     <span>{isSelected ? 'Hide Tariff' : 'View Tariff'}</span>
                   </button>
                 </div>
@@ -272,7 +270,7 @@ export default function PopularRoutes({ onOpenBooking }) {
         onBookService={onOpenBooking}
       />
 
-      {/* Courtallam Falls Guided Package Details Popup */}
+      {/* Courtallam Package Details Popup */}
       <CourtallamModal
         pkg={COURTALLAM_PACKAGE}
         isOpen={courtallamOpen}

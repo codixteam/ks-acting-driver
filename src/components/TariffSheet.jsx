@@ -1,5 +1,7 @@
-import React, { useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React from 'react';
+import { createPortal } from 'react-dom';
+import { AnimatePresence, motion, useDragControls, useReducedMotion } from 'framer-motion';
+import PopupLifecycle from './PopupLifecycle';
 import { X, Info, AlertCircle, CheckCircle2, ArrowRight } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 import { TARIFF_META } from '../data/tariffConfig';
@@ -162,43 +164,43 @@ export function TariffDetailContent({ tariff, onClose, onBookService }) {
  * - Desktop (md+): Centered Liquid Glass popup modal container
  */
 export function TariffBottomSheet({ tariff, isOpen, onClose, onBookService }) {
-  useEffect(() => {
-    if (!isOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+  const dragControls = useDragControls();
+  const reduceMotion = useReducedMotion();
+  if (typeof document === 'undefined') return null;
 
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose]);
-
-  return (
+  return createPortal(
     <AnimatePresence>
       {isOpen && tariff && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-[#0B1628]/55 backdrop-blur-md md:p-6"
+          className="fixed inset-0 z-[100] flex items-end md:items-center justify-center md:p-6"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
           aria-label={`${tariff.title} Tariff Details`}
         >
+          <PopupLifecycle onClose={onClose} />
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0.1 : 0.24 }}
+            className="absolute inset-0 bg-[#0B1628]/60 md:backdrop-blur-md"
+          />
           {/* Mobile: Liquid Glass Bottom Sheet */}
           <motion.div
-            initial={{ y: '100%' }}
-            animate={{ y: 0 }}
-            exit={{ y: '100%' }}
-            transition={{ type: 'spring', bounce: 0, duration: 0.36 }}
+            initial={reduceMotion ? { opacity: 0 } : { transform: 'translateY(100%)' }}
+            animate={reduceMotion ? { opacity: 1 } : { transform: 'translateY(0%)' }}
+            exit={reduceMotion ? { opacity: 0 } : { transform: 'translateY(100%)', transition: { duration: 0.26 } }}
+            transition={{ duration: reduceMotion ? 0.1 : 0.36, ease: [0.32, 0.72, 0, 1] }}
+            className="relative md:hidden w-full max-h-[88dvh] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+          <motion.div
             drag="y"
+            dragControls={dragControls}
+            dragListener={false}
+            dragMomentum={false}
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.35 }}
             onDragEnd={(_, info) => {
@@ -207,13 +209,13 @@ export function TariffBottomSheet({ tariff, isOpen, onClose, onBookService }) {
               }
             }}
             onClick={(e) => e.stopPropagation()}
-            className="md:hidden w-full max-h-[88dvh] rounded-t-[28px] liquid-glass-strong bg-[#F8FAFC]/95 border-t border-[#F8FAFC] flex flex-col overflow-hidden pb-safe"
+            className="w-full max-h-[88dvh] rounded-t-[28px] bg-[#F8FAFC] border-t border-white flex flex-col overflow-hidden pb-safe shadow-[0_20px_48px_-16px_rgba(11,22,40,0.3)]"
           >
-            <div className="flex justify-center pt-3 pb-2 shrink-0 cursor-grab active:cursor-grabbing">
+            <div onPointerDown={(event) => dragControls.start(event)} style={{ touchAction: 'none' }} className="flex justify-center pt-3 pb-3 shrink-0 cursor-grab active:cursor-grabbing">
               <span className="w-10 h-1.5 rounded-full bg-[#0B1628]/20" />
             </div>
 
-            <div className="px-5 pb-5 overflow-y-auto overscroll-contain">
+            <div className="min-h-0 px-5 pb-5 overflow-y-auto overscroll-contain">
               <TariffDetailContent
                 tariff={tariff}
                 onClose={onClose}
@@ -221,15 +223,16 @@ export function TariffBottomSheet({ tariff, isOpen, onClose, onBookService }) {
               />
             </div>
           </motion.div>
+          </motion.div>
 
           {/* Desktop: Centered Liquid Glass Popup Container */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 12 }}
-            transition={{ type: 'spring', bounce: 0.08, duration: 0.34 }}
+            initial={{ opacity: 0, transform: reduceMotion ? 'none' : 'translateY(16px) scale(0.96)' }}
+            animate={{ opacity: 1, transform: reduceMotion ? 'none' : 'translateY(0px) scale(1)' }}
+            exit={{ opacity: 0, transform: reduceMotion ? 'none' : 'translateY(12px) scale(0.96)' }}
+            transition={{ duration: reduceMotion ? 0.1 : 0.28, ease: [0.23, 1, 0.32, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="hidden md:flex flex-col w-full max-w-2xl max-h-[86vh] rounded-[30px] liquid-glass-strong bg-[#F8FAFC]/95 border border-[#F8FAFC]/90 shadow-[0_32px_80px_-16px_rgba(11,22,40,0.45)] overflow-hidden"
+            className="relative hidden md:flex flex-col w-full max-w-2xl max-h-[86vh] rounded-[30px] liquid-glass-strong bg-[#F8FAFC]/95 border border-[#F8FAFC]/90 shadow-[0_32px_80px_-16px_rgba(11,22,40,0.45)] overflow-hidden"
           >
             <div className="p-6 lg:p-7 overflow-y-auto overscroll-contain">
               <TariffDetailContent
@@ -241,6 +244,7 @@ export function TariffBottomSheet({ tariff, isOpen, onClose, onBookService }) {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
