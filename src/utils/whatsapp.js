@@ -121,6 +121,7 @@ Please share driver availability and tariff details.`;
 
   BOOKING_REQUEST: (data = {}) => {
     const {
+      customerName = "",
       serviceTitle = "Acting Driver Booking",
       tripTypeName = "One Way Drop",
       pickup = "Tenkasi",
@@ -128,9 +129,15 @@ Please share driver availability and tariff details.`;
       destination = "",
       destinationMeta = null,
       date = "",
+      toDate = "",
       time = "",
       stops = [],
     } = data;
+
+    const nameLine = customerName ? `Customer Name: ${customerName}\n` : "";
+    const dateLine = toDate
+      ? `From Date: ${date || "To be confirmed"}\nTo Date: ${toDate}`
+      : `Travel Date: ${date || "To be confirmed"}`;
 
     const stopDetails = stops.map((stop) => stop.trim()).filter(Boolean);
     const stopsBlock = stopDetails.length > 0
@@ -142,11 +149,11 @@ Your Driver, Anytime.
 
 Hello KAYESH! I would like to book an acting driver for the trip below.
 
-Service: ${serviceTitle}
+${nameLine}Service: ${serviceTitle}
 Trip Type: ${tripTypeName}
 
 TRIP SCHEDULE
-Travel Date: ${date || "To be confirmed"}
+${dateLine}
 Pickup Time: ${time || "To be confirmed"}
 
 ROUTE DETAILS

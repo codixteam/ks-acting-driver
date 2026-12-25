@@ -34,7 +34,7 @@ export default function App() {
 
   const handleOpenBooking = (serviceData = 'minimum-trip') => {
     let serviceId = 'minimum-trip';
-    let tripType = 'city-use';
+    let tripType = 'one-way';
     let destination = '';
     let destinationMeta = null;
     let pickup = 'Tenkasi';
@@ -46,12 +46,12 @@ export default function App() {
       setSelectedServiceId(serviceData);
       switch (serviceData) {
         case 'minimum-trip':
-          tripType = 'city-use';
+          tripType = 'one-way';
           destination = 'Tenkasi Local';
           serviceTitle = 'Minimum Trip';
           break;
         case 'city-local-trip':
-          tripType = 'city-use';
+          tripType = 'one-way';
           destination = 'Ex: Tenkasi to Tenkasi, Pavoorchatram to Pavoorchatram';
           serviceTitle = 'City Local Trip';
           break;
@@ -88,7 +88,7 @@ export default function App() {
         (serviceId === 'outstation-trip' || serviceId === 'local-trip'
           ? 'round-trip'
           : serviceId === 'city-local-trip' || serviceId === 'minimum-trip'
-          ? 'city-use'
+          ? 'one-way'
           : 'one-way');
       destination = serviceData.destination || '';
       destinationMeta = serviceData.destinationMeta || null;

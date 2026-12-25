@@ -118,6 +118,22 @@ export default function Hero({ onOpenBooking }) {
             transition={{ type: 'spring', bounce: 0, duration: 0.5 }}
             className="lg:col-span-6 text-left"
           >
+            {/* Blinking Highlight Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="mb-3.5 sm:mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10B981]/12 border border-[#10B981]/40 shadow-[0_4px_16px_-6px_rgba(16,185,129,0.45)]"
+            >
+              <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-80" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#10B981]" />
+              </span>
+              <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.06em] text-[#0B1628] animate-pulse">
+                200+ Verified Drivers &bull; Entire Tenkasi District
+              </span>
+            </motion.div>
+
             {/* Plain Uppercase Eyebrow */}
             <motion.p
               initial={{ opacity: 0, y: 8 }}

@@ -11,6 +11,7 @@ import {
   ArrowUpDown,
   Crosshair,
   Loader2,
+  User,
 } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 import LocationPickerModal from './LocationPickerModal';
@@ -37,7 +38,10 @@ export default function BookingCard({
   onBooked,
 }) {
   const fieldId = useId();
-  const [tripType, setTripType] = useState(initialTripType);
+  const [tripType, setTripType] = useState(
+    initialTripType === 'city-use' ? 'stay-trip' : initialTripType
+  );
+  const [customerName, setCustomerName] = useState('');
   const [pickup, setPickup] = useState('Tenkasi');
   const [pickupMeta, setPickupMeta] = useState(null);
   const [destination, setDestination] = useState('');
@@ -72,6 +76,7 @@ export default function BookingCard({
 
   const todayStr = formatISO(new Date());
   const [date, setDate] = useState(todayStr);
+  const [toDate, setToDate] = useState(todayStr);
   const [time, setTime] = useState('10:30');
 
   // Close autocomplete when clicking outside or pressing Escape
@@ -204,14 +209,19 @@ export default function BookingCard({
     setActiveField(null);
   };
 
-  const parsedDate = new Date(date + 'T00:00:00');
-  const dateDisplay = isNaN(parsedDate.getTime())
-    ? date
-    : parsedDate.toLocaleDateString('en-IN', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-      });
+  const formatDateDisplay = (isoStr) => {
+    const parsed = new Date(isoStr + 'T00:00:00');
+    return isNaN(parsed.getTime())
+      ? isoStr
+      : parsed.toLocaleDateString('en-IN', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+        });
+  };
+
+  const dateDisplay = formatDateDisplay(date);
+  const toDateDisplay = formatDateDisplay(toDate);
 
   const formatTimeDisplay = (time24) => {
     if (!time24) return '10:30 AM';
@@ -258,21 +268,20 @@ export default function BookingCard({
 
     const tripTypeNames = {
       'one-way': 'One Way Drop',
-      'round-trip': 'Round Trip (Outstation / Local)',
-      'city-use': 'City Use (Within City Limits)',
+      'round-trip': 'Round Trip',
+      'stay-trip': 'Stay Trip',
     };
 
     const message = WHATSAPP_TEMPLATES.BOOKING_REQUEST({
+      customerName: customerName.trim(),
       serviceTitle: selectedServiceBadge || 'Acting Driver Booking',
-      tripTypeName: tripTypeNames[tripType],
+      tripTypeName: tripTypeNames[tripType] || 'One Way Drop',
       pickup: pickup || 'Tenkasi',
       pickupMeta,
-      destination:
-        tripType === 'city-use'
-          ? destination || 'Within Tenkasi city limits'
-          : destination || '[To Be Confirmed]',
+      destination: destination || '[To Be Confirmed]',
       destinationMeta,
       date: dateDisplay,
+      toDate: tripType === 'stay-trip' ? toDateDisplay : '',
       time: formatTimeDisplay(time),
       stops,
     });
@@ -313,9 +322,9 @@ export default function BookingCard({
         {/* Segmented Trip Type Switcher */}
         <div className="bg-[#0B1628]/[0.05] p-1 rounded-2xl grid grid-cols-3 gap-0.5 mb-4 border border-[#0B1628]/[0.06]">
           {[
-            { id: 'one-way', label: 'One Way' },
+            { id: 'one-way', label: 'One Way Drop' },
             { id: 'round-trip', label: 'Round Trip' },
-            { id: 'city-use', label: 'City Use' },
+            { id: 'stay-trip', label: 'Stay Trip' },
           ].map((tab) => {
             const active = tripType === tab.id;
             return (
@@ -341,6 +350,29 @@ export default function BookingCard({
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
+          {/* Customer Name Input */}
+          <label
+            htmlFor={`${fieldId}-name`}
+            className="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-white/90 border border-[#0B1628]/10 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.06)] focus-within:border-[#10B981] transition-colors"
+          >
+            <User className="w-4 h-4 text-[#10B981] shrink-0" />
+            <div className="flex-1 min-w-0">
+              <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/70 leading-none mb-1">
+                Name
+              </span>
+              <input
+                type="text"
+                id={`${fieldId}-name`}
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
+                placeholder="Enter your name"
+                autoComplete="name"
+                required
+                className="w-full bg-transparent text-sm font-bold text-[#0B1628] placeholder-[#0B1628]/40 focus:outline-none"
+              />
+            </div>
+          </label>
+
           {/* Unified Connected Route Block + Inline Location Recommendations */}
           <div ref={routeWrapperRef} className="relative" onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) setActiveField(null);
@@ -495,11 +527,9 @@ export default function BookingCard({
                       setDestinationMeta(null);
                       setActiveField('destination');
                     }}
-                    placeholder={
-                      tripType === 'city-use' ? 'City limits (optional)' : 'Destination'
-                    }
+                    placeholder="Destination"
                     autoComplete="off"
-                    required={tripType !== 'city-use'}
+                    required
                     className="w-full bg-transparent text-sm font-bold text-[#0B1628] placeholder-[#0B1628]/35 focus:outline-none truncate"
                   />
                 </div>
@@ -661,19 +691,23 @@ export default function BookingCard({
             </div>
           )}
 
-          {/* Clean Dual Date & Time Row */}
-          <div className="grid grid-cols-2 gap-2.5">
+          {/* Clean Date & Time Row (shows From Date + To Date when Stay Trip is selected) */}
+          <div className={`grid gap-2.5 ${tripType === 'stay-trip' ? 'grid-cols-2' : 'grid-cols-2'}`}>
             <label className="relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/90 border border-[#0B1628]/10 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.06)] cursor-pointer focus-within:border-[#10B981] transition-colors overflow-hidden">
               <Calendar className="w-4 h-4 text-[#0B1628]/70 shrink-0" />
               <div className="min-w-0 flex-1">
                 <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/70 leading-none mb-1">
-                  Date
+                  {tripType === 'stay-trip' ? 'From Date' : 'Date'}
                 </span>
                 <input
                   type="date"
                   value={date}
                   min={todayStr}
-                  onChange={(e) => setDate(e.target.value)}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setDate(next);
+                    if (toDate < next) setToDate(next);
+                  }}
                   onClick={(e) => {
                     try {
                       if (typeof e.currentTarget.showPicker === 'function') {
@@ -689,11 +723,66 @@ export default function BookingCard({
               </div>
             </label>
 
+            {tripType === 'stay-trip' ? (
+              <label className="relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/90 border border-[#0B1628]/10 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.06)] cursor-pointer focus-within:border-[#10B981] transition-colors overflow-hidden">
+                <Calendar className="w-4 h-4 text-[#10B981] shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/70 leading-none mb-1">
+                    To Date
+                  </span>
+                  <input
+                    type="date"
+                    value={toDate}
+                    min={date || todayStr}
+                    onChange={(e) => setToDate(e.target.value)}
+                    onClick={(e) => {
+                      try {
+                        if (typeof e.currentTarget.showPicker === 'function') {
+                          e.currentTarget.showPicker();
+                        }
+                      } catch {
+                        // fallback
+                      }
+                    }}
+                    style={{ colorScheme: 'light' }}
+                    className="clean-picker w-full bg-transparent text-xs sm:text-sm font-extrabold text-[#0B1628] focus:outline-none cursor-pointer"
+                  />
+                </div>
+              </label>
+            ) : (
+              <label className="relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/90 border border-[#0B1628]/10 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.06)] cursor-pointer focus-within:border-[#10B981] transition-colors overflow-hidden">
+                <Clock className="w-4 h-4 text-[#0B1628]/70 shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/70 leading-none mb-1">
+                    Time
+                  </span>
+                  <input
+                    type="time"
+                    value={time}
+                    onChange={(e) => setTime(e.target.value)}
+                    onClick={(e) => {
+                      try {
+                        if (typeof e.currentTarget.showPicker === 'function') {
+                          e.currentTarget.showPicker();
+                        }
+                      } catch {
+                        // fallback
+                      }
+                    }}
+                    style={{ colorScheme: 'light' }}
+                    className="clean-picker w-full bg-transparent text-xs sm:text-sm font-extrabold text-[#0B1628] focus:outline-none cursor-pointer"
+                  />
+                </div>
+              </label>
+            )}
+          </div>
+
+          {tripType === 'stay-trip' && (
             <label className="relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/90 border border-[#0B1628]/10 shadow-[0_2px_10px_-4px_rgba(11,22,40,0.06)] cursor-pointer focus-within:border-[#10B981] transition-colors overflow-hidden">
               <Clock className="w-4 h-4 text-[#0B1628]/70 shrink-0" />
               <div className="min-w-0 flex-1">
                 <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#0B1628]/70 leading-none mb-1">
-                  Time
+                  Pickup Time
                 </span>
                 <input
                   type="time"
@@ -713,7 +802,7 @@ export default function BookingCard({
                 />
               </div>
             </label>
-          </div>
+          )}
 
           {/* Subtle Add Stop Link */}
           {!showAddStop && (

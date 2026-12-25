@@ -5,10 +5,10 @@ import BookingCard from './BookingCard';
 
 export default function BookingModal({ isOpen, onClose, initialServiceId }) {
   const categoryMap = {
-    'minimum-trip': 'city-use',
-    'city-local-trip': 'city-use',
+    'minimum-trip': 'one-way',
+    'city-local-trip': 'one-way',
     'local-trip': 'round-trip',
-    'outstation-trip': 'round-trip',
+    'outstation-trip': 'stay-trip',
     'one-way-drop': 'one-way',
   };
 
