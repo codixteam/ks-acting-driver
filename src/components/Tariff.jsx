@@ -10,6 +10,7 @@ import {
   AlertTriangle,
   ArrowUpRight,
   Info,
+  ReceiptText,
 } from 'lucide-react';
 import { TARIFF_CATEGORIES, TARIFF_META, getTariffById } from '../data/tariffConfig';
 import { TariffBottomSheet } from './TariffSheet';
@@ -102,10 +103,13 @@ export default function Tariff({ onOpenBooking }) {
               </div>
 
               <div className="pt-3 border-t border-[#0B1628]/8 flex items-center justify-between w-full text-xs">
-                <span className="tariff-shine inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#10B981]/10 border border-[#10B981]/30 font-extrabold text-[#10B981]">
+                <span className="tariff-shine btn-tariff-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-extrabold text-[#0B1628] tracking-tight">
+                  <ReceiptText className="w-3.5 h-3.5 shrink-0" />
                   <span>View Tariff</span>
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-[#0B1628]/70 group-hover:text-[#10B981] transition-colors" />
+                <span className="w-7 h-7 rounded-full bg-[#0B1628]/[0.06] group-hover:bg-[#0B1628] text-[#0B1628] group-hover:text-[#34D399] flex items-center justify-center transition-colors">
+                  <ArrowUpRight className="w-4 h-4" />
+                </span>
               </div>
             </button>
           ))}

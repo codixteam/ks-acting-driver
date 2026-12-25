@@ -212,11 +212,24 @@ export default function PopularRoutes({ onOpenBooking }) {
                   <button
                     type="button"
                     onClick={() => handleViewRouteTariff(route)}
-                    className="btn-press tariff-shine btn-tariff w-full flex items-center justify-center gap-2"
+                    className="btn-press tariff-shine btn-tariff w-full flex items-center justify-between gap-2 text-left"
                   >
-                    <ReceiptText className="w-5 h-5" />
-                    <span>{isSelected ? 'Hide Tariff' : 'View Tariff'}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span className="flex items-center gap-2 min-w-0">
+                      <span className="btn-tariff-icon w-8 h-8 rounded-lg bg-[#0B1628] text-[#34D399] flex items-center justify-center shrink-0 shadow-sm">
+                        <ReceiptText className="w-4 h-4" />
+                      </span>
+                      <span className="flex flex-col leading-tight min-w-0">
+                        <span className="text-[13px] sm:text-[13.5px] font-extrabold tracking-tight text-[#0B1628]">
+                          {isSelected ? 'Hide Tariff' : 'View Tariff'}
+                        </span>
+                        <span className="text-[9.5px] font-bold uppercase tracking-wider text-[#0B1628]/75">
+                          {isSelected ? 'Tap to close' : 'See official rates'}
+                        </span>
+                      </span>
+                    </span>
+                    <span className="btn-tariff-arrow w-7 h-7 rounded-full bg-[#0B1628]/12 flex items-center justify-center shrink-0 text-[#0B1628]">
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
                   </button>
 
                   <div className="grid grid-cols-2 gap-2">

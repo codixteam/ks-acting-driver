@@ -82,7 +82,7 @@ export const POPULAR_ROUTES = [
     ],
     description:
       "Scenic Western Ghats trip to Papanasam for Agasthiyar Falls, temple darshan, and family outings.",
-    image: "/images/tirunelveli.jpg",
+    image: "/images/papanasam.jpg",
     coords: { lat: 8.7056, lng: 77.3676 },
   },
   {

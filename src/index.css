@@ -144,17 +144,32 @@ button:not(:disabled):active,
   background-color: #0ea572;
 }
 
-/* Tariff is the primary action on service and route cards. */
+/* Tariff is the primary selling action on service, route, and tariff cards. */
+@keyframes tariffPulseGlow {
+  0%, 100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.48),
+      0 10px 24px -8px rgba(5, 150, 105, 0.58),
+      0 0 0 0 rgba(16, 185, 129, 0.36);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.58),
+      0 14px 30px -8px rgba(5, 150, 105, 0.72),
+      0 0 0 5px rgba(16, 185, 129, 0);
+  }
+}
+
 .btn-tariff {
-  min-height: 56px;
-  padding: 12px 16px;
+  min-height: 48px;
+  padding: 7px 12px 7px 8px;
   border-radius: 16px;
-  border: 1px solid #059669;
-  background-color: #10B981;
+  border: 1px solid rgba(5, 150, 105, 0.85);
+  background: linear-gradient(135deg, #34D399 0%, #10B981 55%, #0EB07A 100%);
   color: #0B1628;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
-  box-shadow: 0 6px 16px -6px rgba(5, 150, 105, 0.5);
+  animation: tariffPulseGlow 2.6s ease-in-out infinite;
 }
 
 .btn-tariff:focus-visible {
@@ -162,10 +177,34 @@ button:not(:disabled):active,
   outline-offset: 3px;
 }
 
+.btn-tariff-icon {
+  transition: transform 200ms var(--ease-out);
+}
+
+.btn-tariff-arrow {
+  transition: transform 200ms var(--ease-out);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .btn-tariff:hover {
-    background-color: #34D399;
+    background: linear-gradient(135deg, #6EE7B7 0%, #34D399 55%, #10B981 100%);
+    transform: translateY(-2px);
   }
+  .btn-tariff:hover .btn-tariff-icon {
+    transform: scale(1.06) rotate(-4deg);
+  }
+  .btn-tariff:hover .btn-tariff-arrow {
+    transform: translateX(3px);
+  }
+}
+
+.btn-tariff-pill {
+  background: linear-gradient(135deg, #34D399 0%, #10B981 65%, #0EB07A 100%);
+  color: #0B1628;
+  border: 1px solid rgba(5, 150, 105, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 6px 14px -6px rgba(5, 150, 105, 0.6);
 }
 
 .btn-press.card-secondary-action {
@@ -228,6 +267,7 @@ button:not(:disabled):active,
 @media (prefers-reduced-motion: reduce) {
   .tariff-shine::after,
   .btn-emerald,
+  .btn-tariff,
   .btn-press,
   .phone-highlight-anim {
     animation: none;
