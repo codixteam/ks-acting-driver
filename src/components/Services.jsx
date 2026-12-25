@@ -125,25 +125,27 @@ export default function Services({ onOpenBooking }) {
                   </ul>
                 </div>
 
-                {/* Primary Action: Book Now (Tariff kept minimal) */}
+                {/* Primary action: View Tariff */}
                 <div className="pt-2 space-y-2">
                   <button
                     type="button"
-                    onClick={() => onOpenBooking(service.id)}
-                    className="btn-press btn-emerald w-full h-11 px-4 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5"
+                    onClick={() => handleViewTariff(service.id)}
+                    className="btn-press tariff-shine btn-tariff w-full flex items-center justify-center gap-2"
                   >
-                    <span>Book Now</span>
+                    <ReceiptText className="w-5 h-5" />
+                    <span>{isSelected ? 'Hide Tariff' : 'View Tariff'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
                   <button
                     type="button"
-                    onClick={() => handleViewTariff(service.id)}
-                    className="btn-press tariff-shine w-full h-12 px-4 rounded-xl bg-[#D1FAE5] hover:bg-[#A7F3D0] border border-[#6EE7B7] text-sm font-extrabold text-[#065F46] flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
+                    onClick={() => onOpenBooking(service.id)}
+                    className="btn-press card-secondary-action w-full h-11 px-4 rounded-2xl border border-[#0B1628]/15 bg-white hover:bg-[#F1F5F9] text-[#0B1628]/80 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5"
                   >
-                    <ReceiptText className="w-4 h-4" />
-                    <span>{isSelected ? 'Hide Tariff' : 'View Tariff'}</span>
+                    <span>Book Now</span>
+                    <ArrowRight className="w-4 h-4" />
                   </button>
+
                 </div>
               </div>
             );

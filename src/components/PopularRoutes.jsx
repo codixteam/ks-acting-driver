@@ -207,8 +207,18 @@ export default function PopularRoutes({ onOpenBooking }) {
                   </div>
                 </div>
 
-                {/* Booking and clearly highlighted tariff actions */}
+                {/* Primary action: View Tariff */}
                 <div className="p-4 sm:p-5 pt-0 space-y-2">
+                  <button
+                    type="button"
+                    onClick={() => handleViewRouteTariff(route)}
+                    className="btn-press tariff-shine btn-tariff w-full flex items-center justify-center gap-2"
+                  >
+                    <ReceiptText className="w-5 h-5" />
+                    <span>{isSelected ? 'Hide Tariff' : 'View Tariff'}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
@@ -230,7 +240,7 @@ export default function PopularRoutes({ onOpenBooking }) {
                           title: `${route.from} → ${route.to}`,
                         });
                       }}
-                      className="btn-press btn-emerald h-10 px-2 rounded-xl text-xs flex items-center justify-center"
+                      className="btn-press card-secondary-action h-11 px-2 rounded-xl border border-[#0B1628]/15 bg-white hover:bg-[#F1F5F9] text-[#0B1628]/80 font-bold text-xs flex items-center justify-center"
                     >
                       Book Route
                     </button>
@@ -240,21 +250,13 @@ export default function PopularRoutes({ onOpenBooking }) {
                       onClick={() =>
                         openWhatsApp(WHATSAPP_TEMPLATES.ROUTE_BOOKING(route.from, route.to))
                       }
-                      className="btn-press h-10 px-2 rounded-xl border border-[#10B981]/30 text-[#0B1628] text-xs font-extrabold flex items-center justify-center gap-1 hover:bg-[#10B981]/10"
+                      className="btn-press card-secondary-action h-11 px-2 rounded-xl border border-[#0B1628]/15 bg-white hover:bg-[#F1F5F9] text-[#0B1628]/80 text-xs font-bold flex items-center justify-center gap-1"
                     >
                       <WhatsAppIcon className="w-3.5 h-3.5 text-[#10B981]" />
                       <span>Chat</span>
                     </button>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => handleViewRouteTariff(route)}
-                    className="btn-press tariff-shine w-full h-12 px-4 rounded-xl bg-[#D1FAE5] hover:bg-[#A7F3D0] border border-[#6EE7B7] text-sm font-extrabold text-[#065F46] flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
-                  >
-                    <ReceiptText className="w-4 h-4" />
-                    <span>{isSelected ? 'Hide Tariff' : 'View Tariff'}</span>
-                  </button>
                 </div>
               </div>
             );
